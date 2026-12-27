@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Destino Dragón — Manual de Reglas</title>
 <meta name="author" content="Proyecto Destino Dragón" />
-<meta name="dcterms.date" content="30 de noviembre de 2026" />
+<meta name="dcterms.date" content="27 de diciembre de 2026" />
 <meta name="description" content="Manual de Reglas" />
 <style>
 /* ==========================================================================
@@ -158,10 +158,31 @@ svg {
 .brand {
   padding: 0 0.35rem 1.25rem;
   margin-bottom: 1rem;
+  display: block;
+  color: inherit;
+  text-decoration: none;
   border-bottom: 1px solid rgba(234, 223, 206, 0.14);
 }
 
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand:hover .brand-title,
+.brand:focus-visible .brand-title {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.18em;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
 .brand-title {
+  display: block;
   margin: 0;
   font-family: var(--serif);
   font-size: 1.22rem;
@@ -171,6 +192,7 @@ svg {
 }
 
 .brand-sub {
+  display: block;
   margin: 0.4rem 0 0;
   font-family: var(--sans);
   font-size: 0.66rem;
@@ -271,6 +293,28 @@ svg {
   font-size: 0.72rem;
   letter-spacing: 0.02em;
   line-height: 1.5;
+}
+
+.sidebar-foot .back-home {
+  color: var(--sidebar-ink);
+  text-decoration: none;
+}
+
+.sidebar-foot .back-home:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.18em;
+}
+
+.sidebar-foot .back-home:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.sidebar-version {
+  display: block;
+  margin-top: 0.3rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -869,10 +913,10 @@ svg {
 <body>
 <a class="skip-link" href="#contenido">Ir al contenido</a>
 <nav class="sidebar" aria-label="Navegación del manual">
-  <div class="brand">
-    <p class="brand-title">Destino Dragón</p>
-    <p class="brand-sub">Manual de Reglas</p>
-  </div>
+  <a class="brand" href="index.html" title="Volver al índice de Destino Dragón">
+    <span class="brand-title">Destino Dragón</span>
+    <span class="brand-sub">Manual de Reglas</span>
+  </a>
   <div class="toc">
     <nav id="TOC" role="doc-toc" aria-label="Índice">
 <ul>
@@ -1078,26 +1122,32 @@ A — Glosario</a></li>
 id="toc-apéndice-b-dificultades-comunes">Apéndice B — Dificultades
 Comunes</a></li>
 </ul></li>
+<li><a href="#registro-de-cambios" id="toc-registro-de-cambios">Registro
+de cambios</a>
+<ul>
+<li><a href="#de-diciembre-de-2026" id="toc-de-diciembre-de-2026">1.0.0
+— 27 de diciembre de 2026</a></li>
+</ul></li>
 </ul>
     </nav>
   </div>
-  <p class="sidebar-foot">Documento de trabajo</p>
+  <div class="sidebar-foot">
+    <a class="back-home" href="index.html">← Volver al índice</a>
+    <span class="sidebar-version">Versión 1.0.0</span>
+  </div>
 </nav>
 <main class="content" id="contenido">
   <div class="sheet">
     <header class="titlepage">
-      <p class="kicker">Sistema de juego</p>
+      <p class="kicker">Edición pública</p>
       <h1 class="doc-title">Destino Dragón</h1>
       <p class="subtitle">Manual de Reglas</p>
       <p class="meta"><span class="author">Proyecto Destino
-Dragón</span><span class="sep" aria-hidden="true">·</span><span class="date">30
-de noviembre de 2026</span></p>
+Dragón</span><span class="sep" aria-hidden="true">·</span><span class="date">27
+de diciembre de
+2026</span><span class="sep" aria-hidden="true">·</span><span class="version">Versión 1.0.0</span></p>
     </header>
     <article class="doc">
-<p><em>Reescritura estructurada del documento original. La organización,
-la titulación y la redacción son propias; las fórmulas y mecánicas
-vigentes son las que figuran en este manual.</em></p>
-<hr />
 <h2 id="parte-i-introducción">Parte I — Introducción</h2>
 <h3 id="qué-es-destino-dragón">1. Qué es Destino Dragón</h3>
 <p>Destino Dragón es un juego de rol de high fantasy heroico donde los
@@ -2149,14 +2199,12 @@ rasgo le permite <strong>elegir los poderes en cada nueva
 invocación</strong>.</p>
 <p><strong>Adquisición y costo:</strong> cada punto de poder de un
 Ancestro cuesta <strong>4 XP</strong>.</p>
-<p><strong>Invocación:</strong></p>
-<blockquote>
-<p><strong>Tirada:</strong>
+<p><strong>Invocación:</strong> &gt; <strong>Tirada:</strong>
 <code>Resistencia Física + Nivel del Ancestro k Resistencia Física</code>
-<strong>Dificultad:</strong> <code>15 + (Nivel del Ancestro × 5)</code>
-<strong>Costo:</strong> invocar consume <strong>1 punto de Esfuerzo por
-nivel</strong> del Ancestro.</p>
-</blockquote>
+&gt; <strong>Dificultad:</strong>
+<code>15 + (Nivel del Ancestro × 5)</code> &gt; <strong>Costo:</strong>
+invocar consume <strong>1 punto de Esfuerzo por nivel</strong> del
+Ancestro.</p>
 <p><strong>Mantenimiento:</strong> el espíritu consume <strong>1 punto
 de Esfuerzo</strong> en cada turno del combate.</p>
 <p><strong>La Batería Espiritual (Esfuerzo Ancestral):</strong> al
@@ -4950,6 +4998,12 @@ Comunes</h3>
 </tbody>
 </table>
 <p><em>Fin del Manual de Reglas de Destino Dragón.</em></p>
+<h2 id="registro-de-cambios">Registro de cambios</h2>
+<h3 id="de-diciembre-de-2026">1.0.0 — 27 de diciembre de 2026</h3>
+<ul>
+<li>Primera publicación pública del Manual de Reglas. Se retira la nota
+interna de reescritura; se añade la licencia CC BY-SA 4.0.</li>
+</ul>
 <hr />
 <p><em>© 2026 Proyecto Destino Dragón. Este manual se publica bajo la
 licencia <a
