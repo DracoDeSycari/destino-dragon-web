@@ -32,6 +32,7 @@
   /* Cabecera y pie */
   --sidebar: #211b17;
   --sidebar-ink: #eadfce;
+  --sidebar-muted: rgba(234, 223, 206, 0.62);
 
   /* Familias */
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
@@ -409,10 +410,30 @@ main {
   letter-spacing: 0.01em;
 }
 
-.footer-year {
+.footer-license {
+  flex-basis: 100%;
+  max-width: 70ch;
+  margin-top: 0.4rem;
+  color: var(--sidebar-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.footer-license a {
   color: var(--gold);
-  letter-spacing: 0.12em;
-  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+}
+
+.footer-license a:hover {
+  color: var(--sidebar-ink);
+}
+
+.footer-license a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 /* --------------------------------------------------------------------------
@@ -556,7 +577,7 @@ main {
 <footer class="site-footer">
   <div class="wrap">
     <p class="footer-brand">Proyecto Destino Dragón</p>
-    <p class="footer-year">2026</p>
+    <p class="footer-license">© 2026 Proyecto Destino Dragón · Texto bajo <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)</a>.</p>
   </div>
 </footer>
 </body>

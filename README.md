@@ -21,3 +21,9 @@ python -m http.server 8000
 ```
 
 Después entrá a `http://localhost:8000/`.
+
+## Licencia
+
+Los textos de este sitio y los manuales publicados en él se distribuyen bajo la licencia [Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.es), con atribución a **Proyecto Destino Dragón**.
+
+El texto legal completo está en el archivo [`LICENSE`](LICENSE) de este repositorio.
