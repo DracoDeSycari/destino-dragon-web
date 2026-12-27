@@ -1,0 +1,4957 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Destino Dragón — Manual de Reglas</title>
+<meta name="author" content="Proyecto Destino Dragón" />
+<meta name="dcterms.date" content="30 de noviembre de 2026" />
+<meta name="description" content="Manual de Reglas" />
+<style>
+/* ==========================================================================
+   Destino Dragón — Manual de Lore
+   Hoja de estilo para el HTML generado con Pandoc 3.x.
+   Se incrusta en el documento final: no hay recursos externos.
+   ========================================================================== */
+
+:root {
+  /* Papel e ink */
+  --paper: #f3ede2;
+  --paper-raised: #fbf7ef;
+  --paper-deep: #ece3d4;
+  --ink: #241f1a;
+  --ink-soft: #3a322a;
+  --muted: #6c5f52;
+  --rule: #d9cdb9;
+
+  /* Acentos */
+  --accent: #8b2f24;
+  --gold: #b8935a;
+  --gold-ink: #7d5f31;
+
+  /* Barra lateral */
+  --sidebar: #211b17;
+  --sidebar-ink: #eadfce;
+  --sidebar-muted: rgba(234, 223, 206, 0.62);
+
+  /* Familias */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial,
+    sans-serif;
+  --mono: "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 312px minmax(0, 1fr);
+  align-items: start;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  line-height: 1.68;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(184, 147, 90, 0.38);
+  color: var(--ink);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.06em;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Enlace de salto para teclado: fuera de pantalla hasta recibir foco. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  padding: 0.7rem 1rem;
+  background: var(--paper-raised);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Barra lateral
+   -------------------------------------------------------------------------- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.35rem 1.2rem;
+  background: var(--sidebar);
+  color: var(--sidebar-ink);
+  border-right: 1px solid rgba(0, 0, 0, 0.28);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(234, 223, 206, 0.26) transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 9px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(234, 223, 206, 0.24);
+  border-radius: 9px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.brand {
+  padding: 0 0.35rem 1.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(234, 223, 206, 0.14);
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  color: var(--sidebar-ink);
+}
+
+.brand-sub {
+  margin: 0.4rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Índice */
+.toc {
+  flex: 1 1 auto;
+  padding-bottom: 1rem;
+}
+
+.toc #TOC,
+.toc nav {
+  margin: 0;
+}
+
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc ul ul {
+  padding-left: 0.85rem;
+  margin: 0.1rem 0 0.15rem;
+}
+
+.toc li {
+  margin: 0;
+}
+
+.toc a {
+  display: block;
+  padding: 0.28rem 0.5rem;
+  border-radius: 3px;
+  color: rgba(234, 223, 206, 0.72);
+  line-height: 1.38;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.toc a:hover {
+  background: rgba(234, 223, 206, 0.075);
+  color: var(--sidebar-ink);
+  text-decoration: none;
+}
+
+.toc a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 3px;
+  color: var(--sidebar-ink);
+}
+
+/* Nivel 1: prólogo y partes */
+.toc #TOC > ul > li > a {
+  font-family: var(--serif);
+  font-size: 0.97rem;
+  color: rgba(234, 223, 206, 0.92);
+  padding: 0.5rem 0.5rem 0.35rem;
+}
+
+.toc #TOC > ul > li + li {
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(234, 223, 206, 0.1);
+}
+
+/* Nivel 2: capítulos */
+.toc #TOC > ul > li > ul > li > a {
+  color: rgba(234, 223, 206, 0.78);
+  font-size: 0.84rem;
+  padding-top: 0.32rem;
+  padding-bottom: 0.32rem;
+}
+
+/* Nivel 3: secciones */
+.toc #TOC > ul > li > ul > li > ul > li > a {
+  color: rgba(234, 223, 206, 0.58);
+  font-size: 0.79rem;
+  padding-top: 0.22rem;
+  padding-bottom: 0.22rem;
+}
+
+.toc #TOC > ul > li > ul > li > ul > li > a:hover {
+  color: var(--sidebar-ink);
+}
+
+.sidebar-foot {
+  margin: auto 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(234, 223, 206, 0.14);
+  color: var(--sidebar-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Columna de lectura
+   -------------------------------------------------------------------------- */
+
+.content {
+  min-width: 0;
+  padding: 3rem 2.5rem 6rem;
+}
+
+.sheet {
+  max-width: 78ch;
+  margin: 0 auto;
+}
+
+/* Portada */
+.titlepage {
+  margin: 0 0 2.75rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.kicker {
+  margin: 0 0 1rem;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.doc-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 4.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin: 0.8rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.26rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.meta {
+  margin: 1.5rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.meta .sep {
+  margin: 0 0.55rem;
+  color: var(--gold);
+}
+
+/* --------------------------------------------------------------------------
+   Cuerpo del documento
+   -------------------------------------------------------------------------- */
+
+.doc {
+  overflow-wrap: break-word;
+}
+
+.doc p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+.doc > p:first-child {
+  margin-top: 0;
+}
+
+/* Títulos */
+.doc h1 {
+  margin: 4.5rem 0 1.5rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  scroll-margin-top: 2rem;
+  text-wrap: balance;
+}
+
+.doc h1:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.doc h2 {
+  margin: 3rem 0 0.85rem;
+  font-family: var(--serif);
+  font-size: 1.72rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  scroll-margin-top: 1.75rem;
+  text-wrap: balance;
+}
+
+.doc h3 {
+  margin: 2.1rem 0 0.55rem;
+  font-family: var(--serif);
+  font-size: 1.34rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  scroll-margin-top: 1.5rem;
+}
+
+.doc h4 {
+  margin: 1.7rem 0 0.45rem;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  color: var(--accent);
+  scroll-margin-top: 1.25rem;
+}
+
+.doc h5,
+.doc h6 {
+  margin: 1.4rem 0 0.4rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.doc h1 + p,
+.doc h2 + p,
+.doc h3 + p,
+.doc h4 + p {
+  margin-top: 0;
+}
+
+/* Listas */
+.doc ul,
+.doc ol {
+  margin: 0 0 1.1em;
+  padding-left: 1.4em;
+}
+
+.doc li {
+  margin: 0.28em 0;
+  padding-left: 0.15em;
+}
+
+.doc li > ul,
+.doc li > ol {
+  margin: 0.3em 0 0.2em;
+}
+
+.doc ul > li::marker {
+  color: var(--gold);
+  font-size: 0.9em;
+}
+
+.doc ol > li::marker {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Definiciones */
+.doc dl {
+  margin: 0 0 1.2em;
+}
+
+.doc dt {
+  margin-top: 0.9em;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.doc dd {
+  margin: 0.25em 0 0 1.4em;
+  color: var(--ink-soft);
+}
+
+/* Citas */
+.doc blockquote {
+  margin: 1.7rem 0;
+  padding: 1.05rem 1.4rem;
+  border-left: 3px solid var(--gold);
+  background: var(--paper-raised);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.doc blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.doc blockquote blockquote {
+  margin: 0.9rem 0;
+  background: transparent;
+  border-left-color: var(--rule);
+}
+
+.doc blockquote cite,
+.doc blockquote footer {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+/* Tablas */
+.doc table {
+  width: 100%;
+  margin: 1.6rem 0 2rem;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.doc caption {
+  caption-side: top;
+  margin-bottom: 0.55rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  text-align: left;
+}
+
+.doc thead th {
+  padding: 0.55rem 0.75rem;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-align: left;
+  vertical-align: bottom;
+  color: var(--ink-soft);
+}
+
+.doc tbody td {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.doc tbody tr:nth-child(even) {
+  background: rgba(184, 147, 90, 0.075);
+}
+
+.doc tbody tr:hover {
+  background: rgba(184, 147, 90, 0.13);
+}
+
+.doc tbody th {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--rule);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Código */
+.doc code {
+  padding: 0.1em 0.34em;
+  background: var(--paper-deep);
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: #4a3b31;
+}
+
+.doc pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  background: #efe7d9;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.doc pre code {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  font-size: inherit;
+  color: var(--ink-soft);
+}
+
+.doc kbd {
+  padding: 0.12em 0.4em;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--paper-raised);
+  font-family: var(--mono);
+  font-size: 0.82em;
+}
+
+/* Separadores */
+.doc hr {
+  width: 100%;
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* Imágenes y figuras */
+.doc figure {
+  margin: 1.8rem 0;
+}
+
+.doc figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Notas al pie */
+.doc sup,
+.doc .footnote-ref {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+.doc .footnotes {
+  margin-top: 3.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.doc .footnotes ol {
+  padding-left: 1.3em;
+}
+
+.doc .footnotes li {
+  margin-bottom: 0.45em;
+}
+
+/* Fragmentos de Pandoc con identificadores propios */
+.doc .section {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Adaptación a pantallas estrechas
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  body {
+    grid-template-columns: 284px minmax(0, 1fr);
+  }
+
+  .content {
+    padding: 2.5rem 2rem 5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    width: 100%;
+    padding: 1.6rem 1.4rem 1.2rem;
+    border-right: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+    overscroll-behavior: auto;
+  }
+
+  .brand {
+    padding-bottom: 1rem;
+  }
+
+  .toc {
+    max-height: 45vh;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+
+  .sidebar-foot {
+    margin-top: 1rem;
+  }
+
+  .content {
+    padding: 2.1rem 1.35rem 4rem;
+  }
+
+  .titlepage {
+    margin-bottom: 2.2rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .doc h1 {
+    margin-top: 3.2rem;
+    font-size: 1.9rem;
+  }
+
+  .doc h2 {
+    font-size: 1.55rem;
+  }
+
+  .doc table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .doc thead th,
+  .doc tbody td,
+  .doc tbody th {
+    min-width: 6.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 1.7rem 1.1rem 3.5rem;
+  }
+
+  .doc-title {
+    font-size: 2.1rem;
+  }
+
+  .subtitle {
+    font-size: 1.14rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Impresión
+   -------------------------------------------------------------------------- */
+
+@media print {
+  @page {
+    margin: 20mm 18mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+
+  body {
+    display: block;
+  }
+
+  .sidebar,
+  .skip-link {
+    display: none;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  .sheet {
+    max-width: none;
+    margin: 0;
+  }
+
+  .titlepage {
+    border-bottom: 1px solid #999;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .kicker {
+    color: #000;
+  }
+
+  .subtitle,
+  .meta {
+    color: #333;
+  }
+
+  .doc a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .doc h1 {
+    margin: 0 0 1.1rem;
+    padding-top: 0;
+    border-top: 0;
+    font-size: 20pt;
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .doc h1:first-of-type {
+    page-break-before: avoid;
+    break-before: auto;
+    margin-top: 2.2rem;
+  }
+
+  .doc h2 {
+    page-break-after: avoid;
+    break-after: avoid;
+    font-size: 15pt;
+  }
+
+  .doc h3,
+  .doc h4 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .doc table,
+  .doc blockquote,
+  .doc pre,
+  .doc figure {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .doc table {
+    display: table;
+    overflow: visible;
+    font-size: 9pt;
+  }
+
+  .doc thead {
+    display: table-header-group;
+  }
+
+  .doc tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .doc thead th {
+    background: #eee;
+    color: #000;
+    border-color: #888;
+  }
+
+  .doc tbody td,
+  .doc tbody th {
+    border-color: #888;
+  }
+
+  .doc tbody tr:nth-child(even) {
+    background: #f7f7f7;
+  }
+
+  .doc tbody tr:hover {
+    background: transparent;
+  }
+
+  .doc blockquote {
+    background: transparent;
+    border-left: 2px solid #000;
+    color: #000;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<nav class="sidebar" aria-label="Navegación del manual">
+  <div class="brand">
+    <p class="brand-title">Destino Dragón</p>
+    <p class="brand-sub">Manual de Reglas</p>
+  </div>
+  <div class="toc">
+    <nav id="TOC" role="doc-toc" aria-label="Índice">
+<ul>
+<li><a href="#parte-i-introducción" id="toc-parte-i-introducción">Parte
+I — Introducción</a>
+<ul>
+<li><a href="#qué-es-destino-dragón" id="toc-qué-es-destino-dragón">1.
+Qué es Destino Dragón</a></li>
+<li><a href="#cómo-usar-este-manual" id="toc-cómo-usar-este-manual">2.
+Cómo usar este manual</a></li>
+<li><a href="#convenciones-del-libro" id="toc-convenciones-del-libro">3.
+Convenciones del libro</a></li>
+</ul></li>
+<li><a href="#parte-ii-núcleo-del-sistema"
+id="toc-parte-ii-núcleo-del-sistema">Parte II — Núcleo del Sistema</a>
+<ul>
+<li><a href="#el-sistema-de-tiradas-roll-keep-xky"
+id="toc-el-sistema-de-tiradas-roll-keep-xky">1. El Sistema de Tiradas:
+Roll &amp; Keep (XkY)</a></li>
+<li><a href="#dificultad-y-aumentos" id="toc-dificultad-y-aumentos">2.
+Dificultad y Aumentos</a></li>
+<li><a href="#límites-de-dados-y-regla-de-conversión-10k5"
+id="toc-límites-de-dados-y-regla-de-conversión-10k5">3. Límites de Dados
+y Regla de Conversión (10k5)</a></li>
+<li><a href="#límites-y-progresión-de-personaje"
+id="toc-límites-y-progresión-de-personaje">4. Límites y Progresión de
+Personaje</a></li>
+</ul></li>
+<li><a href="#parte-iii-creación-y-progresión-de-personaje"
+id="toc-parte-iii-creación-y-progresión-de-personaje">Parte III —
+Creación y Progresión de Personaje</a>
+<ul>
+<li><a href="#proceso-de-creación-nivel-1"
+id="toc-proceso-de-creación-nivel-1">1. Proceso de Creación (Nivel
+1)</a></li>
+<li><a href="#tabla-de-costos-de-experiencia"
+id="toc-tabla-de-costos-de-experiencia">2. Tabla de Costos de
+Experiencia</a></li>
+<li><a href="#límites-de-desarrollo" id="toc-límites-de-desarrollo">3.
+Límites de Desarrollo</a></li>
+<li><a href="#progresión-y-subida-de-nivel"
+id="toc-progresión-y-subida-de-nivel">4. Progresión y Subida de
+Nivel</a></li>
+<li><a href="#atributos" id="toc-atributos">5. Atributos</a></li>
+<li><a href="#resistencias" id="toc-resistencias">6.
+Resistencias</a></li>
+<li><a href="#equipamiento-inicial" id="toc-equipamiento-inicial">7.
+Equipamiento Inicial</a></li>
+<li><a href="#habilidades-generales" id="toc-habilidades-generales">8.
+Habilidades Generales</a></li>
+<li><a href="#conocimientos" id="toc-conocimientos">9.
+Conocimientos</a></li>
+<li><a href="#habilidades-de-creación-de-equipo"
+id="toc-habilidades-de-creación-de-equipo">10. Habilidades de Creación
+de Equipo</a></li>
+<li><a href="#talentos-pasivos" id="toc-talentos-pasivos">11. Talentos
+Pasivos</a></li>
+<li><a href="#estilos-de-combate-y-armamento"
+id="toc-estilos-de-combate-y-armamento">12. Estilos de Combate y
+Armamento</a></li>
+</ul></li>
+<li><a href="#parte-iv-recursos-del-personaje"
+id="toc-parte-iv-recursos-del-personaje">Parte IV — Recursos del
+Personaje</a>
+<ul>
+<li><a href="#sistema-de-esfuerzo-recurso-físico"
+id="toc-sistema-de-esfuerzo-recurso-físico">1. Sistema de Esfuerzo
+(Recurso Físico)</a></li>
+<li><a href="#sistema-de-maná-recurso-mágico"
+id="toc-sistema-de-maná-recurso-mágico">2. Sistema de Maná (Recurso
+Mágico)</a></li>
+<li><a href="#estados-de-agotamiento-0-en-esfuerzo-o-maná"
+id="toc-estados-de-agotamiento-0-en-esfuerzo-o-maná">3. Estados de
+Agotamiento: 0 en Esfuerzo o Maná</a></li>
+<li><a href="#puntos-de-interpretación-y-puntos-heroicos"
+id="toc-puntos-de-interpretación-y-puntos-heroicos">4. Puntos de
+Interpretación y Puntos Heroicos</a></li>
+<li><a href="#regla-de-fama" id="toc-regla-de-fama">5. Regla de
+Fama</a></li>
+<li><a href="#sangre-de-dragón-esencia-divina"
+id="toc-sangre-de-dragón-esencia-divina">6. Sangre de Dragón / Esencia
+Divina</a></li>
+<li><a href="#ancestros-el-poder-de-la-leyenda"
+id="toc-ancestros-el-poder-de-la-leyenda">7. Ancestros (El Poder de la
+Leyenda)</a></li>
+<li><a href="#forma-de-batalla" id="toc-forma-de-batalla">8. Forma de
+Batalla</a></li>
+</ul></li>
+<li><a href="#parte-v-combate" id="toc-parte-v-combate">Parte V —
+Combate</a>
+<ul>
+<li><a href="#iniciativa" id="toc-iniciativa">1. Iniciativa</a></li>
+<li><a href="#distancias-y-alcances" id="toc-distancias-y-alcances">2.
+Distancias y Alcances</a></li>
+<li><a href="#estructura-del-turno" id="toc-estructura-del-turno">3.
+Estructura del Turno</a></li>
+<li><a href="#defensa-física" id="toc-defensa-física">4. Defensa
+Física</a></li>
+<li><a href="#salud-daño-y-heridas" id="toc-salud-daño-y-heridas">5.
+Salud, Daño y Heridas</a></li>
+<li><a href="#afinidad-elemental" id="toc-afinidad-elemental">6.
+Afinidad Elemental</a></li>
+<li><a href="#maniobras-de-combate" id="toc-maniobras-de-combate">7.
+Maniobras de Combate</a></li>
+<li><a href="#habilidades-especiales" id="toc-habilidades-especiales">8.
+Habilidades Especiales</a></li>
+<li><a href="#terror-y-corrupción" id="toc-terror-y-corrupción">9.
+Terror y Corrupción</a></li>
+<li><a href="#estados-de-condición" id="toc-estados-de-condición">10.
+Estados de Condición</a></li>
+<li><a href="#moribundo-estabilización-y-muerte"
+id="toc-moribundo-estabilización-y-muerte">11. Moribundo, Estabilización
+y Muerte</a></li>
+<li><a href="#curación-y-descanso" id="toc-curación-y-descanso">12.
+Curación y Descanso</a></li>
+<li><a href="#daño-por-caída" id="toc-daño-por-caída">13. Daño por
+Caída</a></li>
+</ul></li>
+<li><a href="#parte-vi-magia-el-compendio-arcano"
+id="toc-parte-vi-magia-el-compendio-arcano">Parte VI — Magia: El
+Compendio Arcano</a>
+<ul>
+<li><a href="#dominios-mágicos" id="toc-dominios-mágicos">1. Dominios
+Mágicos</a></li>
+<li><a href="#alcance-y-área-de-efecto"
+id="toc-alcance-y-área-de-efecto">2. Alcance y Área de Efecto</a></li>
+<li><a href="#dificultad-de-canalizacion"
+id="toc-dificultad-de-canalizacion">3. Dificultad de
+Canalizacion</a></li>
+<li><a href="#manejo-de-hechizos-en-combate"
+id="toc-manejo-de-hechizos-en-combate">4. Manejo de Hechizos en
+Combate</a></li>
+<li><a href="#las-10-tradiciones-mágicas"
+id="toc-las-10-tradiciones-mágicas">5. Las 10 Tradiciones
+Mágicas</a></li>
+<li><a href="#herramientas-y-catalizadores-mágicos"
+id="toc-herramientas-y-catalizadores-mágicos">6. Herramientas y
+Catalizadores Mágicos</a></li>
+</ul></li>
+<li><a href="#parte-vii-equipo-y-economía"
+id="toc-parte-vii-equipo-y-economía">Parte VII — Equipo y Economía</a>
+<ul>
+<li><a href="#calidad-y-desgaste-del-equipo"
+id="toc-calidad-y-desgaste-del-equipo">1. Calidad y Desgaste del
+Equipo</a></li>
+<li><a href="#creación-de-equipo" id="toc-creación-de-equipo">2.
+Creación de Equipo</a></li>
+<li><a href="#niveles-y-costos-de-las-mejoras"
+id="toc-niveles-y-costos-de-las-mejoras">3. Niveles y Costos de las
+Mejoras</a></li>
+<li><a href="#clasificación-de-objetos-mágicos"
+id="toc-clasificación-de-objetos-mágicos">4. Clasificación de Objetos
+Mágicos</a></li>
+<li><a href="#monturas-y-bestias-de-compañía"
+id="toc-monturas-y-bestias-de-compañía">5. Monturas y Bestias de
+Compañía</a></li>
+<li><a href="#comercio-y-transacciones"
+id="toc-comercio-y-transacciones">6. Comercio y Transacciones</a></li>
+<li><a href="#vida-cotidiana-alojamiento-comidas-y-bebidas"
+id="toc-vida-cotidiana-alojamiento-comidas-y-bebidas">7. Vida Cotidiana:
+Alojamiento, Comidas y Bebidas</a></li>
+<li><a href="#accesorios" id="toc-accesorios">8. Accesorios</a></li>
+<li><a href="#beneficios-por-misiones-y-gremios"
+id="toc-beneficios-por-misiones-y-gremios">9. Beneficios por Misiones y
+Gremios</a></li>
+<li><a href="#capacidad-de-carga" id="toc-capacidad-de-carga">10.
+Capacidad de Carga</a></li>
+</ul></li>
+<li><a href="#parte-viii-exploración-recolección-y-compañía"
+id="toc-parte-viii-exploración-recolección-y-compañía">Parte VIII —
+Exploración, Recolección y Compañía</a>
+<ul>
+<li><a href="#recolección-de-materiales-biológicos"
+id="toc-recolección-de-materiales-biológicos">1. Recolección de
+Materiales Biológicos</a></li>
+<li><a href="#saqueo-de-monstruos-extracción-de-materiales"
+id="toc-saqueo-de-monstruos-extracción-de-materiales">2. Saqueo de
+Monstruos (extracción de materiales)</a></li>
+<li><a href="#compañeros-y-npcs-no-heroicos"
+id="toc-compañeros-y-npcs-no-heroicos">3. Compañeros y NPCs No
+Heroicos</a></li>
+</ul></li>
+<li><a
+href="#parte-ix-herramientas-del-narrador-monstruos-hordas-y-recompensas"
+id="toc-parte-ix-herramientas-del-narrador-monstruos-hordas-y-recompensas">Parte
+IX — Herramientas del Narrador: Monstruos, Hordas y Recompensas</a>
+<ul>
+<li><a href="#creación-de-monstruos-y-adversarios"
+id="toc-creación-de-monstruos-y-adversarios">1. Creación de Monstruos y
+Adversarios</a></li>
+<li><a href="#hordas-y-enjambres" id="toc-hordas-y-enjambres">2. Hordas
+y Enjambres</a></li>
+<li><a href="#directrices-de-recompensas"
+id="toc-directrices-de-recompensas">3. Directrices de
+Recompensas</a></li>
+</ul></li>
+<li><a href="#parte-x-apéndices" id="toc-parte-x-apéndices">Parte X —
+Apéndices</a>
+<ul>
+<li><a href="#apéndice-a-glosario" id="toc-apéndice-a-glosario">Apéndice
+A — Glosario</a></li>
+<li><a href="#apéndice-b-dificultades-comunes"
+id="toc-apéndice-b-dificultades-comunes">Apéndice B — Dificultades
+Comunes</a></li>
+</ul></li>
+</ul>
+    </nav>
+  </div>
+  <p class="sidebar-foot">Documento de trabajo</p>
+</nav>
+<main class="content" id="contenido">
+  <div class="sheet">
+    <header class="titlepage">
+      <p class="kicker">Sistema de juego</p>
+      <h1 class="doc-title">Destino Dragón</h1>
+      <p class="subtitle">Manual de Reglas</p>
+      <p class="meta"><span class="author">Proyecto Destino
+Dragón</span><span class="sep" aria-hidden="true">·</span><span class="date">30
+de noviembre de 2026</span></p>
+    </header>
+    <article class="doc">
+<p><em>Reescritura estructurada del documento original. La organización,
+la titulación y la redacción son propias; las fórmulas y mecánicas
+vigentes son las que figuran en este manual.</em></p>
+<hr />
+<h2 id="parte-i-introducción">Parte I — Introducción</h2>
+<h3 id="qué-es-destino-dragón">1. Qué es Destino Dragón</h3>
+<p>Destino Dragón es un juego de rol de high fantasy heroico donde los
+personajes jugadores no son aventureros corrientes, sino leyendas en
+formación. El sistema pone énfasis en tres pilares: la
+<strong>construcción modular</strong> de personajes sin clases, el
+<strong>combate táctico</strong> con economía de acciones clara, y la
+<strong>magia configurable</strong> que invita a diseñar hechizos
+propios combinando dominios.</p>
+<p>Se juega conversando: un jugador asume el rol del
+<strong>Narrador</strong>, describe el mundo y las consecuencias,
+mientras el resto describe las acciones de sus personajes y las resuelve
+con las reglas de este manual. Todo lo demás — diálogos, exploración,
+decisiones — es puro teatro narrativo.</p>
+<h3 id="cómo-usar-este-manual">2. Cómo usar este manual</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Contenido</th>
+<th>Quién la usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>II. Núcleo del Sistema</strong></td>
+<td>Tiradas, dificultad, límites</td>
+<td>Todos</td>
+</tr>
+<tr>
+<td><strong>III. Creación de Personaje</strong></td>
+<td>Atributos, habilidades, talentos, estilos</td>
+<td>Jugadores</td>
+</tr>
+<tr>
+<td><strong>IV. Recursos del Personaje</strong></td>
+<td>Esfuerzo, Maná, Puntos, Fama, Esencias</td>
+<td>Jugadores</td>
+</tr>
+<tr>
+<td><strong>V. Combate</strong></td>
+<td>Iniciativa, turno, daño, maniobras, terror</td>
+<td>Todos</td>
+</tr>
+<tr>
+<td><strong>VI. Magia</strong></td>
+<td>Dominios, tradiciones, catalizadores</td>
+<td>Jugadores</td>
+</tr>
+<tr>
+<td><strong>VII. Equipo y Economía</strong></td>
+<td>Fabricación, mejoras, precios, comercio</td>
+<td>Jugadores</td>
+</tr>
+<tr>
+<td><strong>VIII. Exploración y Compañía</strong></td>
+<td>Recolecta, botín, compañeros</td>
+<td>Jugadores</td>
+</tr>
+<tr>
+<td><strong>IX. Herramientas del Narrador</strong></td>
+<td>Monstruos, hordas, recompensas</td>
+<td>Narrador</td>
+</tr>
+<tr>
+<td><strong>X. Apéndices</strong></td>
+<td>Glosario, tablas de referencia rápida</td>
+<td>Todos</td>
+</tr>
+</tbody>
+</table>
+<h3 id="convenciones-del-libro">3. Convenciones del libro</h3>
+<p><strong>Notación de tiradas (XkY):</strong> se utiliza en todo el
+manual la notación <code>XkY</code>, que significa “tirar X dados de 10
+caras y conservar los Y con mayor resultado” (ver Parte II).</p>
+<p><strong>Formulas:</strong> se presentan en bloques destacados.
+Ejemplo:
+<code>Maná = Resistencia Espiritual × (Nivel + Tradición Mágica × 2)</code>.</p>
+<p><strong>Unidades y distancias:</strong> todas las distancias del
+manual se expresan en <strong>metros</strong>. Para partidas con mapa
+táctico rige la equivalencia única:</p>
+<blockquote>
+<p><strong>1 casilla = 1,5 metros</strong></p>
+</blockquote>
+<p>Un personaje siempre puede desplazarse <strong>6 casillas = 9
+metros</strong> por turno (ver Parte V).</p>
+<p><strong>Monedas:</strong> la economía usa tres denominaciones
+básicas:</p>
+<table>
+<thead>
+<tr>
+<th>Moneda</th>
+<th>Abreviatura</th>
+<th>Conversión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Piezas de cobre</td>
+<td>pc</td>
+<td>10 pc = 1 pp</td>
+</tr>
+<tr>
+<td>Piezas de plata</td>
+<td>pp</td>
+<td>10 pp = 1 po</td>
+</tr>
+<tr>
+<td>Piezas de oro</td>
+<td>po</td>
+<td>Moneda de referencia</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abreviaturas frecuentes:</strong> - <strong>RE / RM / REm /
+REs:</strong> Resistencias Física, Mental, Emocional y Espiritual. -
+<strong>DF:</strong> Defensa Física. - <strong>HP:</strong> Puntos de
+Vida. - <strong>PM:</strong> Puntos de Maná. - <strong>XP:</strong>
+Puntos de Experiencia. - <strong>SD/ED:</strong> Sangre de Dragón /
+Esencia Divina. - <strong>Aumento:</strong> cada 5 puntos en que el
+resultado final supera la Dificultad; extiende el efecto o añade
+beneficios (ver Parte II).</p>
+<hr />
+<h2 id="parte-ii-núcleo-del-sistema">Parte II — Núcleo del Sistema</h2>
+<h3 id="el-sistema-de-tiradas-roll-keep-xky">1. El Sistema de Tiradas:
+Roll &amp; Keep (XkY)</h3>
+<p>Toda acción incierta se resuelve con el motor <strong>Roll &amp;
+Keep</strong>: el personaje lanza una reserva de dados de 10 caras (d10)
+determinada por la suma de un <strong>Atributo</strong> y una
+<strong>Habilidad</strong>, y conserva los dados con mayor resultado
+equivalentes al valor de su <strong>Atributo</strong>.</p>
+<blockquote>
+<p><strong>Fórmula de Reserva:</strong> las tiradas son de
+<strong>(Atributo + Habilidad) k Atributo</strong> <em>(Ejemplo: Fuerza
+3 + Atletismo 2 = tirada de 5k3: lanza 5 dados, conserva los 3 más altos
+y suma sus resultados.)</em></p>
+</blockquote>
+<p><strong>Explosión de Dados (10s):</strong> Si un dado muestra un
+<strong>10</strong>, este explota: se suman los 10 puntos base al total
+y el dado se vuelve a tirar para acumular resultado adicional. Un dado
+puede explotar de forma encadenada si repite 10s.</p>
+<p><strong>Anulación por Unos (1s):</strong> Cada <strong>1</strong>
+obtenido en cualquier dado de la tirada — sea guardado o no —
+<strong>anula la explosión de un 10</strong>. El 10 anulado sigue
+puntuando sus 10 puntos base, pero pierde el derecho a volver a
+tirarse.</p>
+<blockquote>
+<p><strong>Lectura rápida:</strong> los 10 hacen que el dado se vuelva a
+tirar y se sume; los 1 apagan una explosión. Los 1 que quedan sin 10 que
+anular (“1 libres”) tienen relevancia en el desgaste de equipo (Parte
+VII).</p>
+</blockquote>
+<h3 id="dificultad-y-aumentos">2. Dificultad y Aumentos</h3>
+<p>Toda tirada busca igualar o superar una <strong>Dificultad</strong>
+establecida por el Narrador o por la regla correspondiente (las fórmulas
+comunes de dificultad se agrupan en el Apéndice de Tiradas Comunes).</p>
+<p>Un <strong>Aumento</strong> se obtiene por cada <strong>5
+puntos</strong> en que el resultado final supera la Dificultad: el
+primero con <strong>+5</strong>, el segundo con <strong>+10</strong>, el
+tercero con <strong>+15</strong>, y así sucesivamente. El <strong>10
+natural</strong> no otorga Aumentos por sí mismo: solo habilita la
+<strong>explosión del dado</strong> (ver arriba). Cada Aumento sirve
+como un grado adicional de éxito: habilidades específicas pueden usar
+los Aumentos para sumar objetivos adicionales, extender duraciones o
+expandir efectos (la regla de uso se describe en cada habilidad), y
+algunas reglas exigen <strong>dos Aumentos</strong> (superar la
+Dificultad por 10).</p>
+<p><strong>Tiradas enfrentadas:</strong> cuando dos personajes compiten
+directamente (Grito de Guerra, Provocar, regateo, sigilo contra
+percepción…), ambos tiran <code>Atributo + Habilidad k Atributo</code> y
+<strong>gana el resultado más alto</strong>. En caso de empate, se
+desempata al estilo de la Iniciativa (mayor nivel de Reflejos → mayor
+Atributo → simultáneo); si el escenario lo permite, ambos sufren las
+consecuencias..</p>
+<h3 id="límites-de-dados-y-regla-de-conversión-10k5">3. Límites de Dados
+y Regla de Conversión (10k5)</h3>
+<p>La reserva física máxima de dados que un personaje puede lanzar y
+conservar es <strong>10k5</strong> (10 dados tirados, conservando los 5
+mejores).</p>
+<p>Si por efecto de habilidades, magia, Ancestros o uso de Puntos
+Heroicos/Interpretación la reserva calculada supera estos valores, la
+regla se convierte:</p>
+<ol type="1">
+<li><strong>Exceso de dados a tirar (&gt;10):</strong> por cada 2 dados
+adicionales por encima de 10, el personaje obtiene <strong>+1 dado a
+conservar</strong> (hasta un máximo de 5 conservados).</li>
+<li><strong>Exceso de dados a conservar (&gt;5):</strong> por cada 1
+dado adicional por encima de 5, el personaje recibe un
+<strong>bonificador plano de +5 puntos</strong> al resultado final.</li>
+<li><strong>Exceso residual a tirar:</strong> si al alcanzar el tope de
+5 conservados aún quedan dados a tirar por encima de 10, cada 2 dados
+sobrantes se convierte en un bonificador plano de <strong>+5
+puntos</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Ejemplo 1:</strong> una tirada calculada de 13k6 se convierte
+en <strong>10k5 + 10 puntos planos</strong>: +5 por el dado sobrante de
+la K (6 → 5) y +5 por los 3 dados sobrantes de la X (13 → 10), que se
+convierten de a pares.</p>
+</blockquote>
+<blockquote>
+<p><strong>Ejemplo 2:</strong> una tirada de 14k7 se convierte en
+<strong>10k5 + 20 puntos planos</strong>: +10 por los 2 dados sobrantes
+de la K (7 → 5) y +10 por los 4 dados sobrantes de la X (14 → 10).</p>
+</blockquote>
+<blockquote>
+<p><strong>Nota:</strong> los dados a tirar sobrantes se convierten de a
+pares (cada 2 sobre el tope de tirados aportan +5): un unico dado
+sobrante no aporta bonificador.</p>
+</blockquote>
+<h3 id="límites-y-progresión-de-personaje">4. Límites y Progresión de
+Personaje</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nivel de Personaje</strong></td>
+<td>Rango de 1 a 5 (nivel máximo)</td>
+</tr>
+<tr>
+<td><strong>Atributos y Habilidades</strong></td>
+<td>Máximo = Nivel + 2, con tope absoluto de <strong>5</strong></td>
+</tr>
+<tr>
+<td><strong>Tradición Mágica y Dominios Mágicos</strong></td>
+<td>Rango de <strong>0 a 3</strong>; su máximo en cualquier momento es
+igual al Nivel del personaje</td>
+</tr>
+<tr>
+<td><strong>Resistencias</strong></td>
+<td>Máximo = Nivel + 2 (tope absoluto de 5)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sobre el tope de Dominios (regla de nivel de
+hechizo):</strong> un personaje puede tener cada Dominio Mágico en
+<strong>un valor natural máximo de 3</strong>. Un hechizo formulado
+exclusivamente con sus dominios propios alcanza hasta <strong>Nivel
+3</strong>. Los dominios de mayor rango (Nivel 4, 5 y 6) solo son
+accesibles incorporando el dominio especial <strong>Potencia
+Mágica</strong> al conjuro (ver Parte VI): la suma del Dominio base del
+hechizo más Potencia Mágica define el nivel total del efecto.</p>
+<blockquote>
+<p><em>(Ejemplo: Fuego 3 + Potencia 3 produce un hechizo de Nivel
+6.)</em></p>
+</blockquote>
+<hr />
+<h2 id="parte-iii-creación-y-progresión-de-personaje">Parte III —
+Creación y Progresión de Personaje</h2>
+<h3 id="proceso-de-creación-nivel-1">1. Proceso de Creación (Nivel
+1)</h3>
+<p>El sistema de progresión de Destino Dragón se basa en la inversión
+directa de <strong>Puntos de Experiencia (XP)</strong>: se compran
+niveles en atributos, habilidades, maniobras y dominios mágicos,
+construyendo al personaje de forma modular y sin clases.</p>
+<p>Todo personaje recién creado comienza en <strong>Nivel 1</strong>
+con:</p>
+<ul>
+<li><strong>Atributos Iniciales:</strong> los 8 Atributos (Fuerza,
+Destreza, Inteligencia, Percepción, Coraje, Carisma, Voluntad,
+Consciencia) comienzan de forma gratuita en valor 1.</li>
+<li><strong>Puntos Iniciales:</strong> el jugador dispone de <strong>150
+XP</strong> para personalizar al héroe.</li>
+<li><strong>Equipamiento Inicial:</strong> ver sección 7 de esta
+parte.</li>
+</ul>
+<h3 id="tabla-de-costos-de-experiencia">2. Tabla de Costos de
+Experiencia</h3>
+<p>El costo indicado es por cada nivel o punto que se desee adquirir o
+incrementar:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Categoría de Mejora</th>
+<th>Costo por Nivel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atributos, Tradiciones Mágicas, Dominios Mágicos, Maniobras de
+Combate, Habilidades Especiales y Talentos Pasivos</td>
+<td><strong>4 XP</strong></td>
+</tr>
+<tr>
+<td>Habilidades Generales, Conocimientos, Estilos de Combate y
+Habilidades de Creación de Equipo</td>
+<td><strong>2 XP</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="límites-de-desarrollo">3. Límites de Desarrollo</h3>
+<p>Para evitar concentración extrema de poder, ninguna característica
+supera el límite del Nivel del personaje:</p>
+<ul>
+<li><strong>Características Base</strong> (Atributos, Habilidades
+Generales, Estilos, Habilidades de Creación, Conocimientos): máximo
+<strong>Nivel + 2</strong> (tope absoluto 5). <em>A Nivel 1, máximo
+3.</em></li>
+<li><strong>Características Especiales</strong> (Dominios Mágicos,
+Maniobras, Habilidades Especiales, Talentos Pasivos): máximo igual al
+<strong>Nivel</strong> (tope absoluto 3). <em>A Nivel 1 solo se pueden
+adquirir a nivel 1.</em></li>
+</ul>
+<h3 id="progresión-y-subida-de-nivel">4. Progresión y Subida de
+Nivel</h3>
+<p>El Narrador otorga experiencia al finalizar cada sesión según los
+logros, la interpretación y el avance de la trama. Los jugadores
+invierten su XP acumulada cuando quieran (típicamente entre sesiones o
+durante descansos largos).</p>
+<p>El Nivel del Personaje aumenta automáticamente al alcanzar los hitos
+de XP acumulada:</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>XP invertida histórica total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>150 (Creación)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>200</td>
+</tr>
+<tr>
+<td>3</td>
+<td>250</td>
+</tr>
+<tr>
+<td>4</td>
+<td>300</td>
+</tr>
+<tr>
+<td>5</td>
+<td>350</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>El Límite del Héroe:</strong> el Nivel 5 es el pináculo de la
+perfección mortal; al alcanzar los 350 XP invertidos el personaje deja
+de acumular experiencia, convertido en una leyenda viviente.</p>
+</blockquote>
+<h3 id="atributos">5. Atributos</h3>
+<p>Los Atributos representan las capacidades innatas — físicas,
+mentales, emocionales y espirituales — del personaje. Son la base sobre
+la que se construyen todas las acciones del juego y se organizan en
+<strong>4 categorías de 2 Atributos cada una</strong>.</p>
+<h4 id="categoría-1-atributos-físicos">Categoría 1: Atributos
+Físicos</h4>
+<p>El potencial del cuerpo biológico, la masa muscular y la capacidad
+motora.</p>
+<ul>
+<li><strong>Fuerza:</strong> potencia bruta, masa muscular, capacidad de
+carga e impacto en combate cuerpo a cuerpo. Rige las tiradas de proezas
+de fuerza y el daño de las armas cuerpo a cuerpo.</li>
+<li><strong>Destreza:</strong> agilidad, reflejos, equilibrio, velocidad
+de reacción y precisión. Rige la capacidad de golpear, esquivar y
+realizar maniobras acrobáticas o sigilosas.</li>
+</ul>
+<h4 id="categoría-2-atributos-mentales">Categoría 2: Atributos
+Mentales</h4>
+<p>La agudeza cognitiva, la capacidad analítica y el procesamiento del
+entorno.</p>
+<ul>
+<li><strong>Inteligencia:</strong> razonamiento lógico, memoria,
+aprendizaje formal y comprensión académica o arcana. Rige la resolución
+de dilemas complejos y el estudio de disciplinas complicadas.</li>
+<li><strong>Percepción:</strong> agudeza sensorial, intuición,
+conciencia del entorno y capacidad de notar detalles imperceptibles.
+Rige la detección de peligros, emboscadas e ilusiones.</li>
+</ul>
+<h4 id="categoría-3-atributos-emocionales">Categoría 3: Atributos
+Emocionales</h4>
+<p>La firmeza de ánimo, el control pasional y el impacto de la
+personalidad sobre otros.</p>
+<ul>
+<li><strong>Coraje:</strong> valor interior, ímpetu, tenacidad y
+fortaleza de ánimo para no ceder ante el miedo, el horror o la
+desesperación. Rige la compostura bajo presión extrema y el empuje en
+combate.</li>
+<li><strong>Carisma:</strong> presencia social, encanto natural,
+elocuencia y capacidad de fascinar o intimidar. Rige la persuasión, la
+diplomacia y el liderazgo verbal o corporal.</li>
+</ul>
+<h4 id="categoría-4-atributos-espirituales">Categoría 4: Atributos
+Espirituales</h4>
+<p>La fuerza del alma, la sintonía mística y la conexión con las fuerzas
+primordiales.</p>
+<ul>
+<li><strong>Voluntad:</strong> fuerza de la propia esencia espiritual;
+la capacidad de imponer el ser sobre la realidad y resistir ser
+doblegado por fuerzas externas. Rige la canalización de hechizos de gran
+poder.</li>
+<li><strong>Consciencia:</strong> sintonía mística con el cosmos,
+percepción astral y sensibilidad hacia las corrientes de Maná y los
+planos divinos o espirituales.</li>
+</ul>
+<h3 id="resistencias">6. Resistencias</h3>
+<p>Cada categoría de Atributos define una <strong>defensa
+pasiva</strong> o Resistencia frente a efectos adversos, amenazas o
+ataques que busquen dañar o alterar esa faceta del personaje.</p>
+<blockquote>
+<p><strong>Fórmula:</strong> Resistencia = (Atributo A + Atributo B) / 2
+<em>(redondeado hacia abajo)</em> <strong>Límite:</strong> la
+Resistencia de cualquier categoría jamás supera el valor de
+<strong>Nivel + 2</strong> (tope absoluto 5).</p>
+</blockquote>
+<ul>
+<li><strong>Resistencia Física:</strong> umbral de protección frente al
+daño físico directo. Además, su valor determina la tasa de recuperación
+de <strong>Esfuerzo</strong> por turno y es clave para el cálculo del
+Esfuerzo Máximo.</li>
+<li><strong>Resistencia Mental:</strong> barrera psíquica contra
+ilusiones, ataques mentales y manipulación cognitiva o intentos de
+escudriñar los pensamientos del personaje.</li>
+<li><strong>Resistencia Emocional:</strong> contención defensiva ante
+provocaciones, pánico, tortura psicológica, manipulación social o
+ataques que busquen quebrar la moral del personaje.</li>
+<li><strong>Resistencia Espiritual:</strong> protección mística contra
+maldiciones, ataques espirituales directos y perturbaciones arcanas.
+Además, es el multiplicador base de la reserva máxima de
+<strong>Maná</strong> y su tasa de recarga en descanso.</li>
+</ul>
+<h3 id="equipamiento-inicial">7. Equipamiento Inicial</h3>
+<p>Todas las piezas de equipamiento inicial (armas, armaduras y escudos)
+poseen <strong>Calidad 2</strong>, son mundanas (sin propiedades
+mágicas) y corresponden a la armadura básica y al arma del Estilo de
+Combate donde se invirtió XP. Los personajes comienzan con una cantidad
+de monedas discrecional, determinada por el Narrador según el trasfondo
+del grupo.</p>
+<hr />
+<h3 id="habilidades-generales">8. Habilidades Generales</h3>
+<p>Las <strong>Habilidades</strong> representan la formación, destreza
+práctica y capacidades aprendidas del personaje. En una tirada, el rango
+de la Habilidad determina la cantidad de dados d10 que se suman a la
+reserva junto al Atributo correspondiente.</p>
+<h4 id="habilidades-físicas-y-de-movimiento">Habilidades Físicas y de
+Movimiento</h4>
+<ol type="1">
+<li><strong>Acrobacias:</strong> equilibrio, agilidad, maniobras en el
+aire, caídas controladas, saltos complejos y piruetas.</li>
+<li><strong>Atletismo:</strong> condición física general, fuerza
+muscular aplicada, resistencia a la carrera, trepar, nadar y levantar
+objetos pesados.</li>
+<li><strong>Cabalgar:</strong> control, dominio y maniobrabilidad de
+monturas en viajes y combate.</li>
+<li><strong>Esquivar:</strong> agilidad defensiva para evitar ataques
+físicos, proyectiles y peligros directos.</li>
+<li><strong>Prestidigitación:</strong> juego de manos, agilidad digital,
+sustracción de objetos, ocultar enseres o trucos de manos.</li>
+<li><strong>Sigilo:</strong> moverse en silencio, ocultarse en sombras,
+pasar desapercibido y acechar objetivos.</li>
+</ol>
+<h4 id="habilidades-mentales-y-de-percepción">Habilidades Mentales y de
+Percepción</h4>
+<ol start="7" type="1">
+<li><strong>Alerta:</strong> conciencia pasiva del entorno y capacidad
+de reacción ante peligros imprevistos o emboscadas.</li>
+<li><strong>Escudriñar:</strong> búsqueda activa, investigación
+detallada de escena, localización de pistas y compartimentos
+ocultos.</li>
+<li><strong>Averiguar Intenciones:</strong> leer lenguaje corporal,
+detectar mentiras, interpretar microexpresiones y discernir intenciones
+ocultas.</li>
+<li><strong>Cerrajería:</strong> manipular cerraduras, desactivar o
+armar trampas mecánicas y comprender engranajes y dispositivos.</li>
+<li><strong>Primeros Auxilios:</strong> medicina de campo: estabilizar
+personajes moribundos, tratar heridas superficiales y diagnosticar
+dolencias básicas.</li>
+<li><strong>Supervivencia:</strong> desenvolverse en la naturaleza:
+cazar, rastrear, orientarse, encontrar agua/alimento y construir
+refugios.</li>
+</ol>
+<h4 id="habilidades-sociales-y-emocionales">Habilidades Sociales y
+Emocionales</h4>
+<ol start="13" type="1">
+<li><strong>Comercio:</strong> tasar objetos, regatear, negociar
+contratos y comprender el flujo financiero.</li>
+<li><strong>Etiqueta:</strong> diplomacia formal, protocolo cortesano y
+comportamiento ante la nobleza.</li>
+<li><strong>Expresión:</strong> talento artístico general (cantar,
+bailar, actuar, recitar, tocar instrumentos).</li>
+<li><strong>Intimidación:</strong> infundir miedo, amedrentar y doblegar
+la voluntad por amenazas o presencia imponente.</li>
+<li><strong>Liderazgo:</strong> comandar aliados, dar órdenes bajo
+presión, mantener la moral e inspirar valor.</li>
+<li><strong>Mentir:</strong> engaño, falsear identidades, tergiversar la
+verdad y sostener historias falsas.</li>
+<li><strong>Seducción:</strong> atracción, encanto personal, persuasión
+romántica y manipulación vía atractivo.</li>
+</ol>
+<h4 id="habilidades-místicas-y-espirituales">Habilidades Místicas y
+Espirituales</h4>
+<ol start="20" type="1">
+<li><strong>Meditación:</strong> control mental profundo, serenidad
+interior y expansión de la consciencia (clave para recuperar Maná en
+combate).</li>
+<li><strong>Concentración:</strong> tesón y disciplina para mantener
+compostura y sostener hechizos o efectos continuos en situaciones
+adversas.</li>
+</ol>
+<h3 id="conocimientos">9. Conocimientos</h3>
+<p>Los <strong>Conocimientos</strong> representan la formación
+académica, el estudio teórico y la erudición sobre materias específicas
+del mundo. Se usan para recordar información, analizar fenómenos e
+investigar pistas teóricas, y algunos cumplen requisitos académicos de
+Tradiciones Mágicas o disciplinas de creación.</p>
+<ol type="1">
+<li><strong>Arcano:</strong> teoría de la magia, fuentes de Maná,
+anomalías místicas, artefactos e identificación de hechizos en
+ejecución.</li>
+<li><strong>Ciencias:</strong> mecánica, ingeniería, anatomía teórica,
+metalurgia y ciencias naturales aplicadas.</li>
+<li><strong>Espiritual:</strong> almas, espíritus, planos de existencia,
+seres incorpóreos y comunión ancestral.</li>
+<li><strong>Historia y Leyendas:</strong> épocas pasadas, héroes de
+antaño, mitologías regionales, civilizaciones caídas y ruinas
+antiguas.</li>
+<li><strong>Naturaleza:</strong> ecosistemas, clima, minerales, botánica
+curativa/venenosa y zoología (incluyendo clasificación y anatomía de
+bestias y monstruos).</li>
+<li><strong>Reinos y Heráldica:</strong> geografía política, casas
+nobles, linajes, escudos de armas, leyes locales, rutas comerciales y
+relaciones diplomáticas.</li>
+<li><strong>Religión:</strong> panteones divinos, dogmas, jerarquías
+eclesiásticas, ritos y textos sagrados, y cultos o religiones
+oscuras.</li>
+</ol>
+<h3 id="habilidades-de-creación-de-equipo">10. Habilidades de Creación
+de Equipo</h3>
+<p>Estas habilidades rigen la capacidad de confeccionar objetos, forjar
+armamento, sintetizar consumibles, construir mecanismos e imbuir
+propiedades mágicas. Las reglas completas de fabricación, dificultades y
+costos se desarrollan en la Parte VII (Equipo y Economía).</p>
+<blockquote>
+<p><strong>Regla general de creación:</strong> crear un objeto mundano
+tiene una dificultad estándar de
+<code>Dificultad = 10 + (Nivel del Material × 5)</code>. Fallar la
+tirada implica arruinar los materiales.</p>
+</blockquote>
+<ol type="1">
+<li><strong>Herrería:</strong> trabajo con metales: armas metálicas,
+armaduras de placas y malla, escudos de metal.</li>
+<li><strong>Artesanía:</strong> talla y moldeo de madera, hueso y
+orgánicos rígidos: arcos, báculos, varas, escudos de madera.</li>
+<li><strong>Sastrería:</strong> pieles, cueros y tejidos: armaduras
+ligeras de cuero, túnicas de canalización, capas de viaje.</li>
+<li><strong>Mecánica:</strong> ingeniería práctica, engranajes y
+orfebrería de precisión: trampas, cerraduras, ballestas,
+artilugios.</li>
+<li><strong>Alquimia:</strong> extraer esencias y procesar reactivos:
+pociones de sanación, tónicos de maná, venenos, aceites imbuidos.</li>
+<li><strong>Cocinar:</strong> preparar raciones de alta calidad,
+conservas y alimentos reconfortantes para viajes y campamentos.</li>
+<li><strong>Encantar:</strong> inscribir matrices arcanas y grabar
+runas; agrega propiedades o bonificadores mágicos a equipo ya existente.
+<em>(Ejemplo: crear una espada de metal de Nivel 3 requiere una tirada
+contra Dificultad 25.)</em></li>
+</ol>
+<h3 id="talentos-pasivos">11. Talentos Pasivos</h3>
+<p>Los Talentos Pasivos representan cualidades innatas, disciplinas
+refinadas o mutaciones místicas que alteran permanentemente las
+capacidades del personaje.</p>
+<blockquote>
+<p><strong>Regla general:</strong> siempre activos, no requieren acción
+para activarse y no consumen Esfuerzo ni Maná.</p>
+</blockquote>
+<ol type="1">
+<li><strong>Ambidiestro:</strong> permite usar 2 armas a la vez y
+desbloquea los bonificadores únicos de mano secundaria (Parte III,
+sección 12). Otorga adicionalmente un <strong>+5 por nivel a la tirada
+de ataque o de bloqueo en Acción Parcial</strong>; en particular, un
+personaje que use un <strong>escudo como arma secundaria</strong>
+obtiene este bonificador al ejecutar Bloquear como Acción Parcial.</li>
+<li><strong>Aptitud:</strong> maestría natural en un campo específico
+(se elige una Habilidad General, un Conocimiento o una Habilidad de
+Creación). Otorga <strong>+5 por Nivel</strong> a todas las tiradas con
+esa característica.</li>
+<li><strong>Canto de Vida:</strong> la energía vital vibra con fuerza
+extraordinaria. Incrementa los HP máximos en <strong>+1 por
+Nivel</strong>.</li>
+<li><strong>Danza del Viento:</strong> fluidez elusiva; la Defensa
+Física pasiva gana <strong>+5 por Nivel</strong>.</li>
+<li><strong>Furia de Dragón:</strong> golpes devastadores capaces de
+fracturar armaduras. Añade <strong>+1 por Nivel al Bono de Daño</strong>
+de todos sus ataques físicos o mágicos.</li>
+<li><strong>Resistencia Máxima:</strong> organismo, mente, alma y
+emociones templados. Añade <strong>+1 por Nivel al Bono</strong> de
+todas las Resistencias.</li>
+<li><strong>Reflejos:</strong> reacción instantánea ante el peligro.
+Otorga <strong>+5 por Nivel</strong> a la tirada de Iniciativa.</li>
+<li><strong>Resonancia Elemental:</strong> el alma se sintoniza con uno
+de los 10 Elementos Primordiales:
+<ul>
+<li>El personaje adopta las resistencias y debilidades elementales de
+ese elemento (Tabla de Afinidad, Parte V).</li>
+<li>Sus ataques físicos estándar infligen daño del elemento
+elegido.</li>
+<li>Obtiene <strong>+5 por Nivel</strong> a sus tiradas de magia donde
+utilice el Dominio de ese elemento.</li>
+</ul></li>
+</ol>
+<h3 id="estilos-de-combate-y-armamento">12. Estilos de Combate y
+Armamento</h3>
+<p>Los Estilos de Combate determinan el tipo de armamento entrelazado
+con el entrenamiento del personaje. Invertir en un estilo habilita
+empuñar esas armas con eficacia y otorga una <strong>Identidad
+Táctica</strong> única que potencia maniobras específicas.</p>
+<blockquote>
+<p><strong>Regla de Cambio de Armas:</strong> desenvainar, guardar,
+recoger del suelo o alternar entre armas durante el combate consume una
+<strong>Acción Parcial</strong>. Desenvainar es gratuito si no hubo
+ataque sorpresa.</p>
+</blockquote>
+<p>Uso y bonos de cada estilo (la tabla de bonificadores por estilo
+sobre maniobras, proveniente de la tabla de resumen de reglas, se
+incluye en la parte de maniobras de la Parte V; en caso de discrepancia
+entre el manual y dicha tabla, prevalecen estos valores descritos con la
+Identidad Táctica):</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Estilo</th>
+<th>Bono de Daño</th>
+<th>Alcance</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Armas Pequeñas</strong></td>
+<td>+1</td>
+<td>Cuerpo a Cuerpo</td>
+<td>Dagas, cuchillos, estiletes.</td>
+</tr>
+<tr>
+<td><strong>2. Armas Medianas</strong></td>
+<td>+2 (+3 a dos manos)</td>
+<td>Cuerpo a Cuerpo</td>
+<td>Espadas, hachas de mano, garrotes, estoques.</td>
+</tr>
+<tr>
+<td><strong>3. Armas Largas</strong></td>
+<td>+2</td>
+<td>3 metros (2 casillas)</td>
+<td>Lanzas, alabardas, picas.</td>
+</tr>
+<tr>
+<td><strong>4. Armas Pesadas</strong></td>
+<td>+3</td>
+<td>Cuerpo a Cuerpo</td>
+<td>Hachas a dos manos, mazos, espadones.</td>
+</tr>
+<tr>
+<td><strong>5. Armas a Distancia</strong></td>
+<td>+2</td>
+<td>Según tipo</td>
+<td>Arcos, ballestas, jabalinas, báculos.</td>
+</tr>
+<tr>
+<td><strong>6. Desarmado</strong></td>
+<td>+0</td>
+<td>Cuerpo a Cuerpo</td>
+<td>Puños, patadas, garras.</td>
+</tr>
+<tr>
+<td><strong>7. Escudo</strong></td>
+<td>+1 (como arma)</td>
+<td>Cuerpo a Cuerpo</td>
+<td>Rodelas, paveses. Habilita Bloquear.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="identidad-táctica-de-cada-estilo">Identidad Táctica de cada
+Estilo</h4>
+<ul>
+<li><p><strong>Armas Pequeñas (Precisión Letal):</strong> rapidísimas,
+ideales para encontrar huecos. Otorgan <strong>+1 al bono de daño en
+Ataque Furtivo</strong>, <strong>+5 de daño en Golpe Sangrante</strong>
+o <strong>−1 al bono de Resistencia en Perforante</strong>.</p></li>
+<li><p><strong>Armas Medianas (Versatilidad):</strong> empuñables a una
+mano (liberando la otra para escudo o foco mágico) o a dos manos (Bono
+de Daño +3). Otorgan <strong>+5 a la Dificultad para el oponente de
+resistirse a Desarmar</strong>.</p></li>
+<li><p><strong>Armas Largas (Control de Área):</strong> mantienen a los
+enemigos a distancia. <strong>Carga</strong> y <strong>Mantener a
+Raya</strong> ganan <strong>+1 al bono de daño extra</strong>; con
+Mantener a Raya el enemigo sufre <strong>+5 a la Dificultad</strong> de
+resistir el empujón.</p></li>
+<li><p><strong>Armas Pesadas (Fuerza Bruta):</strong> quebran huesos y
+aplastan defensas. Con <strong>Golpe Aturdidor</strong> el enemigo sufre
+<strong>+5 a su Dificultad de Resistencia</strong> para no aturdirse;
+con <strong>Romper Defensa</strong> la defensa pasiva del objetivo se
+reduce en <strong>5 puntos adicionales</strong>.</p></li>
+<li><p><strong>Armas a Distancia (Eficacia a Distancia):</strong>
+<strong>Precisión</strong> gana <strong>+5 adicional a la tirada de
+ataque</strong>. Su efectividad decae fuera de su rango óptimo:</p>
+<table>
+<thead>
+<tr>
+<th>Arma ↓ / Distancia →</th>
+<th>Cuerpo a Cuerpo</th>
+<th>Corta</th>
+<th>Media</th>
+<th>Larga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alcance Corto</td>
+<td>−5</td>
+<td>+0</td>
+<td>−5</td>
+<td>−10</td>
+</tr>
+<tr>
+<td>Alcance Medio</td>
+<td>−10</td>
+<td>−5</td>
+<td>+0</td>
+<td>−5</td>
+</tr>
+<tr>
+<td>Alcance Largo</td>
+<td>−15</td>
+<td>−10</td>
+<td>−5</td>
+<td>+0</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Regla de Tramos:</strong> disparar a la distancia óptima del
+arma no penaliza. Por cada categoría de diferencia (más cerca o más
+lejos), el ataque sufre un acumulado de <strong>−5</strong>.</p>
+</blockquote></li>
+<li><p><strong>Desarmado (Velocidad y Magia):</strong>
+<strong>Ráfaga</strong> obtiene <strong>+1 ataque adicional</strong>;
+<strong>Juego de Pies</strong> gana <strong>+5 extra a la defensa
+pasiva</strong>; y las manos libres son requisito obligatorio para
+canalizar mediante la Tradición de <strong>Artes
+Marciales</strong>.</p></li>
+<li><p><strong>Escudo (El Muro Defensivo):</strong> habilita el uso de
+la acción táctica <strong>Bloquear</strong> (descripta en la Parte
+V).</p></li>
+</ul>
+<h4 id="bloquear-acción-con-escudo">Bloquear (Acción con Escudo)</h4>
+<p>Un personaje equipado con escudo puede sustituir su agilidad por puro
+acero y madera:</p>
+<ul>
+<li><strong>Como Acción Principal:</strong> se realiza la tirada
+completa de <code>Destreza + Escudo k Destreza</code>.</li>
+<li><strong>Como Acción Parcial:</strong> puede ejecutarse en su Acción
+Parcial, aplicando el <strong>reductor de Acción Secundaria</strong>: la
+reserva de dados a <strong>lanzar</strong> se reduce a la mitad
+(conservando la cantidad completa de dados guardados ver Parte V).</li>
+</ul>
+<p>Al declararlo, la tirada <strong>reemplaza la Defensa Física
+pasiva</strong> durante todo el turno del personaje:</p>
+<ul>
+<li><strong>Impacto negado:</strong> si la tirada de ataque del enemigo
+no iguala o supera el resultado del Bloquear, el ataque rebota
+inofensivamente sin causar daño.</li>
+<li><strong>Absorción:</strong> si el ataque supera la dificultad de la
+defensa activa, el escudo aún mitiga parcialmente: la Resistencia Física
+del defensor aumenta en una cantidad igual al bono de defensa que
+otorgue el escudo (generalmente +1 a +3), exclusivamente contra ese
+golpe.</li>
+</ul>
+<h4
+id="bonificadores-únicos-por-mano-secundaria-vía-ambidiestro">Bonificadores
+Únicos por Mano Secundaria (vía Ambidiestro)</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Arma secundaria</th>
+<th>Estilo</th>
+<th>Bonificador Único</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Arma pequeña</strong></td>
+<td>Duelo ágil</td>
+<td><strong>+5 a la Defensa Física Pasiva</strong></td>
+</tr>
+<tr>
+<td><strong>Arma mediana</strong></td>
+<td>Asalto abrumador</td>
+<td><strong>+5 a la tirada de ataque</strong> de la Acción Principal con
+el arma primaria</td>
+</tr>
+<tr>
+<td><strong>Arma a distancia de una mano</strong></td>
+<td>Hostigador</td>
+<td><strong>+5 a la tirada de Iniciativa</strong></td>
+</tr>
+<tr>
+<td><strong>Escudo</strong></td>
+<td>Guardián</td>
+<td><strong>+5 a la tirada de bloqueo en Acción Parcial</strong> (por
+nivel de Ambidiestro)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="parte-iv-recursos-del-personaje">Parte IV — Recursos del
+Personaje</h2>
+<h3 id="sistema-de-esfuerzo-recurso-físico">1. Sistema de Esfuerzo
+(Recurso Físico)</h3>
+<p>Recurso de bajo volumen y recuperación rápida, diseñado para
+maniobras físicas y técnicas especiales.</p>
+<blockquote>
+<p><strong>Reserva Máxima:</strong>
+<code>Esfuerzo = (Resistencia Física × 2) + Nivel</code></p>
+</blockquote>
+<p><strong>Gasto:</strong> 1 punto de Esfuerzo por cada nivel de la
+técnica o habilidad especial utilizada.</p>
+<p><strong>Recuperación:</strong> - <em>En combate:</em> durante
+cualquier turno en que no se gaste Esfuerzo (aún pudiendo atacar o
+defenderse normalmente), el personaje recupera puntos de Esfuerzo igual
+a su <strong>Resistencia Física</strong>. - <em>Fuera de combate:</em>
+se recupera por completo tras unos minutos de pausa.</p>
+<h3 id="sistema-de-maná-recurso-mágico">2. Sistema de Maná (Recurso
+Mágico)</h3>
+<p>Recurso de alto volumen y recuperación lenta, diseñado para permitir
+el uso sostenido de magia durante todo el combate mediante una gestión
+cuidadosa.</p>
+<blockquote>
+<p><strong>Requisito:</strong> solo los personajes con al menos 1 punto
+en Tradición Mágica usan y consumen Maná. <strong>Reserva
+Máxima:</strong>
+<code>Maná = Resistencia Espiritual × (Nivel + Tradición Mágica × 2)</code></p>
+</blockquote>
+<p>El rango práctico de reserva va desde <strong>1 PM</strong> (el
+mínimo absoluto: un mago iniciático con Resistencia Espiritual 1,
+Tradición 0… aunque en ese caso no tiene Maná funcional; el mínimo
+operativo de un personaje con Tradición 1 y RE 1 a Nivel 1 es 3 PM)
+hasta un máximo calibrado de <strong>55 PM a Nivel 5</strong>.</p>
+<p><strong>Gasto:</strong> 1 PM por cada punto de dominio mágico
+involucrado en el hechizo. <em>(Hechizos combinados de 2 o 3 dominios de
+Nivel 1 cuestan 2 o 3 PM respectivamente.)</em></p>
+<p><strong>Recuperación:</strong> - <em>En combate (Meditación):</em>
+consume la <strong>Acción Principal</strong> del turno (el personaje
+puede moverse y usar su Acción Parcial). Se realiza una tirada de
+<code>Resistencia Espiritual + Meditación k REs</code> contra
+<strong>Dificultad 10</strong>: - <em>Éxito base (10–14):</em> recupera
+<code>1 + Nivel</code> PM. - <em>Aumentos:</em> por cada Aumento
+obtenido sobre la Dificultad base, <strong>+1 PM adicional</strong>
+(tirada de 15 = +1 extra; 20 = +2 extra, etc.). - <em>Fuera de combate
+(Descanso):</em> recupera <code>Resistencia Espiritual + Nivel</code> PM
+por <strong>cada hora</strong> de descanso.</p>
+<h3 id="estados-de-agotamiento-0-en-esfuerzo-o-maná">3. Estados de
+Agotamiento: 0 en Esfuerzo o Maná</h3>
+<p>Llevar el cuerpo o el espíritu al límite tiene consecuencias
+inmediatas. Si en cualquier momento del combate una reserva se reduce
+<strong>exactamente a 0</strong>, se sufre un estado temporal de
+agotamiento severo:</p>
+<ul>
+<li><strong>Agotamiento Físico (0 Esfuerzo):</strong> el personaje se
+queda sin aliento y pierde su <strong>Acción Principal</strong> en su
+siguiente turno. Podrá usar Acción de Movimiento y Acción Parcial (para
+defenderse pasivamente, beber una poción o cambiar de arma). Como ese
+turno no consumirá energía, la recuperación natural de Esfuerzo se
+activa automáticamente.</li>
+<li><strong>Choque Arcano (0 Maná):</strong> vaciar la reserva
+espiritual genera un latigazo místico que nubla la mente. El personaje
+pierde su <strong>Acción Principal</strong> en su siguiente turno (puede
+moverse y usar Acción Parcial, pero no canalizar magia ni atacar). Al
+turno siguiente recupera sus acciones normales, pudiendo usar la Acción
+Principal en <strong>Meditación</strong> para comenzar a restaurar
+Maná.</li>
+</ul>
+<blockquote>
+<p><strong>Excepción de Consumibles:</strong> si el personaje llega a 0
+en una reserva pero logra consumir una poción o elixir (usando su Acción
+Parcial) para restaurar puntos <strong>antes de que termine ese mismo
+turno</strong>, evita entrar en el estado de agotamiento y no pierde su
+Acción Principal al turno siguiente.</p>
+</blockquote>
+<h3 id="puntos-de-interpretación-y-puntos-heroicos">4. Puntos de
+Interpretación y Puntos Heroicos</h3>
+<p>Recursos metanarrativos que premian el compromiso con la historia y
+otorgan control sobre la suerte en momentos clave.</p>
+<p><strong>Obtención:</strong> - <strong>Puntos de
+Interpretación:</strong> por interpretaciones dramáticas o destacables,
+ideas ingeniosas o aportes significativos a la narrativa. -
+<strong>Puntos Heroicos:</strong> por actos verdaderamente heroicos:
+ponerse en peligro para proteger a otros, sacrificarse por un bien mayor
+o inspirar frente a la adversidad.</p>
+<p><strong>Efecto:</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Modificador de reserva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Punto de Interpretación</strong></td>
+<td><strong>+1k0</strong>: añade 1 dado a la reserva de tirados, sin
+cambiar los guardados (<code>4k2 → 5k2</code>)</td>
+</tr>
+<tr>
+<td><strong>Punto Heroico</strong></td>
+<td><strong>+1k1</strong>: añade 1 dado a tirar <strong>y</strong> 1
+dado a conservar (<code>4k2 → 5k3</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reglas de uso:</strong> 1. <strong>Uso retroactivo:</strong>
+pueden gastarse en cualquier momento, incluso después de ver el
+resultado de la tirada. 2. <strong>Límite de gasto:</strong> solo se
+gasta un recurso por tirada (un Punto de Interpretación
+<strong>o</strong> un Punto Heroico, nunca ambos en la misma acción). 3.
+<strong>Reglas estándar de dados:</strong> los dados adicionales
+explotan en 10 y sus 1 anulan explosiones como cualquier otro dado. 4.
+<strong>Límite de acumulación (cap por Nivel):</strong> se almacena como
+máximo una cantidad igual al <strong>Nivel</strong> de cada recurso (a
+Nivel 1, hasta 1 de cada uno; a Nivel 5, hasta 5). Puntos por encima del
+límite se pierden.</p>
+<h3 id="regla-de-fama">5. Regla de Fama</h3>
+<p>La Fama mide la reputación legendaria que el personaje construye:
+cómo sus hazañas trascienden en cantares, tabernas y relatos, dándole
+capacidad de inspirarse en su propia leyenda para superar límites
+imposibles.</p>
+<p><strong>El Título de Leyenda y los Rangos:</strong> cuando el
+personaje realiza de forma consistente o pública una proeza
+extraordinaria, el Narrador le otorga un <strong>Título de
+Leyenda</strong> (ej. “La Muralla Inquebrantable”, “Ojo de Halcón”, “El
+Rompecráneos”). La Fama se mide en un rango de <strong>0 a
+3</strong>:</p>
+<ul>
+<li><strong>Rango 0 (Desconocido):</strong> nadie fuera de su círculo
+cercano conoce sus actos.</li>
+<li><strong>Rango 1 (Fama Local):</strong> reconocido en una ciudad,
+gremio o región.</li>
+<li><strong>Rango 2 (Fama Regional):</strong> su nombre y título se
+conocen a lo largo de un reino o territorio extenso.</li>
+<li><strong>Rango 3 (Fama Legendaria):</strong> reconocido en todo el
+mundo conocido; su título lo precede.</li>
+</ul>
+<p><strong>Apostar la Leyenda:</strong> cuando realiza la acción
+específica por la que se le otorgó su Título, puede apostar puntos de
+Fama <strong>antes de tirar</strong>: por cada punto invertido, añade
+<strong>+1k0</strong> a la reserva de esa tirada (se pueden apostar de 1
+a todos sus puntos).</p>
+<p><strong>Consecuencias:</strong> - <strong>Éxito:</strong> la leyenda
+se demuestra real; conserva su Fama y, si la gesta fue de magnitud sin
+precedentes, el Narrador puede aumentar su Rango en +1 (máx. 3). -
+<strong>Fallo:</strong> la leyenda se quiebra: pierde de inmediato todos
+sus Puntos de Fama y su Título. - <strong>Transferencia de
+Leyenda:</strong> si el fallo fue provocado o presenciado por un
+oponente (ej. un enemigo que traspasa la “Muralla Inquebrantable”), ese
+rival gana automáticamente el título y la Fama equivalente por derribar
+a la leyenda.</p>
+<h3 id="sangre-de-dragón-esencia-divina">6. Sangre de Dragón / Esencia
+Divina</h3>
+<p>En raras ocasiones — mediante la intervención directa de una deidad o
+el consumo de sangre de un Dios Mayor — un mortal puede imbuir su alma
+con Esencia Divina.</p>
+<p>Este rasgo es una <strong>Cualidad numerada de 0 a 5</strong> que
+<strong>no se puede comprar ni mejorar con XP</strong>: solo se obtiene
+e incrementa mediante hitos narrativos épicos. Representa el abandono
+gradual de la humanidad del personaje para convertirse en mito viviente,
+la única fuerza capaz de hacerle frente a la Corrupción pura.</p>
+<p><strong>La Prueba de Ascensión (riesgo de muerte):</strong> cada vez
+que el personaje vaya a adquirir un nuevo nivel de Sangre de Dragón,
+realiza una tirada (voluntaria, de riesgo extremo):</p>
+<blockquote>
+<p><strong>Tirada:</strong>
+<code>(Resistencia + Nivel actual de SD/ED) k Resistencia</code> —
+usando Resistencia Física o Espiritual. <strong>Dificultad:</strong>
+<code>10 + (5 × Nivel a adquirir)</code>. <em>(Adquirir Nivel 3:
+Dificultad 25.)</em> <strong>Fracaso:</strong> la energía divina calcina
+cuerpo y alma desde adentro: <strong>muerte inmediata e
+irreversible.</strong></p>
+</blockquote>
+<p><strong>Beneficios por Nivel</strong> (acumulativos): - <strong>Nivel
+1 (Inmunidad a la Corrupción):</strong> el alma brilla con luz propia;
+es completamente inmune a los efectos nocivos de la Corrupción y puede
+percibir Corrupción y Divinidad en otras criaturas. - <strong>Nivel 2
+(Despertar Elemental):</strong> habilita para adquirir el Talento Pasivo
+<strong>Resonancia Elemental</strong> pagando su costo normal en XP. -
+<strong>Nivel 3 (Forma de Batalla Divina):</strong> puede adoptar una
+forma híbrida que refleja su Dios o su Resonancia Elemental (envuelto en
+llamas puras, luz sólida, etc.). - <strong>Nivel 4 (Habilidad Innata
+Menor):</strong> un Efecto Mágico de Nivel 1 de su Resonancia Elemental
+(que no sea de daño ni de resistencia) utilizable a voluntad:
+<strong>Acción Parcial</strong>, sin tirada de canalización ni coste de
+Maná. - <strong>Nivel 5 (El Milagro):</strong> una vez por combate puede
+manifestar un Efecto Mágico de Nivel 3 de su elemento afín de forma
+instantánea: <strong>Acción Parcial</strong>, éxito automático, sin
+Maná.</p>
+<p>Además, el Nivel de Sangre de Dragón suma a todas las tiradas para
+<strong>resistir el Terror</strong> (ver Parte V).</p>
+<h3 id="ancestros-el-poder-de-la-leyenda">7. Ancestros (El Poder de la
+Leyenda)</h3>
+<p>Cualidad mística y marcial exclusiva de los <strong>Enanos</strong>
+(de cualquier nación) y de los <strong>guerreros de Zagfar</strong> (de
+cualquier raza). Representa la capacidad de canalizar y materializar el
+espíritu de un guerrero o héroe legendario del linaje: al invocarlo, su
+presencia translúcida se manifiesta tras el personaje y este adquiere
+capacidades que superan los límites mortales.</p>
+<p>Hoy los Ancestros funcionan igual para todos los portadores. Cuando
+Conexión estaba completa, los enanos accedían a un potencial muchísimo
+mayor y también a sus recuerdos y memorias.</p>
+<p>Un personaje puede vincularse con tantos Ancestros como desee, pero
+<strong>solo puede invocar uno a la vez</strong>. La versatilidad del
+rasgo le permite <strong>elegir los poderes en cada nueva
+invocación</strong>.</p>
+<p><strong>Adquisición y costo:</strong> cada punto de poder de un
+Ancestro cuesta <strong>4 XP</strong>.</p>
+<p><strong>Invocación:</strong></p>
+<blockquote>
+<p><strong>Tirada:</strong>
+<code>Resistencia Física + Nivel del Ancestro k Resistencia Física</code>
+<strong>Dificultad:</strong> <code>15 + (Nivel del Ancestro × 5)</code>
+<strong>Costo:</strong> invocar consume <strong>1 punto de Esfuerzo por
+nivel</strong> del Ancestro.</p>
+</blockquote>
+<p><strong>Mantenimiento:</strong> el espíritu consume <strong>1 punto
+de Esfuerzo</strong> en cada turno del combate.</p>
+<p><strong>La Batería Espiritual (Esfuerzo Ancestral):</strong> al
+manifestarse con éxito, el espíritu inunda al invocador con <strong>+2
+Puntos de Esfuerzo Temporales por cada Nivel</strong> del Ancestro.
+Estos puntos temporales se consumen primero para pagar el mantenimiento
+en cada turno; al terminar el combate, derrotarse el espíritu o
+desvincularlo, los restantes se disipan. <em>(Las Manifestaciones
+temporales otorgadas por el Ancestro no consumen Esfuerzo adicional al
+usarse.)</em></p>
+<p><strong>Poderes del Ancestro</strong> (un efecto por cada punto
+invertido):</p>
+<p><strong>De 1 punto (La Base Marcial):</strong> - <strong>Potencia
+Desatada:</strong> +1 a cualquier Atributo, permitiendo superar el
+límite por Nivel (hasta 6). <em>(No acumulable por Ancestro.)</em> -
+<strong>Arma Trascendental:</strong> sus ataques físicos y equipo
+principal se imbuyen de un Elemento Mágico a elección, explotando
+debilidades enemigas.</p>
+<p><strong>De 2 puntos (El Avatar de Guerra):</strong> - <strong>Piel de
+Leyenda:</strong> +1 a cualquier Resistencia (superando el límite).
+Además, Inmunidad total a las <strong>Heridas Superficiales</strong>:
+daño que no supere la Resistencia Total ni reduzca HP reales rebota
+inofensivamente. <em>(No acumulable.)</em> - <strong>Alcance
+Espectral:</strong> el espíritu ataca en sincronía: <strong>+1 a la
+distancia efectiva de golpe</strong> (golpear en cuerpo a cuerpo a
+enemigos en distancia corta).</p>
+<p><strong>De 3 puntos (Fusión Divina):</strong> - <strong>Ecos del
+Pasado:</strong> personaje y Ancestro actúan simultáneamente: <strong>+1
+Acción Principal adicional por turno</strong>. - <strong>Vitalidad
+Inmortal:</strong> <strong>Regeneración automática de +1 HP</strong> al
+inicio de cada turno. - <strong>Golpe Parte-Montañas:</strong> sus
+ataques marciales dañan el <strong>espíritu</strong>: el oponente usa su
+Resistencia <strong>Espiritual</strong> en lugar de la Física para el
+cálculo de daño.</p>
+<p><strong>La Forja Primordial (legado de Ancestros enanos)</strong></p>
+<p>Los enanos no pueden aprender una tradición mágica ni generar Maná
+arcano. Su tradición es la <strong>Forja Primordial</strong>: pueden
+aprender dominios mágicos, pero no los canalizan de forma directa;
+acceden a su poder para sintetizar efectos a través de la <strong>Forja
+Primordial</strong>. No es obligatorio que aprendan un dominio: la Forja
+Primordial también puede canalizar el hechizo desde otras fuentes. Un
+enano vinculado a un <strong>Ancestro Forjador</strong> funde materia
+con voluntad pura:</p>
+<ol type="1">
+<li><strong>Forjador de Maná:</strong> realiza encantamientos sobre
+equipo sin una Tradición Mágica estándar ni Maná. En la Etapa de
+Canalización de un encantamiento, sustituye la tirada de magia por una
+tirada de <code>Fuerza + Herrería</code>. Puede conocer el dominio del
+efecto o extraer la esencia de materiales mágicos; la Forja Primordial
+también puede canalizar el hechizo desde otras fuentes.</li>
+<li><strong>Acero Trascendental:</strong> todo equipo creado o mejorado
+por este personaje <strong>ignora el límite estándar de mejoras</strong>
+(<code>Calidad − 1</code>): puede albergar mejoras hasta su Calidad
+absoluta (un objeto de Calidad 5 alberga hasta 5 mejoras).</li>
+<li><strong>Forjador de Almas:</strong> forja un receptáculo de metal o
+piedra de tal perfección geométrica y espiritual que <strong>ancla un
+fragmento de alma o un espíritu menor permanentemente</strong>. Este
+pináculo de la herrería enana permite la creación de
+<strong>Golems</strong> de combate autónomos que actúan conforme a las
+reglas de compañeros y monturas, obedeciendo órdenes como acciones de
+apoyo (Parte VIII).</li>
+</ol>
+<h3 id="forma-de-batalla">8. Forma de Batalla</h3>
+<p>Los cambiaformas de las tribus de Faerwin poseen una tercera forma:
+un estado híbrido perfecto entre su forma humana y su animal totémico,
+una bestia bípeda aterradora que conserva intelecto, habla y capacidad
+de canalizar magia.</p>
+<ul>
+<li><strong>Costo:</strong> 2 puntos de <strong>Esfuerzo</strong>.</li>
+<li><strong>Tipo de acción:</strong> Acción Parcial.</li>
+<li><strong>Duración:</strong> hasta el final del combate o la reversión
+voluntaria.</li>
+</ul>
+<p><strong>Ventajas de la Transformación:</strong> - <strong>Asimilación
+de Equipo:</strong> la piel absorbe cualquier armadura llevada,
+manteniendo intactos sus bonificadores y propiedades, pero invisible. -
+<strong>Inmunidad al Desarme:</strong> las armas se fusionan
+biológicamente en garras, espolones o colmillos, conservando exactamente
+el daño, nivel y propiedades mágicas del arma original. Inmune a
+<strong>Desarmar</strong>. - <strong>Desplazamiento Animal:</strong>
+adquiere la movilidad natural exclusiva de su animal totémico (vuelo,
+nado) si este la posee.</p>
+<p><em>(Los personajes con Sangre de Dragón Nivel 3 o mayor pueden
+adoptar la <strong>Forma de Batalla Divina</strong>, análoga en mecánica
+a esta transformación.)</em></p>
+<hr />
+<h2 id="parte-v-combate">Parte V — Combate</h2>
+<h3 id="iniciativa">1. Iniciativa</h3>
+<p>La Iniciativa determina el orden de actuación al inicio de un
+enfrentamiento.</p>
+<blockquote>
+<p><strong>Tirada:</strong>
+<code>Iniciativa = (Destreza + Percepción) k Destreza + (Reflejos × 5)</code>
+<em>(Se tiran dados igual a Destreza + Percepción, se conservan tantos
+como Destreza, y se suma un bonificador plano de +5 por cada nivel de la
+cualidad pasiva <strong>Reflejos</strong> (máximo Rango 3: +5/+10/+15).
+Aplican las reglas estándar: 10s explotan, 1s anulan
+explosiones.)</em></p>
+</blockquote>
+<p><strong>Orden de turno:</strong> los combatientes actúan en orden
+descendente de Iniciativa.</p>
+<p><strong>Desempates</strong> (en orden): 1) mayor nivel de la pasiva
+<strong>Reflejos</strong>; 2) mayor <strong>Destreza</strong>; 3)
+simultáneo.</p>
+<p><strong>Anticipar contra Iniciativa:</strong> el resultado de la
+tirada de Iniciativa de un personaje es la <strong>Dificultad</strong>
+que un enemigo debe igualar o superar con una tirada de
+<code>Percepción + Averiguar Intenciones</code> para interrumpir su
+turno mediante la habilidad especial <strong>Anticipar</strong>.</p>
+<h3 id="distancias-y-alcances">2. Distancias y Alcances</h3>
+<p>El combate se puede disputar en <strong>Teatro de la Mente</strong>
+(categorías abstractas de distancia) o en un <strong>mapa
+táctico</strong> de grilla hexagonal.</p>
+<blockquote>
+<p><strong>Escala de grilla:</strong> 1 casilla = <strong>1,5
+metros</strong>. La distancia de movimiento de todos los personajes
+siempre es de <strong>6 casillas = 9 metros</strong>.</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>Distancia en casillas</th>
+<th>Distancia real</th>
+<th>Uso táctico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cuerpo a Cuerpo</strong></td>
+<td>1 a 2</td>
+<td>1,5 a 3 m</td>
+<td>Combate inmediato: armas cortas, puños, espadas y armas con alcance
+(lanzas, alabardas). Requerido para la mayoría de los ataques
+físicos.</td>
+</tr>
+<tr>
+<td><strong>Corta</strong></td>
+<td>hasta 6</td>
+<td>hasta 9 m</td>
+<td>Escaramuza cercana: armas arrojadizas, la mayoría de hechizos de
+cono o ráfaga, desplazamientos rápidos.</td>
+</tr>
+<tr>
+<td><strong>Media</strong></td>
+<td>hasta 12</td>
+<td>hasta 18 m</td>
+<td>Proyectiles (arcos, ballestas) y conjuros de combate. Exlige más de
+un turno de avance para cerrar al CaC.</td>
+</tr>
+<tr>
+<td><strong>Larga</strong></td>
+<td>hasta 24</td>
+<td>hasta 36 m</td>
+<td>Distancia máxima de combate: proyectiles pesados, magia de área
+extendida o francotiradores.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aplicación:</strong> el movimiento por turno indica cuántas
+casillas/metros se recorren. Todos los conjuros, armas a distancia y
+habilidades especiales indican su alcance según estas cuatro categorías.
+Sin mapa, el Narrador usa las categorías; con mapa, se cuentan casillas
+exactas.</p>
+<p><strong>Visión, cobertura y tamaños:</strong> - <em>Visión nula (humo
+denso, oscuridad absoluta):</em> la tirada de ataque sufre <strong>+10
+de Dificultad</strong> para acertar. - <em>Cobertura:</em> parcial
+(detrás de un pilar, asomado): <strong>+5</strong> a la Dificultad de
+acertarle; total (asomado por una tronera): <strong>+10</strong>. -
+<em>Tamaños:</em> la mayoría de las criaturas ocupan 1 casilla (1,5 m).
+<strong>Grande:</strong> 3 casillas (los ataques cuerpo a cuerpo y de
+área se calculan sobre su extensión). <strong>Colosal:</strong> 7
+casillas, reservado a leyendas del mundo.</p>
+<h3 id="estructura-del-turno">3. Estructura del Turno</h3>
+<p>El combate se resuelve en <strong>Rondas</strong> ordenadas por
+Iniciativa. Cada turno ofrece una economía de tres componentes:</p>
+<p><strong>Acción de Movimiento</strong> — desplazamiento físico de
+hasta <strong>6 casillas (9 metros)</strong> por turno. Moverse 6
+casillas equivale a cambiar la distancia respecto a un objetivo en un
+tramo completo de la escala de rangos (de Corta a Cuerpo a Cuerpo,
+etc.). Puede <strong>segmentarse</strong> antes y después de la Acción
+Principal o Parcial, sin superar el total.</p>
+<p><strong>Acción Principal</strong> — la acción primaria del turno: -
+atacar físico o a distancia con un Estilo de Combate; - canalizar o
+lanzar un hechizo; - ejecutar <strong>Bloquear</strong> (con escudo)
+para sustituir la Defensa Física pasiva por defensa activa; - realizar
+la tirada de <strong>Meditación</strong> para recuperar Maná; - usar una
+habilidad de entorno compleja o prestar primeros auxilios.</p>
+<p><strong>Acción Parcial</strong> — la acción secundaria y rápida: -
+activar o ejecutar Habilidades Especiales (Anticipar, Arengar,
+Impulso…); - cambiar de armas (desenvainar es gratuito si no fue ataque
+sorpresa); - beber un poción o consumir un elixir de Alquimia; - adoptar
+Forma de Batalla; - ordenar tácticas a una montura o bestia (sin costo
+de Esfuerzo).</p>
+<blockquote>
+<p><strong>Penalizador de Tirada (Acción Secundaria):</strong> si la
+Acción Parcial requiere tirada de dados, la acción se ejecuta
+precipitada: la cantidad de dados a <strong>lanzar (X)</strong> se
+reduce a la <strong>mitad</strong> (redondeo hacia abajo), conservando
+intactos los dados guardados. <em>(Ejemplo: una tirada de reserva normal
+6k3 se ejecuta como Acción Parcial con una reserva de 3k3.)</em>
+<strong>Excepción:</strong> las <strong>Habilidades Especiales</strong>
+no sufren este reductor: se ejecutan con la <strong>reserva
+completa</strong> (ver sección 8).</p>
+</blockquote>
+<h3 id="defensa-física">4. Defensa Física</h3>
+<p>Representa la dificultad pasiva que debe igualar o superar el
+atacante para impactar físicamente.</p>
+<blockquote>
+<p><strong>Fórmula:</strong>
+<code>Defensa Física = 5 + ((Destreza + Esquivar) / 2) × 5 + (Danza del Viento × 5) − Penalizador de Armadura</code>
+<strong>Suelo de Defensa:</strong> la Defensa Física jamás puede ser
+inferior a <strong>10</strong>, independientemente de penalizadores de
+armadura o condiciones.</p>
+</blockquote>
+<ul>
+<li><strong>Base:</strong> 5 puntos fijos.</li>
+<li><strong>Promedio Evasivo (×5):</strong> promedio redondeado hacia
+abajo entre Destreza y la Habilidad Esquivar, multiplicado por 5.</li>
+<li><strong>Danza del Viento:</strong> pasiva: +5 por nivel (máximo
+igual al Nivel, tope Rango 3).</li>
+<li><strong>Penalizador de Armadura:</strong> las armaduras reducen la
+evasión según su categoría:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Armadura</th>
+<th>Penalizador de DF</th>
+<th>Bono de Resistencia Física</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ligera</td>
+<td>−5</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>−10</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>Pesada</td>
+<td>−15</td>
+<td>+3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="salud-daño-y-heridas">5. Salud, Daño y Heridas</h3>
+<p>Cuando un ataque supera la Defensa Física del objetivo, se compara el
+<strong>Daño del atacante</strong> contra la <strong>Resistencia del
+defensor</strong> para calcular el impacto.</p>
+<h4 id="puntos-de-vida-hp">5.1. Puntos de Vida (HP)</h4>
+<blockquote>
+<p><strong>Fórmula:</strong>
+<code>HP = 1 + Resistencia Física + Nivel + Canto de Vida</code> <em>(la
+pasiva Canto de Vida suma solo si se posee)</em> <em>(Ejemplo: Nivel 1,
+RE 2, sin Canto de Vida: 1 + 2 + 1 + 0 = 4 HP.)</em></p>
+</blockquote>
+<p>Perder todos los HP deja moribundo o fuera de combate al
+personaje.</p>
+<h4 id="la-tabla-de-impacto-daño-y-resistencia">5.2. La Tabla de Impacto
+(Daño y Resistencia)</h4>
+<p>Daño y Resistencia comparten la misma estructura de escalado:</p>
+<blockquote>
+<p><strong>Valor = Atributo × (5 + Bono)</strong> - <strong>Daño del
+atacante:</strong>
+<code>Atributo del ataque × (5 + suma de Bonos de Daño)</code>: tipo de
+arma + maniobras + pasivas + mejoras. - <strong>Resistencia del
+defensor:</strong>
+<code>Resistencia × (5 + suma de Bonos de Defensa)</code>: armadura +
+escudo + pasivas + mejoras.</p>
+</blockquote>
+<h4 id="resolución-del-impacto">5.3. Resolución del Impacto</h4>
+<blockquote>
+<p><strong>Diferencia = Daño Total − Resistencia Total</strong></p>
+</blockquote>
+<p><strong>A) Daño MENOR a la Resistencia</strong> — el impacto se
+absorbe pero causa desgaste: - El valor del impacto inflige
+<strong>Heridas Superficiales</strong>. - <strong>Acumulación y
+Ruptura:</strong> las Heridas Superficiales se acumulan golpe tras
+golpe. Cuando el acumulado <strong>iguala o supera la Resistencia Total
+del objetivo</strong> (incluyendo armadura y escudo), se limpian
+(vuelven a 0) y provocan la pérdida de <strong>1 HP</strong> exacto.</p>
+<p><strong>B) Daño MAYOR o IGUAL a la Resistencia</strong> — penetración
+definitiva: - <strong>Daño base:</strong> 1 HP de daño directo
+automático. - <strong>Daño adicional (impactos devastadores):</strong>
+por cada <strong>+10 puntos netos</strong> de diferencia, +1 HP
+adicional directo.</p>
+<blockquote>
+<p><strong>Ejemplo completo:</strong> Atacante: Fuerza 3, Bono de Daño
++4 → Daño Total = 3 × (4+5) = <strong>27</strong>. Defensor: Resistencia
+Física 2, Armadura Media (+2) → Resistencia Total = 2 × (2+5) =
+<strong>14</strong>. Diferencia +13: supera la Resistencia (27 ≥ 14),
+causa 1 HP base; 13 entra en el primer tramo de +10, +1 HP adicional.
+<strong>Total: 2 HP de daño.</strong></p>
+</blockquote>
+<h4 id="bis.-tabla-de-daño-y-resistencia-referencia-rápida">5.3-bis.
+Tabla de Daño y Resistencia (referencia rápida)</h4>
+<p><code>Valor = Atributo × (5 + Bono)</code> — filas: Atributo del
+ataque (o de la Resistencia); columnas: Bono (a máx. 20):</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+<col style="width: 4%" />
+</colgroup>
+<thead>
+<tr>
+<th>Atributo  Bono</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+<th>16</th>
+<th>17</th>
+<th>18</th>
+<th>19</th>
+<th>20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+<td>13</td>
+<td>14</td>
+<td>15</td>
+<td>16</td>
+<td>17</td>
+<td>18</td>
+<td>19</td>
+<td>20</td>
+<td>21</td>
+<td>22</td>
+<td>23</td>
+<td>24</td>
+<td>25</td>
+</tr>
+<tr>
+<td>2</td>
+<td>10</td>
+<td>12</td>
+<td>14</td>
+<td>16</td>
+<td>18</td>
+<td>20</td>
+<td>22</td>
+<td>24</td>
+<td>26</td>
+<td>28</td>
+<td>30</td>
+<td>32</td>
+<td>34</td>
+<td>36</td>
+<td>38</td>
+<td>40</td>
+<td>42</td>
+<td>44</td>
+<td>46</td>
+<td>48</td>
+<td>50</td>
+</tr>
+<tr>
+<td>3</td>
+<td>15</td>
+<td>18</td>
+<td>21</td>
+<td>24</td>
+<td>27</td>
+<td>30</td>
+<td>33</td>
+<td>36</td>
+<td>39</td>
+<td>42</td>
+<td>45</td>
+<td>48</td>
+<td>51</td>
+<td>54</td>
+<td>57</td>
+<td>60</td>
+<td>63</td>
+<td>66</td>
+<td>69</td>
+<td>72</td>
+<td>75</td>
+</tr>
+<tr>
+<td>4</td>
+<td>20</td>
+<td>24</td>
+<td>28</td>
+<td>32</td>
+<td>36</td>
+<td>40</td>
+<td>44</td>
+<td>48</td>
+<td>52</td>
+<td>56</td>
+<td>60</td>
+<td>64</td>
+<td>68</td>
+<td>72</td>
+<td>76</td>
+<td>80</td>
+<td>84</td>
+<td>88</td>
+<td>92</td>
+<td>96</td>
+<td>100</td>
+</tr>
+<tr>
+<td>5</td>
+<td>25</td>
+<td>30</td>
+<td>35</td>
+<td>40</td>
+<td>45</td>
+<td>50</td>
+<td>55</td>
+<td>60</td>
+<td>65</td>
+<td>70</td>
+<td>75</td>
+<td>80</td>
+<td>85</td>
+<td>90</td>
+<td>95</td>
+<td>100</td>
+<td>105</td>
+<td>110</td>
+<td>115</td>
+<td>120</td>
+<td>125</td>
+</tr>
+<tr>
+<td>6</td>
+<td>30</td>
+<td>36</td>
+<td>42</td>
+<td>48</td>
+<td>54</td>
+<td>60</td>
+<td>66</td>
+<td>72</td>
+<td>78</td>
+<td>84</td>
+<td>90</td>
+<td>96</td>
+<td>102</td>
+<td>108</td>
+<td>114</td>
+<td>120</td>
+<td>126</td>
+<td>132</td>
+<td>138</td>
+<td>144</td>
+<td>150</td>
+</tr>
+<tr>
+<td>7</td>
+<td>35</td>
+<td>42</td>
+<td>49</td>
+<td>56</td>
+<td>63</td>
+<td>70</td>
+<td>77</td>
+<td>84</td>
+<td>91</td>
+<td>98</td>
+<td>105</td>
+<td>112</td>
+<td>119</td>
+<td>126</td>
+<td>133</td>
+<td>140</td>
+<td>147</td>
+<td>154</td>
+<td>161</td>
+<td>168</td>
+<td>175</td>
+</tr>
+<tr>
+<td>8</td>
+<td>40</td>
+<td>48</td>
+<td>56</td>
+<td>64</td>
+<td>72</td>
+<td>80</td>
+<td>88</td>
+<td>96</td>
+<td>104</td>
+<td>112</td>
+<td>120</td>
+<td>128</td>
+<td>136</td>
+<td>144</td>
+<td>152</td>
+<td>160</td>
+<td>168</td>
+<td>176</td>
+<td>184</td>
+<td>192</td>
+<td>200</td>
+</tr>
+<tr>
+<td>9</td>
+<td>45</td>
+<td>54</td>
+<td>63</td>
+<td>72</td>
+<td>81</td>
+<td>90</td>
+<td>99</td>
+<td>108</td>
+<td>117</td>
+<td>126</td>
+<td>135</td>
+<td>144</td>
+<td>153</td>
+<td>162</td>
+<td>171</td>
+<td>180</td>
+<td>189</td>
+<td>198</td>
+<td>207</td>
+<td>216</td>
+<td>225</td>
+</tr>
+<tr>
+<td>10</td>
+<td>50</td>
+<td>60</td>
+<td>70</td>
+<td>80</td>
+<td>90</td>
+<td>100</td>
+<td>110</td>
+<td>120</td>
+<td>130</td>
+<td>140</td>
+<td>150</td>
+<td>160</td>
+<td>170</td>
+<td>180</td>
+<td>190</td>
+<td>200</td>
+<td>210</td>
+<td>220</td>
+<td>230</td>
+<td>240</td>
+<td>250</td>
+</tr>
+</tbody>
+</table>
+<h3 id="afinidad-elemental">6. Afinidad Elemental</h3>
+<p>Cuando un ataque imbuido con energía elemental impacta contra un
+objetivo, la afinidad entre el elemento atacante y la naturaleza
+defensiva del objetivo altera la efectividad del golpe. <strong>Estas
+interacciones no modifican la tirada de dados ni el HP directamente:
+modifican el Bono de Daño (eje Y de la Tabla de Impacto) antes del
+cálculo final.</strong></p>
+<ol type="1">
+<li><strong>Debilidad / Vulnerabilidad (V):</strong> el objetivo es
+vulnerable al elemento del ataque. El atacante suma <strong>+5</strong>
+al Bono de Daño. <em>(Al multiplicarse por el Atributo del atacante, la
+vulnerabilidad genera impacto exponencialmente mayor en atacantes más
+poderosos.)</em></li>
+<li><strong>Resistencia (R):</strong> el objetivo posee protección
+natural al elemento atacante. El atacante sufre <strong>−5</strong> al
+Bono de Daño. <strong>Límite:</strong> el Bono de Daño no puede
+reducirse por debajo de <strong>0</strong> (se usa la fila de Bono 0 de
+la Tabla).</li>
+<li><strong>Neutralidad (Normal):</strong> sin interacción favorable ni
+desfavorable; resolución estándar. <em>(Las celdas vacías de la matriz
+elemental son siempre Normal.)</em></li>
+<li><strong>Inmunidad o Cancelación Total (X):</strong> el ataque se
+anula por completo: 0 de Daño Total, sin generar Heridas
+Superficiales.</li>
+<li><strong>Absorción (C):</strong> si el objetivo puede
+<strong>curar/absorber</strong> ese elemento, el ataque no utiliza el
+cálculo de daño y resistencia: restaura HP de forma directa según el
+“volumen” del ataque:
+<ul>
+<li><em>Ataques mágicos (hechizos):</em> restaura 1 HP por cada Nivel
+del Dominio Principal del hechizo. <em>(Fuego 3 cura 3 HP al Elemental
+de Fuego.)</em></li>
+<li><em>Ataques físicos (armas o runas elementales):</em> restaura 1 HP
+por cada Nivel de Calidad del arma o de la runa elemental. <em>(Espada
+flamígera de Calidad 2: cura 2 HP.)</em></li>
+</ul></li>
+</ol>
+<h4 id="ciclos-de-elementos">Ciclos de Elementos</h4>
+<ul>
+<li><strong>El Ciclo de la Oscuridad (fuerzas salvajes):</strong> Agua →
+Fuego → Tierra → Aire — un ciclo natural de dominación entre los cuatro
+elementos primarios del caos.</li>
+<li><strong>El Ciclo de la Luz (fuerzas estructuradas):</strong> Hielo →
+Energía → Mineral → Sonido — invierten la rueda frente a sus
+contrapartes primarias y se enfrentan entre sí en su propio ciclo
+armónico.</li>
+<li><strong>Luz y Oscuridad Absolutas:</strong> <strong>Debilidad Mutua
+(V):</strong> los ataques de Luz Pura son devastadores contra entidades
+de Oscuridad, y los de Oscuridad Pura causan daño crítico contra
+entidades de Luz. <strong>Inmunidad y Absorción (C):</strong> las
+entidades alineadas absorben sus elementos afines para curarse y son
+inmunes al poder de su propio elemento primordial.</li>
+</ul>
+<h4
+id="matriz-de-interacciones-elementales-ataque-filas-defensa-columnas">Matriz
+de Interacciones Elementales (Ataque filas → Defensa columnas)</h4>
+<p><strong>V</strong>ulnerable: +5 al Bono de Daño ·
+<strong>R</strong>esistente: −5 al Bono de Daño · <strong>X</strong>: 0
+daño · <strong>C</strong>: el ataque cura · <em>(vacío = Normal, sin
+modificadores)</em></p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ataque ↓ / Defensa →</th>
+<th>Agua</th>
+<th>Aire</th>
+<th>Fuego</th>
+<th>Tierra</th>
+<th>Hielo</th>
+<th>Sonido</th>
+<th>Energía</th>
+<th>Mineral</th>
+<th>Luz</th>
+<th>Oscuridad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Agua</strong></td>
+<td>X</td>
+<td>R</td>
+<td>V</td>
+<td>—</td>
+<td>—</td>
+<td>V</td>
+<td>R</td>
+<td>—</td>
+<td>—</td>
+<td>C</td>
+</tr>
+<tr>
+<td><strong>Aire</strong></td>
+<td>V</td>
+<td>X</td>
+<td>—</td>
+<td>R</td>
+<td>R</td>
+<td>—</td>
+<td>—</td>
+<td>V</td>
+<td>—</td>
+<td>C</td>
+</tr>
+<tr>
+<td><strong>Fuego</strong></td>
+<td>R</td>
+<td>—</td>
+<td>X</td>
+<td>V</td>
+<td>V</td>
+<td>—</td>
+<td>—</td>
+<td>R</td>
+<td>—</td>
+<td>C</td>
+</tr>
+<tr>
+<td><strong>Tierra</strong></td>
+<td>—</td>
+<td>V</td>
+<td>R</td>
+<td>X</td>
+<td>—</td>
+<td>R</td>
+<td>V</td>
+<td>—</td>
+<td>—</td>
+<td>C</td>
+</tr>
+<tr>
+<td><strong>Hielo</strong></td>
+<td>—</td>
+<td>V</td>
+<td>R</td>
+<td>—</td>
+<td>X</td>
+<td>R</td>
+<td>V</td>
+<td>—</td>
+<td>C</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Sonido</strong></td>
+<td>R</td>
+<td>—</td>
+<td>—</td>
+<td>V</td>
+<td>V</td>
+<td>X</td>
+<td>—</td>
+<td>R</td>
+<td>C</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Energía</strong></td>
+<td>V</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>X</td>
+<td>V</td>
+<td>C</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Mineral</strong></td>
+<td>—</td>
+<td>R</td>
+<td>V</td>
+<td>—</td>
+<td>—</td>
+<td>V</td>
+<td>R</td>
+<td>X</td>
+<td>C</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Luz</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>X</td>
+<td>V</td>
+</tr>
+<tr>
+<td><strong>Oscuridad</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>V</td>
+<td>X</td>
+</tr>
+</tbody>
+</table>
+<h3 id="maniobras-de-combate">7. Maniobras de Combate</h3>
+<p>Técnicas marciales universales que <strong>cualquier personaje puede
+ejecutar</strong>, con o sin armas, independientemente de su disciplina.
+La <strong>Identidad Táctica</strong> de cada estilo (sección 12 de la
+Parte III) otorga bonos adicionales a maniobras específicas de quienes
+usan un tipo de arma concreto.</p>
+<blockquote>
+<p><strong>Reglas de uso:</strong> 1) Nivel y costo: todas abarcan Nivel
+1 a 3, y cuestan 1 punto de Esfuerzo por cada Nivel. 2)
+<strong>Combinación:</strong> pueden combinarse dos o más maniobras en
+la misma acción principal si es narrativamente coherente; el costo total
+es la suma de los niveles de todas las maniobras combinadas.</p>
+</blockquote>
+<ol type="1">
+<li><strong>Golpe Aturdidor:</strong> impacto contundente al centro
+neurálgico. El enemigo tira <code>Resistencia Física</code> contra
+<code>Dificultad 15 + (5 × Nivel)</code>; si falla, queda aturdido y
+<strong>pierde todas sus acciones</strong> en su siguiente turno.</li>
+<li><strong>Carga:</strong> el atacante se abalanza a toda velocidad.
+<strong>Requisito:</strong> al menos 2 casillas (3 m) de distancia y
+emplear todo el movimiento disponible. Golpea a todos los enemigos
+alineados en la trayectoria y otorga <strong>+1 × Nivel al Bono de
+Daño</strong>.</li>
+<li><strong>Desarmar:</strong> maniobra precisa para arrebatarse el
+arma: no inflige daño; el oponente tira <code>Fuerza</code> contra
+<code>Dificultad 15 + (5 × Nivel)</code>; si falla, su arma sale
+despedida a 2 casillas.</li>
+<li><strong>Torbellino:</strong> barrido amplio a múltiples enemigos en
+su alcance directo, sin moverse. Ataca a <strong>1 objetivo adicional
+(Nivel 1), 2 adicionales (Nivel 2), 5 adicionales (Nivel 3)</strong>. Se
+hace una única tirada de ataque, que se compara individualmente contra
+la Defensa Física de cada objetivo.</li>
+<li><strong>Golpes Sangrantes:</strong> heridas que desgarran. Además
+del daño del golpe, el objetivo sufre <strong>+5 × Nivel de daño por
+turno</strong> al primer golpe recibido de cada turno, hasta ser tratado
+con Primeros Auxilios; si no recibe daño en ese turno, se acumula como
+Heridas Superficiales al final.</li>
+<li><strong>Juego de Pies:</strong> desplazamiento fluido en combate:
+<strong>+5 × Nivel a la Defensa Física</strong> hasta el comienzo del
+siguiente turno.</li>
+<li><strong>Mantener a Raya:</strong> zona de amenaza al alcance del
+arma. Si un enemigo entra por primera vez durante su movimiento: su
+avance se detiene, recibe un ataque con <strong>+1 × Nivel al Bono de
+Daño</strong> y debe superar <code>Fuerza</code> contra
+<code>Dificultad 15 + (5 × Nivel)</code> o ser empujado <strong>1
+casilla por nivel</strong>.</li>
+<li><strong>Perforante:</strong> golpe directo a las uniones de la
+armadura: crea un punto débil donde el Bono de Defensa se reduce en
+<strong>−1 × Nivel</strong>. Apuntar luego a esa brecha exige declarar
+dos Aumentos (+10 a la Dificultad de ataque).</li>
+<li><strong>Precisión:</strong> golpe apuntado: <strong>+5 × Nivel a la
+tirada de ataque</strong>.</li>
+<li><strong>Ráfaga:</strong> cadena de golpes veloces: divide la reserva
+de dados a Tirar (X) para realizar <strong>1 × Nivel ataques
+adicionales</strong> en la misma acción principal. <strong>Inercia de
+Combo:</strong> cada golpe exitoso suma <strong>+1k0</strong> acumulable
+a los golpes siguientes. <strong>Riesgo:</strong> si cualquier golpe
+falla, la ráfaga se interrumpe, se pierden los dados acumulados y la
+Dificultad de los acciones del personaje aumenta <strong>+5</strong> por
+el resto del turno.</li>
+<li><strong>Romper Defensa:</strong> impacto desequilibrante sin daño
+directo: la Defensa Física del rival se reduce en <strong>−5 × Nivel
+durante un turno completo</strong>.</li>
+<li><strong>Ataque Furtivo:</strong> golpe traicionero.
+<strong>Requisito:</strong> objetivo desprevenido (mediante tirada
+previa <code>Sigilo vs. Alerta</code>). Otorga <strong>+1 × Nivel al
+Bono de Daño</strong>.</li>
+</ol>
+<h4 id="maniobras-místicas">Maniobras Místicas</h4>
+<p>Técnicas arcanas avanzadas que permiten a los lanzadores llevar
+cuerpo y mente al límite: usan <strong>Esfuerzo</strong> (no Maná),
+cuestan 1 punto por nivel y se ejecutan como <strong>Acción
+Parcial</strong>, complementando la Acción Principal (generalmente el
+hechizo de ese turno).</p>
+<ol type="1">
+<li><strong>Erosión Mística:</strong> durante la resolución del hechizo
+de ese turno, la Resistencia Espiritual del objetivo se reduce en
+<strong>−1 × Nivel</strong> a su Bono de Resistencia Espiritual.</li>
+<li><strong>Impacto Arcano:</strong> si el hechizo impacta, inflige
+<strong>+1 × Nivel al Bono de Daño</strong>.</li>
+<li><strong>Paso Elemental:</strong> micro-teletransporte: reaparece a
+hasta <strong>2 casillas (3 m) × Nivel</strong>, atravesando
+obstáculos.</li>
+<li><strong>Repulsión Arcana:</strong> si el hechizo daña o afecta al
+objetivo, este tira <code>Fuerza</code> contra
+<code>Dificultad 15 + (5 × Nivel)</code>; si falla, es empujado
+<strong>2 casillas (3 m) × Nivel</strong> en dirección opuesta al
+mago.</li>
+<li><strong>Distorsión Espectral:</strong> mientras canaliza, el mago es
+un objetivo borroso: <strong>+5 × Nivel a la Defensa Física</strong>
+hasta su próximo turno.</li>
+<li><strong>Trazado Perfecto:</strong> <strong>+5 × Nivel</strong> a la
+tirada de canalización mágica de ese turno.</li>
+</ol>
+<h3 id="habilidades-especiales">8. Habilidades Especiales</h3>
+<p>Maniobras tácticas que alteran el flujo del enfrentamiento, protegen
+aliados, debilitan enemigos o actúan fuera del turno estándar.</p>
+<blockquote>
+<p><strong>Reglas generales de uso:</strong> 1. <strong>Economía de
+acciones:</strong> salvo que la descripción indique lo contrario,
+ejecutar una Habilidad Especial consume una <strong>Acción
+Parcial</strong>. 2. <strong>Costo de Esfuerzo:</strong> salvo que la
+descripción indique lo contrario, cada Habilidad Especial consume
+<strong>1 punto de Esfuerzo por cada Nivel</strong> al activarse. 3.
+<strong>Reserva de dados:</strong> se ejecutan siempre en <strong>Acción
+Parcial</strong> con la <strong>reserva completa</strong> que
+corresponda a la tirada: el reductor de dados de la Acción Parcial
+<strong>no se aplica</strong> a las Habilidades Especiales (ver Parte V,
+sección 3).</p>
+</blockquote>
+<ol type="1">
+<li><strong>Anticipar:</strong> interponerse antes que un enemigo de
+mayor Iniciativa. <strong>Tirada:</strong>
+<code>Percepción + Averiguar Intenciones</code> contra
+<code>Dificultad = Iniciativa del rival + 10 − (5 × Nivel)</code>.
+<strong>Efecto:</strong> en caso de éxito, actúa inmediatamente antes
+que el rival en ese turno; el orden de Iniciativa original se mantiene
+para turnos posteriores.</li>
+<li><strong>Arengar:</strong> grito de guerra e inspiración en un radio
+de <strong>6 metros × Nivel</strong>. <strong>Tirada:</strong>
+<code>Carisma + Liderazgo</code> contra
+<code>Dificultad 15 + (5 × Nivel)</code>. <strong>Efecto:</strong> hasta
+el final del combate, todos los aliados afectados obtienen (a elección
+del usuario al arengar) <strong>+1 × Nivel al Bono de Daño o a la
+Resistencia Física</strong>, y <strong>+1k0 por Nivel de Arengar en
+todas sus tiradas de Resistencia al Terror</strong>.</li>
+<li><strong>Atraer:</strong> atrae al objetivo desde una distancia
+máxima de <strong>6 casillas (9 metros)</strong> hasta una casilla
+adyacente al personaje. El objetivo debe superar una tirada de
+<strong>Resistencia Física</strong> contra
+<code>Dificultad 15 + (5 × Nivel)</code>; si falla, es arrastrado hasta
+quedar adyacente al lanzador. No requiere tirada de ataque.</li>
+<li><strong>Aura:</strong> proyecta el beneficio de una de las
+Cualidades Pasivas del personaje hacia sus compañeros dentro de un radio
+de <strong>6 metros × Nivel</strong> (hasta el nivel máximo que posea
+dicha pasiva o la habilidad Aura). <strong>Costo:</strong> 1 Esfuerzo
+por nivel para activar, +1 Esfuerzo por turno para mantener la
+concentración.</li>
+<li><strong>Grito de Guerra:</strong> demostración de poder terrorífico
+en un área de <strong>6 metros × Nivel</strong>. <strong>Tirada
+enfrentada:</strong> <code>(Fuerza o Carisma) + Intimidación</code>
+contra el <strong>Coraje</strong> de los oponentes.
+<strong>Efecto:</strong> los enemigos afectados sufren <strong>−5 ×
+Nivel a todas sus tiradas de ataque</strong> mientras permanezcan en el
+área.</li>
+<li><strong>Impulso:</strong> explosión de velocidad o acrobacia.
+<strong>Tirada:</strong>
+<code>Destreza + (Atletismo o Acrobacias)</code> contra
+<code>Dificultad 15 + (5 × Nivel)</code>. <strong>Efecto:</strong> con
+éxito, <strong>+1 acción de movimiento adicional por Nivel</strong> en
+ese turno (es decir, 9 metros × Nivel de desplazamiento extra).</li>
+<li><strong>Proteger:</strong> interponerse físicamente para recibir
+golpes destinados a un aliado: se desplaza y recibe todos los ataques
+dirigidos a un compañero dentro de su alcance de movimiento.
+<strong>Cada Nivel</strong> permite interponerse ante un impacto
+adicional en el mismo turno hacia un aliado diferente.</li>
+<li><strong>Provocar:</strong> incita al enemigo a concentrar su furia.
+<strong>Tirada enfrentada:</strong>
+<code>(Fuerza o Carisma) + Intimidación</code> contra el
+<strong>Coraje</strong> del oponente. <strong>Efecto:</strong> el
+objetivo se ve obligado a atacar al personaje; obtiene <strong>+1 ×
+Nivel al Bono de Daño</strong> y sufre <strong>−5 × Nivel a su Defensa
+Física</strong>.</li>
+<li><strong>Drenar Vida:</strong> tras infligir al menos 1 HP de daño
+con un ataque, canaliza la vitalidad arrebatada: se recupera 1 HP por
+cada punto de daño a HP causado al oponente, <strong>hasta un máximo
+igual al Nivel de esta habilidad</strong>. <em>(Si la habilidad está en
+Nivel 2 y el golpe causó 3 HP de daño, se cura solo 2; si causó 1 HP, se
+cura 1.)</em> Debe usarse inmediatamente después del ataque.</li>
+<li><strong>Ocultarse a Plena Vista:</strong> despliega un artefacto o
+alquimia de humo denso (componentes presumidos, salvo indicación del
+Narrador): una nube no tóxica en un área de <strong>1,5 metros (1
+casilla) × Nivel</strong> centrada en el personaje o lanzada a corta
+distancia. Bloquea la visión directa y permite tiradas de Sigilo o
+romper el encaramiento en combate.</li>
+</ol>
+<h3 id="terror-y-corrupción">9. Terror y Corrupción</h3>
+<p>Ciertas criaturas aberrantes o entes consumidos proyectan un aura de
+pavor místico.</p>
+<blockquote>
+<p><strong>Regla de Corrupción:</strong> todo monstruo que posea algún
+grado de Corrupción tendrá como mínimo <strong>Terror Nivel 1</strong>;
+las criaturas sin corrupción pueden tener Terror 0, sin importar su
+poder. <strong>El Vínculo Divino:</strong> la mente mortal común no
+sostiene la mirada de la verdadera Corrupción sin quebrarse. Solo los
+seres con <strong>Sangre de Dragón / Esencia Divina (cualidad 0 a
+5)</strong> cuentan con la fuerza mística para plantarle cara de forma
+sostenida a los engendros corruptos.</p>
+</blockquote>
+<p><strong>Dificultad al entrar en contacto con la
+criatura:</strong></p>
+<blockquote>
+<p><strong>Dificultad de Terror:</strong>
+<code>15 + (Nivel de Terror × 5)</code> — a enfrentar con
+<code>Coraje + (Sangre de Dragón / Esencia Divina) k Coraje</code>
+<strong>Aumento por Horda:</strong> contra una horda o multitud de
+criaturas, la Dificultad aumenta <strong>+5</strong>.</p>
+</blockquote>
+<p>Un personaje <strong>sin</strong> Sangre de Dragón (cualidad 0) suma
+0 del rasgo, pero debe tirar normalmente; la cualidad evoca que solo los
+portadores de esencia divina pueden resistir consistentemente Terror
+alto.</p>
+<p><strong>Estado de Pánico:</strong> si el personaje no iguala o supera
+la Dificultad, sucumbe al pánico mientras la criatura esté presente: -
+<strong>Penalizador de Terror:</strong> <strong>−1k0 por cada Nivel de
+Terror</strong> de la criatura a todas las tiradas de ataque, defensa,
+habilidad o magia dirigidas contra el monstruo o realizadas en su
+presencia. <em>(Contra Terror 3: tiradas con −3k0.)</em> -
+<strong>Recuperación:</strong> en su turno, el personaje afectado puede
+gastar su <strong>Acción Principal</strong> para serenarse, repitiendo
+la tirada de Resistencia al Terror; si la supera, elimina la
+penalización de inmediato.</p>
+<p>Los personajes con la habilidad especial <strong>Arengar</strong>
+pueden otorgar bonificadores a la Resistencia al Terror de los aliados
+que puedan escucharlos.</p>
+<h3 id="estados-de-condición">10. Estados de Condición</h3>
+<blockquote>
+<p>La tabla consolida en un solo lugar los efectos temporales que las
+reglas básicas distribuyen por secciones. Para cada estado se consigna
+la regla que lo genera.</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Causa</th>
+<th>Efecto</th>
+<th>Duración / salida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aturdido</strong></td>
+<td>Golpe Aturdidor fallido</td>
+<td>pierde todas sus acciones del siguiente turno</td>
+<td>un turno</td>
+</tr>
+<tr>
+<td><strong>Pánico</strong></td>
+<td>Terror fallado</td>
+<td>−1k0 por nivel de Terror a todas sus tiradas</td>
+<td>repetir la tirada de Terror gastando la Acción Principal</td>
+</tr>
+<tr>
+<td><strong>Agotamiento Físico / Choque Arcano</strong></td>
+<td>0 Esfuerzo / 0 Maná</td>
+<td>pierde la Acción Principal al turno siguiente</td>
+<td>hasta recuperar al menos 1 punto de Esfuerzo o Maná</td>
+</tr>
+<tr>
+<td><strong>Moribundo</strong></td>
+<td>0 HP</td>
+<td>incapaz de actuar; Defensa Física 10 y Bono de Resistencia Física 0;
+deterioro progresivo (sección 11)</td>
+<td>hasta estabilización</td>
+</tr>
+<tr>
+<td><strong>Sangrado / Envenenamiento</strong></td>
+<td>Heridas Sangrantes, venenos</td>
+<td>daño continuo por turno aplicado como Heridas Superficiales</td>
+<td>tratamiento con Primeros Auxilios</td>
+</tr>
+<tr>
+<td><strong>Dominado</strong></td>
+<td>Magia Mental / Magia del Corazón sostenida</td>
+<td>tira la <code>Resistencia correspondiente k Resistencia</code>
+contra Dificultad <code>15 + (5 × Nivel del efecto)</code> cada turno
+para zafar</td>
+<td>éxito de la tirada o expiración del efecto</td>
+</tr>
+<tr>
+<td><strong>Ciego / Visión nula</strong></td>
+<td>humo denso, oscuridad absoluta</td>
+<td>−10 a las tiradas que requieran ver (sección 2)</td>
+<td>mientras dure la causa</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Veneno (mecánica):</strong> al fallar la tirada de
+Resistencia Física contra Dificultad
+<code>15 + (5 × Nivel del Veneno)</code>, la víctima sufre el efecto
+desarrollado: el veneno inflige <code>5 + (5 × Nivel del Veneno)</code>
+de daño por turno, aplicado como <strong>Heridas Superficiales</strong>
+(el mismo mecanismo de las Heridas Sangrantes: cuando la acumulación
+iguala la Resistencia Total del objetivo, causa la pérdida de <strong>1
+HP</strong>) hasta recibir tratamiento con Primeros Auxilios. El estado
+Sangrado/Envenenamiento se comparte entre ambos mecanismos.</p>
+</blockquote>
+<h3 id="moribundo-estabilización-y-muerte">11. Moribundo, Estabilización
+y Muerte</h3>
+<p>A <strong>0 HP</strong> el personaje queda
+<strong>Moribundo</strong>: su <strong>Defensa Física baja a 10</strong>
+(el mínimo del sistema) y su <strong>Bono de Resistencia Física baja a
+0</strong>: ya no puede actuar. A <strong>−5 HP</strong> se considera
+<strong>muerto definitivamente</strong>.
+<strong>Estabilización:</strong> con magia curativa, una poción o
+Primeros Auxilios se puede evitar el desenlace: se realiza una tirada de
+<code>Inteligencia + Primeros Auxilios k Inteligencia</code> contra
+Dificultad <code>10 + (5 × cada −1 de HP bajo cero)</code> (ejemplo: un
+personaje a −3 HP exige Dificultad 25). Si se supera la tirada, el
+personaje <strong>se estabiliza y recupera 1 HP</strong>.</p>
+<h3 id="curación-y-descanso">12. Curación y Descanso</h3>
+<p>La curación en Destino Dragón es lenta si no se poseen medios mágicos
+o alquímicos: - <strong>Recuperación nocturna:</strong> tras un
+<strong>Descanso Completo</strong> (8 horas de sueño) en
+<strong>alojamiento de calidad Buena o superior</strong>, el personaje
+recupera <strong>1 HP</strong>. En alojamiento Mediocre o Regular, o
+acampando, <strong>no hay recuperación de HP</strong>. -
+<strong>Cuidados nocturnos de Primeros Auxilios:</strong> un personaje
+con Primeros Auxilios que atienda al herido durante la noche hace la
+tirada de <code>Inteligencia + Primeros Auxilios k Inteligencia</code>
+contra <strong>Dificultad 15</strong> (la Dificultad sube
+<strong>+5</strong> si no hay alojamiento Bueno o superior). Con éxito,
+el paciente recupera <strong>1 HP adicional</strong> esa noche, más
+<strong>1 HP por cada Aumento</strong> en la tirada. -
+<strong>Pociones:</strong> restauran <strong>1 HP por nivel</strong> de
+la poción. - <strong>Magia curativa (Magia Corporal):</strong> restaura
+<strong>1 HP por nivel del dominio</strong>; se puede potenciar con
+<strong>Potencia Mágica</strong> para curar más HP. -
+<strong>Curanderos:</strong> en las ciudades existen puestos de
+sanadores (ver costos del servicio en la Parte VII, sección 7).</p>
+<h3 id="daño-por-caída">13. Daño por Caída</h3>
+<blockquote>
+<p><strong>Caídas:</strong> por cada <strong>3 metros caídos</strong>,
+<strong>1 HP directo</strong> + 1 Herida Superficial. Se puede intentar
+una tirada de <code>Destreza + Acrobacias</code> contra Dificultad 15
+para caer con estilo (cada Aumento reduce 1 HP del daño de la
+caída).—</p>
+</blockquote>
+<h2 id="parte-vi-magia-el-compendio-arcano">Parte VI — Magia: El
+Compendio Arcano</h2>
+<h3 id="dominios-mágicos">1. Dominios Mágicos</h3>
+<p>La magia es la fuerza fundamental que teje realidad, materia y
+espíritu. Se divide en <strong>23 Dominios Mágicos</strong> agrupados en
+5 Grandes Categorías. Cualquier hechizo, por complejo o antiguo, nace de
+la maestría de uno o varios dominios.</p>
+<blockquote>
+<p>Los Dominios individuales de un personaje tienen un valor natural
+<strong>máximo de 3</strong>; los conjuros de Nivel 4 a 6 solo se
+alcanzan sumando el dominio especial <strong>Potencia Mágica</strong>
+(ver sección 2 y 5).</p>
+</blockquote>
+<h4 id="i.-magia-elemental-materia-y-fuerzas-primordiales">I. Magia
+Elemental (Materia y Fuerzas Primordiales)</h4>
+<p>Los 10 elementos gobiernan el mundo físico: la
+<strong>Oscuridad</strong> (lo salvaje, caótico e indomable) y la
+<strong>Luz</strong> (el orden, la estructura y los patrones
+rígidos).</p>
+<p><em>Base de la Oscuridad (el caos natural):</em> 1.
+<strong>Agua:</strong> el dominio del flujo: mares, mareas, corrientes,
+humedad. Informe y no contenible por completo. 2.
+<strong>Fuego:</strong> el consumo y la energía térmica: llamas
+salvajes, calor y combustión; caos en busca de expansión. 3.
+<strong>Tierra:</strong> el ecosistema y la vida: roca, suelo, flora,
+raíces, hongos, esporas y descomposición orgánica. 4.
+<strong>Aire:</strong> la atmósfera y la libertad: brisas, vientos,
+presión y vendavales erráticos.</p>
+<p><em>Derivados de la Luz (el orden estructurado):</em> 5.
+<strong>Hielo:</strong> el agua sometida a estructura rígida: congelar,
+barreras de cristal, ralentización. 6. <strong>Energía:</strong> el
+fuego encauzado: electricidad, plasma y arcos energéticos de alta
+velocidad y precisión. 7. <strong>Mineral:</strong> la tierra
+comprimida: metales, cristales, gemas y estructuras minerales
+simétricas. 8. <strong>Sonido:</strong> el aire organizado: ondas de
+choque, vibraciones y frecuencias acústicas.</p>
+<p><em>Fuerzas Absolutas:</em> 9. <strong>Luz:</strong> el orden
+absoluto: estabilidad y preservación. 10. <strong>Oscuridad:</strong> el
+caos primordial: transmutación y ruptura de las formas.</p>
+<h4 id="ii.-dominios-del-ser-anatomía-interna">II. Dominios del Ser
+(Anatomía Interna)</h4>
+<p>Cuatro dominios <strong>totalmente neutros</strong> (no se ven
+afectados por la Luz, la Oscuridad ni los elementos) que manipulan la
+naturaleza interna de los seres vivos:</p>
+<ol start="11" type="1">
+<li><strong>Magia Corporal:</strong> carne, huesos y salud física:
+regenerar tejidos, sanar heridas, curar enfermedades; o necrosis,
+parálisis y desgarros internos.</li>
+<li><strong>Magia Mental:</strong> pensamiento y percepción: alterar o
+borrar recuerdos, leer pensamientos, ilusiones mentales, sugerencias y
+sueños.</li>
+<li><strong>Magia del Corazón:</strong> emociones y estados de ánimo:
+terror, calma, ira ciega, enamoramiento; fortalecer la voluntad de un
+aliado.</li>
+<li><strong>Magia del Alma:</strong> la esencia espiritual propia:
+fortalecer el flujo de energía interna, proteger el espíritu o bloquear
+canales de Maná de un rival.</li>
+</ol>
+<h4 id="iii.-magia-espiritual-el-plano-astral">III. Magia Espiritual (El
+Plano Astral)</h4>
+<p>Interacciones con entidades, ancestros, fantasmas y seres de otros
+planos:</p>
+<ol start="15" type="1">
+<li><strong>Invocación Espiritual:</strong> abrir canales entre planos:
+convocar espíritus, crear receptáculos, abrir portales de comunión.</li>
+<li><strong>Control Espiritual:</strong> gestionar el vínculo: doblegar
+la voluntad de entes oscuros, imponer contratos, bendecir y potenciar
+espíritus aliados.</li>
+</ol>
+<blockquote>
+<p><em>Nota: <strong>Magia del Alma</strong> y <strong>Magia
+Espiritual</strong> son dos nombres para el mismo dominio: el espíritu.
+Las entradas 14 a 16 describen sus facetas (espíritu propio, invocación
+y control) por claridad.</em></p>
+</blockquote>
+<h4 id="iv.-dominios-de-la-realidad-el-tejido-del-universo">IV. Dominios
+de la Realidad (El Tejido del Universo)</h4>
+<ol start="17" type="1">
+<li><strong>Espacio:</strong> distancias y volúmenes: teletransporte,
+portales, compresión de espacios, expansión de áreas de impacto.</li>
+<li><strong>Tiempo:</strong> el flujo cronológico: acelerar o ralentizar
+seres, estasis temporal, viajes o componentes temporales
+programados.</li>
+<li><strong>Percepción:</strong> extender los sentidos: visión en la
+oscuridad absoluta, detección de ondas mágicas, ver lo invisible o
+través de ilusiones.</li>
+<li><strong>Adivinación:</strong> observar fuera del “ahora”: visiones
+de futuro, rastreo de posibilidades, lectura del pasado de objetos o
+lugares.</li>
+</ol>
+<h4 id="v.-meta-magia-la-lógica-del-maná">V. Meta-Magia (La Lógica del
+Maná)</h4>
+<p>Dominios que no actúan sobre el mundo sino sobre la propia magia y
+las leyes del azar:</p>
+<ol start="21" type="1">
+<li><strong>Control Mágico:</strong> la “sintaxis” de la magia: excluir
+el daño a aliados en ataques de área, poner condiciones o disparadores a
+trampas mágicas, moldear la geometría de los ataques.</li>
+<li><strong>Potencia Mágica:</strong> la caudal y fuerza del mago:
+<strong>requisito indispensable para desbloquear los niveles superiores
+de poder (Nivel 4 a 6) de cualquier otro dominio</strong>; permite
+además inyectar maná puro sin elemento para sobrecargar hechizos o donar
+energía.</li>
+<li><strong>Fortuna:</strong> la entropía y la probabilidad: forzar
+pifias, asegurar críticos, maniobrar la suerte en el campo de
+batalla.</li>
+</ol>
+<blockquote>
+<p><strong>Defensa contra los Dominios (referencia):</strong> cada
+dominio del Ser y la Realidad se defiende con la Resistencia de su
+categoría cuando sus efectos actúan sobre un ser:</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dominio</th>
+<th>Defensa contra sus efectos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Magia Corporal</td>
+<td>Resistencia Física</td>
+</tr>
+<tr>
+<td>Magia Mental</td>
+<td>Resistencia Mental</td>
+</tr>
+<tr>
+<td>Magia del Corazón</td>
+<td>Resistencia Emocional</td>
+</tr>
+<tr>
+<td>Magia del Alma / Control Espiritual</td>
+<td>Resistencia Espiritual</td>
+</tr>
+<tr>
+<td>Realidad (Espacio, Tiempo, Percepción, Adivinación)</td>
+<td>tirada enfrentada contra
+<code>Consciencia + Concentración k Consciencia</code></td>
+</tr>
+<tr>
+<td>Meta-Magia</td>
+<td>sin defensa (opera sobre la magia misma, no sobre el ser)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="alcance-y-área-de-efecto">2. Alcance y Área de Efecto</h3>
+<p><strong>Alcance base de lanzamiento:</strong> todo hechizo puede
+lanzarse a una <strong>Distancia Corta estándar</strong> (6 casillas / 9
+metros), sin costo adicional. El mago sitúa el centro del conjuro en
+cualquier punto dentro de ese rango.</p>
+<ul>
+<li><strong>Aumento de alcance:</strong> proyectar a distancias
+superiores a la Corta exige incorporar el dominio de
+<strong>Espacio</strong> al conjuro.</li>
+<li><em>(Excepciones: ciertas Tradiciones modifican la mecánica de
+alcance; ver sección 6.)</em></li>
+</ul>
+<p><strong>Escalado del área:</strong> el área máxima circular del
+hechizo aumenta en 1 casilla de radio (1,5 m) por cada nivel de conjuro
+adicional, <strong>sacrificando bono de daño</strong>. Al formular el
+hechizo, el jugador decide si invierte cada nivel en
+<strong>daño</strong> o en <strong>área</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Nivel de Conjuro</th>
+<th>Bono de Daño Máx.</th>
+<th>Diámetro Máximo</th>
+<th>Cobertura táctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>+1</td>
+<td>1 casilla (1,5 m)</td>
+<td>Puntual / monotarget</td>
+</tr>
+<tr>
+<td>2</td>
+<td>+2</td>
+<td>3 casillas (4,5 m)</td>
+<td>Grupo pequeño o pasillo estrecho</td>
+</tr>
+<tr>
+<td>3</td>
+<td>+3</td>
+<td>5 casillas (7,5 m)</td>
+<td>Control de zona: habitación mediana</td>
+</tr>
+<tr>
+<td>4</td>
+<td>+4</td>
+<td>7 casillas (10,5 m)</td>
+<td>Gran área: sala amplia o campo abierto</td>
+</tr>
+<tr>
+<td>5</td>
+<td>+5</td>
+<td>9 casillas (13,5 m)</td>
+<td>Devastación: todo un frente</td>
+</tr>
+<tr>
+<td>6</td>
+<td>+6</td>
+<td>11 casillas (16,5 m)</td>
+<td>Cataclismo: casi toda la rejilla estándar</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Los Niveles 4 a 6 de conjuro solo son alcanzables combinando
+dominios con Potencia Mágica.)</em></p>
+<p><strong>Geometría del área:</strong> el área de tabla corresponde a
+una <strong>Esfera u Onda Circular</strong> centrada en un casillero
+objetivo. Equivalencias: <strong>Línea / Rayo penetrante:</strong>
+longitud máxima = Diámetro del nivel (Nivel 3 → línea de 5 casillas ×
+1). <strong>Cono / Ráfaga:</strong> alcance frontal = Diámetro del
+nivel, expandiendo hasta cubrir el área total correspondiente.</p>
+<p><strong>Control del fuego amigo:</strong> las áreas de Nivel 4 en
+adelante abarcan zonas masivas; para moldear la geometría, excluir
+casilleros o evitar aliados se requiere el dominio de <strong>Control
+Mágico al mismo nivel que el dominio más alto</strong> involucrado.</p>
+<h4 id="ejemplo-completo-de-coste-y-formulación">Ejemplo completo de
+coste y formulación</h4>
+<blockquote>
+<p><strong>Fuego 3 + Potencia 3</strong> = hechizo de Nivel 6, cuesta 6
+PM (1 PM por punto de dominio). El jugador distribuye sus 6 niveles
+entre daño (hasta +6, área 1) o área (hasta nivel 6, daño +1), o
+combinaciones intermedias. <strong>Fuego 3 + Potencia 3 + Espacio
+3</strong> = hechizo de Nivel 6, cuesta 9 PM: por cada nivel de Espacio,
+el área aumenta en +1. El mago logra <strong>daño +6 y área de Nivel
+4</strong>. <strong>Si además quiere evitar aliados:</strong> agrega
+<strong>Control Mágico 3</strong> (mismo nivel que el dominio más alto),
+sumando 3 PM: total <strong>12 PM</strong>.</p>
+</blockquote>
+<h3 id="dificultad-de-canalizacion">3. Dificultad de Canalizacion</h3>
+<blockquote>
+<p><strong>Dificultad de canalización:</strong>
+<code>10 + (Dominio más alto × 10)</code> Para canalizar las energías de
+los dominios el mago debe superar las elevadas dificultades <strong>20 /
+30 / 40</strong> respectivamente para hechizos de los tres niveles
+base.</p>
+</blockquote>
+<h3 id="manejo-de-hechizos-en-combate">4. Manejo de Hechizos en
+Combate</h3>
+<p>Lanzar un hechizo cuesta <strong>1 PM por cada punto de dominio
+involucrado</strong> (combinar dos dominios de Nivel 1 cuesta 2 PM). La
+tirada de lanzamiento es
+<code>Atributo + Tradición Mágica k Atributo</code> (el Atributo
+dependerá de la Tradición; ver sección 6). <strong>Daño de los
+hechizos:</strong> el daño mágico se calcula <strong>igual que el resto
+del daño</strong> (Tabla de Impacto):
+<code>Atributo × (5 + Bono)</code>. - <strong>Atributo:</strong> el
+correspondiente a la Tradición Mágica del hechizo (normalmente
+<strong>Voluntad</strong>). - <strong>Bono de Daño:</strong> el
+<strong>nivel del Dominio base</strong> del hechizo; puede mejorarse con
+los niveles extra aportados por <strong>Potencia Mágica</strong> y con
+el talento <strong>Furia de Dragón</strong>.</p>
+<p><strong>Defensa contra hechizos:</strong> el daño se compara contra
+la <strong>Resistencia Espiritual</strong> del objetivo y su Bono de
+Resistencia Espiritual (túnica de canalización y otras piezas de
+equipo). La magia <strong>no tiene tirada de ataque contra la Defensa
+Física</strong>: sigue sus propias reglas de tirada mágica; si el
+lanzador supera la tirada, <strong>el hechizo impacta siempre</strong>,
+independiente del nivel defensivo del oponente.</p>
+<p><strong>Hechizos de área:</strong> impactan automáticamente a todos
+los objetivos dentro del área; cada uno <strong>compara su Resistencia
+Espiritual contra el daño del hechizo</strong>.</p>
+<p><strong>Concentración:</strong> si un personaje recibe una pérdida de
+HP mientras mantiene activo un efecto mágico (Pacto Espiritual,
+Canalización Artística, Trance Místico, Encantamiento Marcial o Magia de
+Sangre), debe superar una tirada de
+<code>Voluntad + Concentración k Voluntad</code> contra
+<strong><code>15 + (5 × nivel del dominio más alto del efecto) + (5 × efectos adicionales al primero)</code></strong>:
+si falla, <strong>todos los efectos se cortan de inmediato y el Maná ya
+pagado se pierde</strong>. Esta regla aplica a cualquier tradición que
+sostenga efectos mágicos persistentes que dependan de la voluntad del
+mago.</p>
+<h3 id="las-10-tradiciones-mágicas">5. Las 10 Tradiciones Mágicas</h3>
+<p>Mientras los Dominios definen <em>qué</em> se altera, las Tradiciones
+dictan <em>cómo</em> se canaliza. Cada tradición representa una
+filosofía, un método de aprendizaje y afinidades con ciertos Dominios.
+La tirada de ejecución mágica es siempre
+<code>Atributo + Tradición Mágica k Atributo</code>.</p>
+<h4 id="tradiciones-espirituales-y-sacras">Tradiciones Espirituales y
+Sacras</h4>
+<ol type="1">
+<li><strong>Pacto Espiritual</strong> —
+<ul>
+<li><strong>Descripción:</strong> estudia los seres del plano astral
+para interactuar con ellos negociando pactos o imponiendo voluntad. El
+mago canaliza entre planos: lograr el potencial total de un espíritu
+exige confianza o dominación.</li>
+<li><strong>Requisitos:</strong> Conocimiento Espiritual, la lengua de
+los espíritus, proyección o recitado en voz alta.</li>
+<li><strong>Dominios Afines:</strong> Invocación Espiritual, Control
+Espiritual.</li>
+<li><strong>Ventaja Única (Invocación Dual):</strong> esta Tradición se
+ejecuta de dos formas.</li>
+<li><em>Forma simple — Espíritu elemental conjugado:</em> canalizás
+simultáneamente el dominio <strong>Invocación Espiritual</strong> y otro
+dominio (ej. Fuego), <strong>ambos al mismo nivel</strong>, pagando el
+Maná de ambos dominios (1 PM por punto de dominio de cada uno). Eso
+invoca un <strong>espíritu del elemento del segundo dominio</strong>, de
+nivel igual al dominio usado. El espíritu actúa inmediatamente después
+del mago en cada ronda: posee su propia <strong>Acción de
+Movimiento</strong> y un <strong>ataque</strong> que causa exactamente
+el daño mágico que causaría el mago (usa el Atributo y los Bonos de Daño
+que le corresponden al mago). Para sus stats en combate usa los
+parámetros de la Matriz de Monstruos de su nivel (Parte IX): Defensa
+Física y <strong>la mitad de los HP</strong>. El espíritu desaparece
+cuando pierde sus HP o al terminar el combate. El mago puede invocar
+varios espíritus: cada uno es una canalización y un pago de Maná
+independiente.</li>
+<li><em>Forma compleja — Espíritu aliado (NPC):</em> el mago debe
+conocer previamente al espíritu y forjar una relación: pactar un
+servicio o beneficio que el mago entregará a cambio de poder invocarlo
+en una escena o batalla. En esta forma el espíritu es un <strong>NPC con
+ficha propia y autonomía completa en el combate</strong>, administrado
+por el Narrador (régimen de NPC de la Parte VIII/IX).</li>
+</ul></li>
+<li><strong>Devoción</strong> —
+<ul>
+<li><strong>Descripción:</strong> el creyente no moldea la realidad con
+su voluntad: rinde su ego para convertirse en canal inmaculado de su
+deidad o fe. Oraciones, bendiciones y ritos manifiestan milagros y
+castigos divinos directos. La columna vertebral de los reinos
+teocráticos.</li>
+<li><strong>Requisitos:</strong> fe inquebrantable, símbolos sagrados,
+oraciones en voz alta y conducta coherente con el dogma.</li>
+<li><strong>Dominios Afines:</strong> Luz, Oscuridad, Magia Mental,
+Magia del Corazón, Magia Corporal.</li>
+<li><strong>Ventaja Única (Gracia del Fiel):</strong> el devoto puede
+apoyarse en su fe una única vez por combate: <strong>+5 a una única
+tirada de canalización por combate</strong>, que el jugador declara al
+hacerlo (puede decidir después de haber tirado, para rescatar una tirada
+insuficiente). La fe del devoto no se desperdicia: si los dados no
+acompañan, la fe lo sostiene.</li>
+</ul></li>
+<li><strong>Palabra Verdadera</strong>
+<ul>
+<li><strong>Descripción:</strong> la forma erudita más antigua: el mago
+aprende el idioma de los Dioses y nombra cada elemento por su Nombre
+Verdadero, imprimiendo comandos absolutos sobre la materia.</li>
+<li><strong>Requisitos:</strong> Conocimiento Arcano profundo, hablar
+con entonación perfecta.</li>
+<li><strong>Dominios Afines:</strong> los 10 Elementos (Agua, Fuego,
+Tierra, Aire, Hielo, Energía, Mineral, Sonido, Luz, Oscuridad).</li>
+<li><strong>Ventaja Única (Nombre al Ataque):</strong> los hechizos de
+los 10 Elementos obtienen <strong>+1 al Bono de Daño</strong> al usar un
+dominio elemental afín. <em>(Se acumula con Potencia Mágica y Furia de
+Dragón: vigilar con el cap de bonos de mejora; el equilibrio de estudio
+del creador lo confirma.)</em></li>
+</ul></li>
+</ol>
+<h4 id="tradiciones-arcanas-y-técnicas">Tradiciones Arcanas y
+Técnicas</h4>
+<ol start="4" type="1">
+<li><strong>Magia Rúnica</strong>
+<ul>
+<li><strong>Descripción:</strong> tras el estudio de geometrías
+sagradas, el mago traza símbolos de poder sobre objetos, estructuras o
+pergaminos: “atrapa” el efecto en un soporte físico para que perdure o
+se active bajo condiciones.</li>
+<li><strong>Requisitos:</strong> Conocimiento Espiritual/Arcano,
+herramientas de grabado o tinta mágica.</li>
+<li><strong>Dominios Afines:</strong> Potencia Mágica, Control Mágico,
+Tiempo, Espacio.</li>
+<li><strong>Ventaja Única (Grabado Rúnico):</strong> inscribe en un
+objeto o superficie un hechizo de <strong>un solo uso</strong>, sin
+pasar por las etapas de Encantamiento (Parte VII). Requiere el soporte
+(un objeto mundano), abonar <strong>el Maná del hechizo</strong>, y
+superar <strong>una única tirada</strong> de
+<code>Atributo + Magia Rúnica k Atributo</code> contra la
+<strong>Dificultad de Canalización</strong>
+(<code>10 + Nivel del Hechizo × 10</code>). El disparador se define al
+grabar: tocar el soporte, cumplirse una condición grabada o activarlo
+manualmente. Un fallo destruye el soporte (fallo catastrófico estándar).
+Un solo efecto por soporte.</li>
+</ul></li>
+<li><strong>Mecanomancia</strong> — <em>Atributo: Inteligencia</em>
+<ul>
+<li><strong>Descripción:</strong> nacida de las enseñanzas de La
+Perfección y popularizada por los Chatarreros: canaliza las formas más
+brutas e inestables de la magia para refinarlas, filtrarlas y
+embotellarlas dentro de dispositivos mecánicos.</li>
+<li><strong>Requisitos:</strong> Conocimiento de Ciencias, herramientas
+especializadas.</li>
+<li><strong>Dominios Afines:</strong> Potencia Mágica, Control Mágico,
+Mineral, Energía.</li>
+<li><strong>Ventaja Única (Mecanismos de Maná):</strong> embotella un
+hechizo en un artilugio consumiendo un <strong>material de
+Mecánica</strong>. Construcción: tirada
+<code>Inteligencia + Mecanomancia k Inteligencia</code> contra la
+Dificultad de canalización del efecto <strong>+5</strong>, abonando el
+Maná del hechizo. La <strong>calidad del material determina la
+durabilidad</strong> del artilugio; cada artilugio almacena un
+<strong>único efecto</strong>. Cualquier personaje, incluso no lanzador,
+lo activa con su <strong>Acción Parcial</strong>, y el efecto se ejecuta
+con el Atributo y la reserva del mecanomante que lo construyó.</li>
+</ul></li>
+</ol>
+<h4 id="tradiciones-artísticas-y-mentales">Tradiciones Artísticas y
+Mentales</h4>
+<ol start="6" type="1">
+<li><strong>Canalización Artística</strong> — <em>Atributo: Carisma</em>
+<ul>
+<li><strong>Descripción:</strong> canaliza el Maná a través del arte:
+danza, canto, ejecución instrumental, recitado o pintura rápida. El mago
+es un foco viviente que altera emociones y percepciones.</li>
+<li><strong>Requisitos:</strong> expresión (instrumento, voz o cuerpo),
+libertad absoluta de movimiento.</li>
+<li><strong>Dominios Afines:</strong> Magia del Corazón, Magia Mental,
+Sonido, Percepción, Espacio.</li>
+<li><strong>Ventaja Única (Ritual Artístico):</strong> sostiene
+<strong>un único conjuro activo</strong> de forma continua sin gastar
+Maná adicional por turno, mientras mantenga la expresión artística. Si
+el conjuro tiene área, su efecto se proyecta en <strong>6 metros ×
+Nivel</strong>; con objetivos individuales se usa el área base de la
+tabla. Al recibir daño mientras sostiene el conjuro se aplica la regla
+general de <strong>Concentración</strong> (sección 4 de esta Parte).
+<em>(Si en playtest el sostenimiento sin costo se percibe excesivo,
+considerá sumar 1 PM por turno de mantenimiento.)</em></li>
+</ul></li>
+<li><strong>Trance Místico</strong> — <em>Atributo: Consciencia</em>
+<ul>
+<li><strong>Descripción:</strong> estilo raro y silencioso: mediante el
+equilibrio entre cuerpo, alma, mente y emociones, el maestro de la
+meditación expande su esencia y transporta su conciencia por el espacio,
+el tiempo y las dimensiones.</li>
+<li><strong>Requisitos:</strong> Meditación, estado de quietud, tiempo
+de preparación y tranquilidad absoluta.</li>
+<li><strong>Dominios Afines:</strong> Adivinación, Percepción, Tiempo,
+Espacio.</li>
+<li><strong>Ventaja Única (Trance Extendido):</strong> (1) cada nivel de
+Trance amplía <strong>+4 casillas (6 m)</strong> el alcance base de sus
+proyecciones sensoriales y de los efectos de la Realidad (Percepción,
+Adivinación, Espacio, Tiempo). (2) el mago en Trance puede proyectar sus
+facultades sobre <strong>objetivos que no ve</strong> (incluso a través
+de obstáculos), siempre que el objetivo se encuentre en el alcance
+extendido y exista un ancla conocida: un contacto personal tocado o un
+recuerdo vívido del objetivo.</li>
+</ul></li>
+</ol>
+<h4 id="tradiciones-físicas-y-marciales">Tradiciones Físicas y
+Marciales</h4>
+<ol start="8" type="1">
+<li><strong>Artes Marciales</strong>
+<ul>
+<li><strong>Descripción:</strong> la magia se ejecuta: disciplina y
+sintonía interna proyectan energía elemental a través de la cinemática
+del propio cuerpo (puñetazos que traen ondas de choque, patadas
+cortantes de fuego).</li>
+<li><strong>Requisitos:</strong> Estilo de Combate
+<strong>Desarmado</strong>, movimiento corporal completo, Conocimiento
+Arcano.</li>
+<li><strong>Dominios Afines:</strong> Magia Corporal + los 8 Elementos
+(Agua, Fuego, Tierra, Aire, Hielo, Energía, Mineral, Sonido).</li>
+<li><strong>Ventaja Única (Golpe Elemental):</strong> al atacar
+desarmado, el maestro marcial puede canalizar y liberar un hechizo
+<strong>en el mismo golpe</strong>, pagando el Maná con normalidad (1 PM
+por punto de dominio). El alcance del golpe es <strong>Cuerpo a
+Cuerpo</strong>. <strong>No hay penalizador por integrar la
+magia</strong>: el golpe se tira como un ataque físico normal y, al
+impactar, inflige el daño físico normal del estilo Desarmado
+<strong>sumando al Bono de Daño el nivel del Dominio base del
+hechizo</strong> (y los niveles de Potencia Mágica si los usa).</li>
+</ul></li>
+<li><strong>Encantamiento Marcial</strong>
+<ul>
+<li><strong>Descripción:</strong> el mago no proyecta la magia al
+enemigo: usa su equipo táctico como catalizador principal. Trazando Maná
+sobre hojas, escudos o armaduras convierte el equipo en canal de poder
+mítico.</li>
+<li><strong>Requisitos:</strong> manejo de armas/armaduras, equipo
+adecuado, Conocimiento Arcano.</li>
+<li><strong>Dominios Afines:</strong> Luz, Oscuridad.</li>
+<li><strong>Ventaja Única (Injerto de Luz y Oscuridad):</strong> imbuye
+bendiciones, resistencias o efectos elementales de Luz y Oscuridad sobre
+<strong>su propio equipo</strong> (o el de un aliado con su
+consentimiento), sosteniéndolos durante todo el combate <strong>sin
+gastos continuos de Maná</strong>. El nivel máximo del efecto imbuido es
+igual al valor de su Tradición. Se ejecuta como <strong>Acción
+Parcial</strong> y puede combinarse con otras Habilidades
+Especiales.</li>
+</ul></li>
+</ol>
+<h4 id="tradiciones-prohibidas">Tradiciones Prohibidas</h4>
+<ol start="10" type="1">
+<li><strong>Magia de Sangre</strong></li>
+</ol>
+<ul>
+<li><strong>Descripción:</strong> abominada y perseguida. Utiliza el
+fluido vital —la sangre— como enlace directo hacia la esencia completa
+de un ser vivo: con gotas de sangre propias o ajenas, el mago rompe las
+defensas naturales para manipular a la víctima como marioneta.</li>
+<li><strong>Requisitos:</strong> sangre propia o del objetivo,
+Conocimiento Arcano, fetiches u objetos de enlace.</li>
+<li><strong>Dominios Afines:</strong> Magia Corporal, Magia Mental,
+Magia del Corazón, Magia del Alma.</li>
+<li><strong>Ventaja Única (Vínculo Sanguíneo):</strong> al obtener
+sangre fresca del objetivo, este queda vinculado al mago: sus tiradas de
+resistencia ante los efectos del mago sufren un penalizador de
+<strong>−5</strong> a su resultado final, y los efectos del Ser alcanzan
+a <strong>Distancia Media</strong> o <strong>a través de un objeto de
+enlace</strong> (una prenda significativa, pelo, un relicario)
+prácticamente sin límite dentro de la misma región. <strong>La víctima
+siempre conserva su tirada de resistencia</strong>: el Vínculo rebaja la
+muralla, no la elimina.</li>
+</ul>
+<h3 id="herramientas-y-catalizadores-mágicos">6. Herramientas y
+Catalizadores Mágicos</h3>
+<p>Para canalizar las energías de los Superiores Dominios, los magos
+dependen de <strong>Herramientas Especializadas</strong>: piezas de
+equipo base (madera, metal, tela…) que han recibido una Mejora diseñada
+para resonar exclusivamente con <strong>una única Tradición
+Mágica</strong>.</p>
+<p>Al canalizar un hechizo de esa Tradición, la herramienta otorga un
+bonificador plano a la tirada final:</p>
+<table>
+<thead>
+<tr>
+<th>Mejora de la herramienta</th>
+<th>Bonificador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buena</td>
+<td><strong>+5</strong></td>
+</tr>
+<tr>
+<td>Excelente</td>
+<td><strong>+10</strong></td>
+</tr>
+<tr>
+<td>Perfecta</td>
+<td><strong>+15</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Nota de diseño:</strong> adquirir o fabricar una herramienta
+sigue las reglas de costos y dificultad de cualquier otra mejora de
+equipo (Parte VII). Un mago puede tener varias herramientas, pero
+<strong>solo puede activar el bonificador de una</strong> por
+conjuro.</p>
+</blockquote>
+<p><strong>Naturaleza de la herramienta según la Tradición</strong>
+(ejemplos, no limitantes): bastones y cetros arcanos (Palabra
+Verdadera); tintas y buriles (Magia Rúnica); inyectores y lentes de
+enfoque (Mecanomancia); relicarios y tótems (Pacto Espiritual); símbolos
+sagrados bendecidos y relicarios (Devoción) u herramientas de precisión,
+inyectores de maná y piezas de metal refinado (Mecanomancia); dagas
+ceremoniales y viales de cristal (Magia de Sangre); instrumentos
+musicales o abanicos arcanos (Canalización Artística, vía la habilidad
+<strong>Expresión</strong>).</p>
+<hr />
+<h2 id="parte-vii-equipo-y-economía">Parte VII — Equipo y Economía</h2>
+<h3 id="calidad-y-desgaste-del-equipo">1. Calidad y Desgaste del
+Equipo</h3>
+<p>Todo objeto, arma, armadura o herramienta del mundo de Destino Dragón
+posee un grado de <strong>Calidad</strong> entre 1 y 5. Esta Calidad
+define el límite de mejoras que el objeto puede soportar y su integridad
+estructural frente al desgaste.</p>
+<p><strong>La Regla de Desgaste:</strong> cada vez que el personaje
+utilice la pieza en una acción con tirada de dados (atacar con un arma,
+defender con un escudo, usar herramientas), el equipo corre riesgo de
+desgastarse:</p>
+<ol type="1">
+<li><strong>Condición de desgaste:</strong> tras la tirada, si queda
+algún resultado <strong>1 libre</strong> (sin haber anulado la explosión
+de un 10), el equipo sufre <strong>1 punto de Desgaste</strong> por
+acción.</li>
+<li><strong>Impacto único:</strong> independientemente de la cantidad de
+1s, solo 1 punto de desgaste por tirada.</li>
+<li><strong>Sin penalizaciones previas:</strong> los Puntos de Desgaste
+acumulados no generan penalizaciones a tiradas, daño o defensa mientras
+el objeto se mantenga de una pieza.</li>
+</ol>
+<p><strong>Ruptura y reparación:</strong></p>
+<blockquote>
+<p><strong>Límite estructural:</strong> un objeto soporta hasta
+<code>Calidad × 2</code> Puntos de Desgaste antes de quebrarse.
+<em>(Arma de Calidad 2: hasta 4 puntos; al cuarto, se rompe.)</em></p>
+</blockquote>
+<ul>
+<li><strong>Inutilización:</strong> un objeto roto pierde todos sus
+bonificadores y propiedades (mágicas incluidas) hasta que un artesano
+apto lo repare.</li>
+<li><strong>Reparación:</strong> solo un personaje con la
+<strong>Habilidad de Creación</strong> correspondiente (Herrería,
+Artesanía, Sastrería o Mecánica), con el tiempo y los materiales
+necesarios, puede restaurar los puntos de desgaste o reparar un objeto
+roto.</li>
+<li><strong>Costos de reparación (según la planilla de
+ajustes):</strong> parcial (por debajo del límite): <strong>10%</strong>
+del valor del objeto; total (roto): <strong>20%</strong>.</li>
+</ul>
+<h3 id="creación-de-equipo">2. Creación de Equipo</h3>
+<h4 id="manufactura-base-herrería-artesanía-sastrería-y-mecánica">2.1.
+Manufactura base (Herrería, Artesanía, Sastrería y Mecánica)</h4>
+<blockquote>
+<p><strong>Tirada:</strong>
+<code>Atributo + Habilidad de Creación</code> (según el material)
+<strong>Dificultad de Manufactura:</strong>
+<code>10 + (Nivel del Material × 5)</code> <em>(Crear una espada con
+acero Nivel 3: Dificultad 25.)</em> <strong>El riesgo:</strong> si
+falla, el material se arruina por completo: se pierde la inversión.</p>
+</blockquote>
+<h4 id="mejora-de-equipo-modificaciones-físicas">2.2. Mejora de Equipo
+(modificaciones físicas)</h4>
+<p>Mejorar un objeto existente (afilar una hoja, reforzar placas,
+equilibrar peso) exige maestría superior:</p>
+<blockquote>
+<p><strong>Límite de mejoras:</strong> máximo de mejoras (físicas o
+mágicas) = <code>Calidad − 1</code>. <em>(Espada de Calidad 3: hasta 2
+mejoras.)</em> Una mejora no puede repetirse en el mismo objeto.
+<strong>Tirada:</strong> <code>Atributo + Habilidad de Creación</code>
+<strong>Dificultad:</strong>
+<code>15 + (Nivel de la Mejora × 5) + (Cantidad de Mejoras Previas × 5)</code>
+<strong>El riesgo (fallo catastrófico):</strong> el estrés estructural
+destroza la pieza: el equipo se rompe de forma irrecuperable.</p>
+</blockquote>
+<p><strong>Mejoras físicas disponibles:</strong> +1 a la durabilidad del
+equipo · +1 al bono de daño · +1 al bono de resistencia · +5 al ataque ·
++5 al bloqueo · +5 a la defensa pasiva · +1 a una maniobra de combate ·
++1 a una habilidad especial · +1 a un talento pasivo.</p>
+<h4 id="encantar-tratamiento-mágico">2.3. Encantar (tratamiento
+mágico)</h4>
+<p>La Habilidad de <strong>Encantar</strong> mide la técnica de
+inscribir matrices arcanas, canalizar Maná sobre objetos y sellar magia
+pura en la materia. De la fusión entre Maná y materia mundana nace su
+peligrosidad: el proceso exige <strong>dos etapas
+consecutivas</strong>.</p>
+<blockquote>
+<p>Las fórmulas de duplicación de dificultad se unificaron: la
+<strong>Canalización general de hechizos</strong> es
+<code>10 + (Dominio más alto × 10)</code> (Parte VI); encantar es
+<strong>más complejo</strong> que lanzar al aire: la Etapa 1 suma
+<strong>+5</strong> sobre la dificultad base de canalización.</p>
+</blockquote>
+<p><strong>Etapa 1 — Canalizar el Hechizo:</strong> -
+<strong>Tirada:</strong> <code>Atributo + Tradición Mágica</code>. -
+<strong>Dificultad de Canalización:</strong>
+<code>15 + (Nivel del Efecto Mágico × 10)</code>. <em>(Efecto Nivel 2:
+Dificultad 35.)</em> - <strong>Control Mágico:</strong> se requiere del
+dominio Control Mágico <strong>al mismo nivel que el dominio
+principal</strong> del efecto; si el nivel del artesano es superior, la
+Dificultad se reduce en <strong>−5</strong>. - <strong>Coste de
+Maná:</strong> si la tirada prospera, el mago abona el Maná base del
+efecto <strong>multiplicado</strong> por la densidad del encantamiento:
+<strong>×2</strong> (Nivel 1), <strong>×3</strong> (Nivel 2) o
+<strong>×4</strong> (Nivel 3).</p>
+<p><strong>Etapa 2 — Encantar el Equipo (la Síntesis):</strong> -
+<strong>Tirada:</strong> <code>Atributo + Encantar</code> (el Atributo
+según la Tradición: Voluntad, Inteligencia, etc.). - <strong>Dificultad
+de Síntesis:</strong>
+<code>10 + (Nivel de Mejora × 10) + (Cantidad de Mejoras Previas × 5)</code>
+- <strong>El riesgo:</strong> al fallar la Síntesis, la energía
+estabilizada implosiona: el objeto se rompe y se pierde
+irrecuperablemente, y todo el Maná de la Etapa 1 se disipa.</p>
+<p><strong>Mejoras de Encantar:</strong> propiedad elemental; efecto
+mágico de Nivel 1… hasta Nivel 3 (según la calidad de la mejora pagada,
+ver tabla de la sección 4).</p>
+<h4 id="alquimia-síntesis-de-consumibles">2.4. Alquimia (síntesis de
+consumibles)</h4>
+<blockquote>
+<p><strong>Tirada:</strong> <code>Atributo + Alquimia</code>
+<strong>Dificultad:</strong>
+<code>15 + (Nivel del Material × 5)</code></p>
+</blockquote>
+<ul>
+<li><p><strong>Efecto base:</strong> efecto inmediato (o si es
+prolongado: regeneración, veneno continuo: dura <strong>2 turnos por
+nivel</strong>).</p></li>
+<li><p><strong>Venenos:</strong> uso la mecánica de envenenamiento de la
+Parte V (sección 10, Estados): la víctima falla la tirada de Resistencia
+Física contra Dificultad <code>15 + (5 × Nivel del Veneno)</code> y
+sufre <code>5 + (5 × Nivel)</code> de daño por turno aplicado como
+Heridas Superficiales hasta tratarse.- <strong>Catalizadores de
+duración:</strong> materiales adicionales extienden el efecto <strong>+2
+turnos por Nivel</strong> del material usado para extender.</p></li>
+</ul>
+<h4 id="cocinar-banquetes-y-raciones">2.5. Cocinar (banquetes y
+raciones)</h4>
+<blockquote>
+<p><strong>Tirada:</strong> <code>Atributo + Cocinar</code>
+<strong>Dificultad:</strong>
+<code>10 + (Nivel del Ingrediente × 5)</code></p>
+</blockquote>
+<p><strong>Beneficio (Bien Alimentado):</strong> el grupo aumenta
+temporalmente su <strong>Esfuerzo Máximo</strong> en tantos puntos como
+el Nivel de Calidad de los ingredientes. Dura hasta el próximo descanso
+prolongado; el efecto de múltiples banquetes no se acumula.</p>
+<h4 id="rendimientos-y-tiempos">2.6. Rendimientos y tiempos</h4>
+<ul>
+<li><strong>Rendimiento de materiales biológicos (1 unidad):</strong>
+Alquimia produce un lote de <strong>3 consumibles</strong>
+(pociones/venenos/elixires); Cocina produce <strong>10 raciones</strong>
+o <strong>1 banquete grupal</strong>. Cada Aumento en la tirada suma 1
+consumible o 2 raciones sin gastar material.</li>
+<li><strong>Tiempos:</strong> Cocina y Alquimia: <strong>30 minutos por
+nivel de Calidad</strong> (al aire libre o en campamento con
+herramientas portátiles). Herrería/Sastrería/Mecánica: <strong>1 día por
+nivel de Calidad</strong> (requiere infraestructura adecuada: forja,
+telar, taller). <strong>Aplicar mejoras o encantamientos:</strong> medio
+día por nivel de la Mejora.</li>
+</ul>
+<h4 id="talleres">2.7. Talleres</h4>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Taller</th>
+<th>Capacidad</th>
+<th>Costo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rústico</strong> (aldeas, fronteras)</td>
+<td>Calidad máx. 2</td>
+<td>1 po/día</td>
+</tr>
+<tr>
+<td><strong>Gremial</strong> (ciudades grandes, fortalezas)</td>
+<td>Calidad máx. 4</td>
+<td>10 po/día</td>
+</tr>
+<tr>
+<td><strong>Forjas de élite y talleres avanzados</strong> (capitales,
+distritos de Linier, forjas enanas)</td>
+<td>Calidad 5</td>
+<td>50 po/día</td>
+</tr>
+</tbody>
+</table>
+<p>Cocina y Alquimia están exentas de alquiler: con el set portátil
+correspondiente se puede trabajar en cualquier campamento.</p>
+<h3 id="niveles-y-costos-de-las-mejoras">3. Niveles y Costos de las
+Mejoras</h3>
+<p>Los artesanos o magos otorgan los beneficios de las mejoras según la
+calidad pagada (tras superar la tirada de creación correspondiente):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Nivel de Mejora</th>
+<th>Costo Base</th>
+<th>Efectos posibles (elegir uno)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Buena</strong></td>
+<td>5 po</td>
+<td>+1 al Bono de Daño / +1 a la Resistencia Física / +5 a la Defensa
+Pasiva, Ataque o Magia / Efecto mágico de Dominio Nivel 1</td>
+</tr>
+<tr>
+<td><strong>Excelente</strong></td>
+<td>15 po</td>
+<td>+2 al Bono de Daño / +2 a la Resistencia Física / +10 a la Defensa
+Pasiva, Ataque o Magia / Efecto mágico de Dominio Nivel 2</td>
+</tr>
+<tr>
+<td><strong>Perfecta</strong></td>
+<td>50 po</td>
+<td>+3 al Bono de Daño / +3 a la Resistencia Física / +15 a la Defensa
+Pasiva, Ataque o Magia / Efecto mágico de Dominio Nivel 3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Costo de mejoras adicionales:</strong> saturar un objeto con
+múltiples efectos multiplica el precio.</p>
+<blockquote>
+<p><strong>Costo final = Costo Base de la Mejora × Número de
+Mejora</strong> (1ª a 5ª) <em>(Ejemplo: la tercera mejora de una espada,
+siendo de calidad Perfecta: 50 po × 3 = 150 po.)</em></p>
+</blockquote>
+<h3 id="clasificación-de-objetos-mágicos">4. Clasificación de Objetos
+Mágicos</h3>
+<p>Mercados arcanos y gremios dividen los artefactos en dos categorías.
+<em>(No incluye armas ni armaduras encantadas: siguen su tabla de
+precios base más el costo de mejoras mágicas.)</em></p>
+<ul>
+<li><strong>Objetos Mágicos de Combate:</strong> utilidad táctica
+directa (ciénagas instantáneas, capas invisibles, amuletos
+anti-elementos). Caros: Bueno <strong>30 po</strong> / Excelente
+<strong>100 po</strong> / Perfecto <strong>300 po</strong>.</li>
+<li><strong>Objetos Mágicos Útiles:</strong> confort, exploración o
+supervivencia (bolsas extradimensionales, botas acuáticas, piedras de
+luz). Accesibles: Bueno <strong>10 po</strong> / Excelente <strong>40
+po</strong> / Perfecto <strong>100 po</strong>.</li>
+</ul>
+<h3 id="monturas-y-bestias-de-compañía">5. Monturas y Bestias de
+Compañía</h3>
+<p>Un aventurero puede adquirir, domar o vincularse mágicamente con
+criaturas de transporte o apoyo.</p>
+<p><strong>Calidad base (el chasis físico):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Calidad</th>
+<th>Ejemplo</th>
+<th>Costo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 – Mediocre</td>
+<td>Mula de carga, poni viejo</td>
+<td>10 po</td>
+</tr>
+<tr>
+<td>2 – Regular</td>
+<td>Caballo de monta estándar</td>
+<td>20 po</td>
+</tr>
+<tr>
+<td>3 – Buena</td>
+<td>Corcel de guerra, bestia entrenada</td>
+<td>40 po</td>
+</tr>
+<tr>
+<td>4 – Excelente</td>
+<td>Caballo élite, grifo joven</td>
+<td>80 po</td>
+</tr>
+<tr>
+<td>5 – Perfecta</td>
+<td>Pegaso legendario, draco menor</td>
+<td>120 po</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Doma y mutaciones (mejoras):</strong> igual tabla
+multiplicada que en herrería (Costo Base × Número de Mejora): -
+<em>Buena (+5 po base):</em> sentidos agudos, +5 Defensa pasiva, ignorar
+terreno difícil. - <em>Excelente (+10 po base):</em> inteligencia
+humana, daño elemental natural, +10 Defensa. - <em>Perfecta (+20 po
+base):</em> capacidad de vuelo, alientos mágicos (efecto de Nivel 3),
++15 Defensa.</p>
+<p><strong>Dinámica en combate:</strong> 1. <strong>Iniciativa
+propia:</strong> la criatura tira la suya y actúa de forma
+independiente, con su propia economía de acciones. 2. <strong>Dar
+órdenes:</strong> el jinete gasta su Acción Parcial para ordenar
+tácticas específicas. 3. <strong>Sin costo de Esfuerzo.</strong></p>
+<h3 id="comercio-y-transacciones">6. Comercio y Transacciones</h3>
+<p><strong>Venta de manufactura:</strong> - <strong>Venta rápida
+(mayorista):</strong> el mercader paga el <strong>50%</strong> del valor
+base; inmediata, sin tiradas. - <strong>Venta directa
+(minorista):</strong> hasta el <strong>100%</strong>, invirtiendo tiempo
+y superando una tirada de <code>Atributo + Comercio</code> (o + Etiqueta
+con nobles). Si falla, no se encuentra comprador ese día.</p>
+<p><strong>Regateo:</strong> antes de cerrar un trato, tirada enfrentada
+de <code>Comercio</code> (o contra Dificultad fijada por el Narrador): -
+Éxito: <strong>±10%</strong> a favor del personaje (cuesta menos
+comprar, se deja más al vender). - Cada Aumento: <strong>+5%</strong>
+adicional. - Fallo: pago al precio original sin derecho de reintento con
+ese mercader ese día.</p>
+<h3 id="vida-cotidiana-alojamiento-comidas-y-bebidas">7. Vida Cotidiana:
+Alojamiento, Comidas y Bebidas</h3>
+<p><strong>Alojamiento:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Calidad</th>
+<th>Efecto</th>
+<th>Costo por noche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mediocre (establos, catres)</td>
+<td><strong>−5 a la Iniciativa</strong> el día siguiente; recuperación
+de Maná nocturna a la mitad</td>
+<td>1 pp</td>
+</tr>
+<tr>
+<td>Regular</td>
+<td><strong>Sin recuperación de HP</strong></td>
+<td>1 po</td>
+</tr>
+<tr>
+<td>Buena</td>
+<td>Permite la <strong>recuperación nocturna de 1 HP</strong></td>
+<td>3 po</td>
+</tr>
+<tr>
+<td>Excelente</td>
+<td>Estado <strong>“Bien Descansado”</strong>: <strong>+1k0</strong> a
+Iniciativa ese día; <strong>recuperación nocturna de 1 HP</strong></td>
+<td>5 po</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comidas de taberna:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Calidad</th>
+<th>Efecto en Esfuerzo Máx.</th>
+<th>Costo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mediocre</td>
+<td>−1</td>
+<td>3 pp</td>
+</tr>
+<tr>
+<td>Regular</td>
+<td>—</td>
+<td>5 pp</td>
+</tr>
+<tr>
+<td>Buena</td>
+<td>+1</td>
+<td>1 po</td>
+</tr>
+<tr>
+<td>Excelente</td>
+<td>+2</td>
+<td>3 po</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Provisiones de viaje:</strong> propósito puramente narrativo
+y de supervivencia: evitan la penalización por inanición, pero nunca
+otorgan bonos de Esfuerzo. <em>(Después: 1 pp por día y por ración de
+calidad mediocre; 3 pp regular; 6 pp buena; 1 po excelente.)</em></p>
+<p><strong>Cerveza y Vino (el lubricante social):</strong> -
+<strong>Cerveza (vínculo de las masas):</strong> en barril de 4 litros;
+ideal para tiradas sociales grupales (<code>Carisma + Liderazgo</code>,
+<code>Carisma + Expresión</code>). Calidades: Mediocre 5 pc / Regular 2
+pp / Buena 5 pp / Excelente 1 po. - <strong>Vino (la lengua de
+plata):</strong> botella de 1 litro; ideal para tiradas sociales íntimas
+o formales 1 a 1 (<code>Carisma + Seducción</code>,
+<code>Carisma + Etiqueta</code>, <code>Coraje + Comercio</code>).
+Calidades: Mediocre 5 pp / Regular 1 po / Buena 5 po / Excelente 20
+po.</p>
+<p><strong>Modificadores por calidad del alcohol:</strong> Mediocre
+<strong>−5</strong> a las tiradas sociales aplicables; Regular +0; Buena
+<strong>+5</strong>; Excelente <strong>+10</strong>.</p>
+<p><strong>Curanderos:</strong> en las ciudades existen puestos de
+sanadores que curan heridas por paga. Cada personaje solo puede ser
+atendido <strong>1 vez por día</strong> por un curandero. Los precios
+del servicio por HP recuperado:</p>
+<table>
+<thead>
+<tr>
+<th>HP recuperado</th>
+<th>Costo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 HP</td>
+<td>5 pp</td>
+</tr>
+<tr>
+<td>2 HP</td>
+<td>1 po</td>
+</tr>
+<tr>
+<td>3 HP o más</td>
+<td><strong>1 po por cada HP</strong> (ejemplo: 3 HP = 3 po)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="accesorios">8. Accesorios</h3>
+<p>Además del torso y las manos, el aventurero equipa hasta <strong>5
+accesorios simultáneos</strong>:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Espacio</th>
+<th>Piezas</th>
+<th>Usos típicos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cabeza (1)</td>
+<td>Sombreros, yelmos, coronas</td>
+<td>Resistencia Mental/Emocional; antiteror e ilusiones</td>
+</tr>
+<tr>
+<td>Manos (1)</td>
+<td>Guanteletes, guantes finos</td>
+<td>Creación, prestidigitación, utilidades manuales</td>
+</tr>
+<tr>
+<td>Pies (1)</td>
+<td>Botas, sandalias</td>
+<td>Iniciativa, Acrobacias, Atletismo; o <strong>+1 casilla (1,5 m) de
+movimiento por Nivel de mejora</strong></td>
+</tr>
+<tr>
+<td>Espalda (1)</td>
+<td>Capas, mantos</td>
+<td>Sigilo, Supervivencia; ventajas sociales vía heráldicas</td>
+</tr>
+<tr>
+<td>Joyería (2)</td>
+<td>Anillos, amuletos, pulseras</td>
+<td>Conocimientos, social, magia utilitaria (visión nocturna,
+respiración acuática)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Límites:</strong> - <strong>Mejoras:</strong> máximo
+<strong>1 mejora por pieza</strong>, con Nivel máximo =
+<code>Calidad del objeto − 2</code> (piezas de Calidad 1 y 2 son
+mundanas; solo Calidad 5 alberga una mejora Nivel 3). - <strong>Tope
+global de acumulación:</strong> los bonos de piezas distintas pueden
+sumarse si afectan la misma estadística, hasta un máximo de
+<strong>+15</strong> (tiradas de habilidades) o <strong>+3</strong>
+(Resistencias o Daño). - <strong>Creación:</strong> cualquier pieza
+puede fabricarse o mejorarse con la Habilidad de Creación
+correspondiente a su material.</p>
+<h3 id="beneficios-por-misiones-y-gremios">9. Beneficios por Misiones y
+Gremios</h3>
+<p>Los gremios del mundo recompensan los servicios militares y sociales
+de los aventureros a lo largo de rangos escalables (fórmulas
+oficiales):</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Gremio</th>
+<th>Rango 1</th>
+<th>Rango 2</th>
+<th>Rango 3</th>
+<th>Rango 4</th>
+<th>Rango 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mercenarios</td>
+<td>2d10 + 25 po</td>
+<td>4d10 + 60 po</td>
+<td>6d10 + 150 po</td>
+<td>8d10 + 360 po</td>
+<td>10d10 + 850 po</td>
+</tr>
+<tr>
+<td>Cazadores</td>
+<td>4d10 + 15 po</td>
+<td>6d10 + 50 po</td>
+<td>10d10 + 130 po</td>
+<td>15d10 + 320 po</td>
+<td>20d10 + 800 po</td>
+</tr>
+<tr>
+<td>Trovadores</td>
+<td>5d10 + 10 po</td>
+<td>8d10 + 40 po</td>
+<td>12d10 + 120 po</td>
+<td>20d10 + 300 po</td>
+<td>30d10 + 750 po</td>
+</tr>
+<tr>
+<td>Ladrones</td>
+<td>4d10 + 15 pp</td>
+<td>6d10 + 50 pp</td>
+<td>10d10 + 130 pp</td>
+<td>15d10 + 320 pp</td>
+<td>20d10 + 800 pp</td>
+</tr>
+<tr>
+<td>Asesinos</td>
+<td>6d10 + 30 po</td>
+<td>10d10 + 80 po</td>
+<td>15d10 + 200 po</td>
+<td>25d10 + 470 po</td>
+<td>40d10 + 1150 po</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Músicos Itinerantes (presentaciones):</strong> Dificultad
+base 15, duración 4 horas de espectáculo; remuneración: <strong>10
+pp</strong>, con <strong>+5 po por cada Aumento</strong> y +3 po por
+cada integrante adicional del grupo.</p>
+<h3 id="capacidad-de-carga">10. Capacidad de Carga</h3>
+<blockquote>
+<p><strong>Capacidad de carga:</strong> un personaje puede llevar hasta
+<code>5 × Resistencia Física</code> <strong>unidades</strong> de
+equipaje. Cada arma, armadura o herramienta pesa 1 unidad; 10 raciones
+de viaje equivalen a 1 unidad; el Narrador define valores para objetos
+poco comunes.</p>
+</blockquote>
+<p><strong>Exceso de carga:</strong> al superar su capacidad, el
+personaje sufre <strong>−2k0</strong> a todas sus tiradas físicas y
+pierde <strong>2 casillas (3 m) de movimiento</strong> por turno hasta
+librarse del peso.</p>
+<hr />
+<h2 id="parte-viii-exploración-recolección-y-compañía">Parte VIII —
+Exploración, Recolección y Compañía</h2>
+<h3 id="recolección-de-materiales-biológicos">1. Recolección de
+Materiales Biológicos</h3>
+<p>Durante un viaje o campamento, un personaje puede dedicar horas a
+buscar ingredientes (mínimo un par de horas):</p>
+<blockquote>
+<p><strong>Tirada:</strong> <code>Atributo + Supervivencia</code>
+(cazar, rastrear, buscar agua) <strong>o</strong>
+<code>Atributo + Naturaleza</code> (hongos raros, hierbas, savia mágica)
+<strong>Dificultad:</strong>
+<code>10 + (Nivel de Calidad del Material × 5)</code>
+<strong>Resultado:</strong> con éxito, 1 unidad del material buscado; si
+falla, se pierde el tiempo.</p>
+</blockquote>
+<p><strong>Entornos (modificadores del Narrador):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Bioma</th>
+<th>Modificador</th>
+<th>Materiales máximos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abundante</td>
+<td>Dificultad base</td>
+<td>Nivel 2–3</td>
+</tr>
+<tr>
+<td>Hostil</td>
+<td>+5 a la Dificultad</td>
+<td>Nivel 3–4</td>
+</tr>
+<tr>
+<td>Extremo o Mágico</td>
+<td>+10 a la Dificultad</td>
+<td>Único lugar de Nivel 4 y 5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="saqueo-de-monstruos-extracción-de-materiales">2. Saqueo de
+Monstruos (extracción de materiales)</h3>
+<p>Escamas, colmillos, glándulas y núcleos son extremadamente valiosos,
+pero requieren precisión para extraerse sin arruinarlos.</p>
+<ul>
+<li><strong>Calidad del botín:</strong> la mitad del <strong>Nivel de
+Amenaza</strong> del monstruo, redondeo hacia arriba (mínimo
+<strong>1</strong>, máximo <strong>6</strong> para Jefes Divinos).</li>
+<li><strong>Cantidad de botín:</strong> piezas útiles =
+<code>1 + Aumentos</code> obtenidos en la tirada de extracción.</li>
+<li><strong>Tiradas por tipo de material:</strong>
+<ul>
+<li><code>Atributo + Supervivencia</code> — desollar bestias, retirar
+cuero, colmillos, huesos.</li>
+<li><code>Atributo + Alquimia/Ciencias</code> — glándulas de veneno,
+sangre ácida, ojos místicos, fluidos volátiles.</li>
+<li><code>Atributo + Herrería/Mecánica</code> — desmantelar gólems,
+autómatas o núcleos de elementales.</li>
+</ul></li>
+<li><strong>Dificultad de Extracción:</strong>
+<code>10 + (Nivel de Calidad × 5)</code>. <em>(Núcleo de Fuego de
+Calidad 4: Dificultad 30.)</em></li>
+<li><strong>El riesgo:</strong> si falla, el material se arruina por
+completo (glándula que estalla, cuero que se desgarra): ese botín se
+pierde para siempre.</li>
+</ul>
+<h3 id="compañeros-y-npcs-no-heroicos">3. Compañeros y NPCs No
+Heroicos</h3>
+<p>Los personajes pueden acompañarse de aliados no heroicos (escuderos,
+aprendices, bestias adiestradas, espíritus, constructos). Usa hoja y
+reglas de combate, pero su potencial está limitado: no poseen la “chispa
+del destino”.</p>
+<ul>
+<li><strong>Creación:</strong> empiezan con <strong>50 XP</strong>
+(frente a los 150 de un héroe); 8 Atributos gratuitos a Nivel 1 (el
+Narrador puede permitir Nivel 0 en atributos no aplicables de bestias).
+Misma tabla de costos (4 XP especiales; 2 XP habilidades).</li>
+<li><strong>Límites:</strong> idénticos a los de los héroes (Base =
+Nivel + 2, máx. 5; Especiales = Nivel, máx. 3).</li>
+<li><strong>Progresión:</strong> 50 XP por nivel: 50/100/150/200/250
+(tope absoluto a Nivel 5).</li>
+<li><strong>Nota de comparativa:</strong> un compañero de Nivel 3
+equivale a un Héroe de Nivel 1 recién creado.</li>
+</ul>
+<hr />
+<h2
+id="parte-ix-herramientas-del-narrador-monstruos-hordas-y-recompensas">Parte
+IX — Herramientas del Narrador: Monstruos, Hordas y Recompensas</h2>
+<h3 id="creación-de-monstruos-y-adversarios">1. Creación de Monstruos y
+Adversarios</h3>
+<p>Los adversarios no rigen por las reglas de experiencia de los
+jugadores: se construyen con una <strong>Matriz de Poder</strong> según
+su <strong>Nivel de Amenaza (del 1 al 10)</strong>, agilizando el diseño
+del Narrador.</p>
+<h4 id="paso-1-el-arquetipo-del-monstruo">Paso 1 — El Arquetipo del
+Monstruo</h4>
+<p>Define el rol de la criatura en el combate:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Arquetipo</th>
+<th>HP</th>
+<th>Economía de acciones</th>
+<th>Extras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Esbirro</strong></td>
+<td>1 HP fijo</td>
+<td>solo Acción Principal</td>
+<td>débil, ideal en grupos</td>
+</tr>
+<tr>
+<td><strong>Estándar</strong></td>
+<td>HP base de la matriz</td>
+<td>1 Principal + 1 Parcial</td>
+<td>rival directo de un jugador</td>
+</tr>
+<tr>
+<td><strong>Jefe / Élite</strong></td>
+<td><strong>doble</strong> HP</td>
+<td>+1 Acción Principal extra por cada 2 niveles</td>
+<td>inmune a <strong>Golpe Aturdidor</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="paso-2-la-matriz-de-poder">Paso 2 — La Matriz de Poder</h4>
+<p>Desde el Nivel de Amenaza 6 el poder bruto desborda el límite de
+dados: la matriz ya aplica la Regla de Conversión (10k5 + bono plano),
+garantizando que el Narrador lance como máximo 10 dados.</p>
+<p><em>(Fuente de verdad: planilla de resúmenes de reglas — pestaña
+“Monstruos”.)</em></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Nivel de Amenaza</th>
+<th>Atributo base</th>
+<th>Defensa Base</th>
+<th>Tirada de Combate</th>
+<th>Pool (Daño/Res)</th>
+<th>HP</th>
+<th>Nivel del Material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>10</td>
+<td>4k2</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>15</td>
+<td>5k3</td>
+<td>8</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>20</td>
+<td>7k4</td>
+<td>12</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>25</td>
+<td>8k4</td>
+<td>16</td>
+<td>8</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5</td>
+<td>30</td>
+<td>10k5</td>
+<td>20</td>
+<td>10</td>
+<td>3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6</td>
+<td>35</td>
+<td>10k5 + 5</td>
+<td>24</td>
+<td>12</td>
+<td>4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7</td>
+<td>40</td>
+<td>10k5 + 10</td>
+<td>28</td>
+<td>14</td>
+<td>4</td>
+</tr>
+<tr>
+<td>8</td>
+<td>8</td>
+<td>45</td>
+<td>10k5 + 15</td>
+<td>32</td>
+<td>16</td>
+<td>5</td>
+</tr>
+<tr>
+<td>9</td>
+<td>9</td>
+<td>50</td>
+<td>10k5 + 20</td>
+<td>36</td>
+<td>18</td>
+<td>5</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10</td>
+<td>55</td>
+<td>10k5 + 25</td>
+<td>40</td>
+<td>20</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cómo leer la columna “Tirada de Combate”:</strong> es la
+reserva XkY completa del monstruo, construida con su Atributo base (X
+dados = Atributo + Habilidad; Y guardados = Atributo). En los Niveles
+5–10, donde la reserva implicaría exceder el límite 10k5, el
+<code>+N</code> lo <strong>reemplaza</strong>: es un bonificador plano
+que se suma al resultado final de la reserva (la conversión de exceso de
+dados ya aplicada, Parte II).</p>
+<h4 id="paso-3-distribución-del-pool">Paso 3 — Distribución del
+Pool</h4>
+<p>El valor de la columna <strong>Pool</strong> representa puntos a
+repartir entre el <strong>Bono de Daño</strong> y el <strong>Bono de
+Resistencia</strong> de la criatura. Sus estadísticas finales se
+calculan con la Tabla de Impacto
+(<code>Atributo × (5 + Bono)</code>).</p>
+<blockquote>
+<p><strong>Ejemplo de creación — Golem de Piedra (Amenaza 4):</strong>
+Atributo base 4, Pool 16. El Narrador lo hace resistente pero poco
+letal: +12 a Resistencia, +4 al Daño. Resistencia Total = 4 × (5+12) =
+<strong>68</strong> (Pool 16: +12 Res y +4 Daño) Daño Total = 4 × (5+4)
+= <strong>36</strong> Tirada de Combate 8k4 · 8 HP (como Estándar; se
+duplica a 16 si se diseña como Jefe/Élite) · Al caer deja hasta 3
+escombros mágicos de Calidad 2.</p>
+</blockquote>
+<h4 id="paso-4-nivel-de-terror-opcional">Paso 4 — Nivel de Terror
+(opcional)</h4>
+<p>Si la criatura está ligada a la corrupción, asígnale un nivel de
+Corrupción/Terror (1–5) igual a la <strong>mitad de su Nivel de
+Amenaza</strong> (redondeo hacia abajo). Obligará a los personajes a
+superar la <strong>Tirada de Resistencia al Terror</strong> (Parte V)
+antes de iniciar el combate.</p>
+<h3 id="hordas-y-enjambres">2. Hordas y Enjambres</h3>
+<p>Cuando el Narrador despliega muchos <strong>Esbirros</strong>, puede
+agruparlos mecánicamente:</p>
+<p><strong>1. Composición y espacio:</strong> 3 a 5 Esbirros que actúan
+al unísono; toda la Horda ocupa <strong>1 casilla (1,5 m)</strong>.
+Hordas de criaturas corruptas aplican <strong>+5</strong> a la
+Dificultad de Terror.</p>
+<p><strong>2. Economía de acciones:</strong> la Horda actúa como entidad
+única en el orden de Iniciativa, con una única tirada de ataque por
+turno: - <strong>Bono de enjambre (ataque):</strong> <strong>+5</strong>
+a la tirada de ataque. - <strong>Bono de enjambre (daño):</strong>
+<strong>+1 al Bono de Daño</strong> por cada esbirro vivo en la casilla.
+<em>(Horda completa de 5: +5 al Bono de Daño.)</em></p>
+<p><strong>3. Recibir daño (la cadena):</strong> la Horda comparte una
+reserva de <strong>HP de Horda = cantidad de esbirros</strong> (3 a 5
+HP). Cada <strong>1 HP de daño directo</strong> que un jugador infliga a
+la Horda representa la muerte narrativa de <strong>1 Esbirro</strong>:
+al bajar HP, el bono de daño cae en consecuencia. HP 0 = aniquilación
+total.</p>
+<p><strong>4. Inmunidades:</strong> - <strong>Inmunidad a objetivos
+singulares:</strong> una Horda es inmune a maniobras o efectos de un
+objetivo único (Golpe Aturdidor, Desarmar, sangrado, controles mentales
+individuales). Solo el daño puro y el control en área la frena. -
+<strong>Ejércitos:</strong> más de 5 Esbirros no conforman una
+mega-horda: se dividen en <strong>múltiples Hordas</strong>
+independientes, cada una en su propia casilla (20 goblins = 4 hordas de
+5).</p>
+<h3 id="directrices-de-recompensas">3. Directrices de Recompensas</h3>
+<p>El botín y la recompensa de una aventura se calibran con las
+siguientes herramientas:</p>
+<ul>
+<li><strong>Botín de monstruos:</strong> Calidad = mitad del Nivel de
+Amenaza; cantidad con Aumentos de la extracción (Parte VIII).</li>
+<li><strong>Materiales por bioma</strong> (Parte VIII): la calidad y la
+rareza del material escala las recompensas sostenibles de la zona.</li>
+<li><strong>Recompensas de gremio</strong> (Parte VII, sección 9):
+fórmulas escalables por rango.</li>
+<li><strong>Objetos mágicos</strong> (Parte VII): de Combate (30/100/300
+po) y Útiles (10/40/100 po) como botines de misiones importantes.</li>
+<li><strong>Otros (ejemplos de precios):</strong> vaca 10 po, cerdo 1
+po, gallina 3 pp, instrumento 5 po (o fino: 25 po), libro 15 po, carpa
+para 4: 10 po, carro 15 po, carreta 35 po, carruaje 100 po, mensajes
+(local 5 pc / regional 5 pp / largo 5 po), transporte público 2 po.</li>
+</ul>
+<hr />
+<h2 id="parte-x-apéndices">Parte X — Apéndices</h2>
+<h3 id="apéndice-a-glosario">Apéndice A — Glosario</h3>
+<p><strong>Motor de Juego y Tiradas</strong> - <strong>Roll &amp; Keep
+(XkY):</strong> se tiran dados d10 igual a Atributo + Habilidad y se
+conservan los más altos igual al Atributo. - <strong>Dados Explosivos
+(10s):</strong> el 10 suma su valor y re-tira del mismo dado para
+acumular. - <strong>Anulación (1s):</strong> cada 1 anula la explosión
+de un 10 (el 10 anulado puntúa sus puntos base sin re-tiro). -
+<strong>Aumento:</strong> cada 5 puntos en que el resultado final supera
+la Dificultad; extiende efectos según la regla específica de cada
+habilidad. - <strong>10k5 y Conversión:</strong> límite físico de los
+dados; el exceso se convierte en dados conservados o bonos planos.</p>
+<p><strong>Características del Personaje</strong> - <strong>Atributos
+(1–5):</strong> Físicos (Fuerza, Destreza), Mentales (Inteligencia,
+Percepción), Emocionales (Coraje, Carisma), Espirituales (Voluntad,
+Consciencia). - <strong>Resistencias (Nivel+2, máx. 5):</strong>
+promedio redondeado hacia abajo de los dos Atributos de la categoría;
+Física, Mental, Emocional y Espiritual. - <strong>Puntos de Vida
+(HP):</strong>
+<code>1 + Resistencia Física + Nivel + Canto de Vida</code>. En 0:
+<strong>Moribundo</strong> (Defensa Física 10, Bono de RF 0); a −5 HP,
+muerte (Parte V, sección 11).</p>
+<p><strong>Recursos y Agotamiento</strong> - <strong>Esfuerzo:</strong>
+<code>(Resistencia Física × 2) + Nivel</code>; recuperación rápida
+(Resistencia Física por turno sin gasto). - <strong>Maná (PM):</strong>
+<code>Resistencia Espiritual × (Nivel + Tradición Mágica × 2)</code>;
+recuperación lenta (hora de descanso: <code>RE + Nivel</code> PM). -
+<strong>Agotamiento Físico / Choque Arcano:</strong> estado penalizado
+al llegar a 0 de Esfuerzo o Maná: pierde la Acción Principal al
+siguiente turno.</p>
+<p><strong>Recursos Metanarrativos</strong> - <strong>Puntos de
+Interpretación (+1k0):</strong> dado extra a tirar; otorgado por
+interpretaciones destacables. - <strong>Puntos Heroicos (+1k1):</strong>
+dado extra a tirar <strong>y</strong> a conservar; por actos heroicos.
+Ambos: retroactivos, uno por tirada, cap de Nivel. - <strong>Fama (0–3)
+y Título de Leyenda:</strong> apuesta de Fama = +1k0 por punto; el fallo
+la pierde con transferencia. <strong>Sangre de Dragón / Esencia
+Divina:</strong> cualidad narrativa 0–5, no comprable con XP.</p>
+<p><strong>Estados de Condición</strong> - Aturdido, Pánico, Agotamiento
+Físico / Choque Arcano, Moribundo, Sangrado / Envenenamiento, Dominado y
+Ciego-Visión nula (Parte V, sección 10).</p>
+<p><strong>Combate y Resolución</strong> - <strong>Iniciativa:</strong>
+<code>(Destreza + Percepción) k Destreza + (Reflejos × 5)</code>. -
+<strong>Turno:</strong> Movimiento (6 casillas / 9 m) + Acción Principal
++ Acción Parcial (los dados tirados de la Parcial se reducen a la mitad,
+salvo en las Habilidades Especiales, que usan la reserva completa). -
+<strong>Defensa Física:</strong>
+<code>5 + ((Destreza + Esquivar) / 2) × 5 + (Danza del Viento × 5) − Penalizador de Armadura</code>;
+mínimo 10. - <strong>Tabla de Impacto:</strong>
+<code>Valor = Atributo × (5 + Bono)</code> (afecta a Daño y
+Resistencia). - <strong>Heridas Superficiales:</strong> al recibir daño
+<strong>menor</strong> a la Resistencia Total; se acumulan y, al igualar
+o superar la Resistencia Total, se limpian quitando 1 HP. - <strong>Daño
+directo (penetración):</strong> daño ≥ Resistencia: 1 HP + 1 HP extra
+por cada 10 puntos de diferencia. - <strong>Afinidad Elemental:</strong>
+modificador al Bono de Daño: Vulnerabilidad <strong>+5</strong>,
+Resistencia <strong>−5</strong> (mínimo Bono 0), Nulificación (0 daño) o
+Absorción/Curación. - <strong>Terror:</strong> Dificultad
+<code>15 + (Nivel de Terror × 5)</code> (+5 contra hordas); herramienta
+<code>Coraje + SD/ED k Coraje</code>; fallo = penalizador <strong>−1k0
+por nivel de Terror</strong>. - <strong>Bloquear:</strong> acción con
+escudo (principal con reserva completa o parcial con la mitad de dados)
+que reemplaza la DF pasiva por el resultado de una tirada
+<code>Destreza + Escudo k Destreza</code>.</p>
+<p><strong>Equipo</strong> - <strong>Calidad (1–5) y Desgaste:</strong>
+1 punto por tirada con algún 1 libre; un objeto rompe a
+<code>Calidad × 2</code> desgastes. - <strong>Límite de
+mejoras:</strong> <code>Calidad − 1</code> (en Accesorios: 1 mejora
+máxima, Nivel <code>Calidad − 2</code>, tope global +15 tiradas / +3
+resistencias). - <strong>Precios de Mejoras:</strong> Buena 5 po /
+Excelente 15 po / Perfecta 50 po, multiplicadas por el número de mejora.
+- <strong>Monedas:</strong> 10 pc = 1 pp; 10 pp = 1 po.</p>
+<p><strong>Magia</strong> - <strong>Dominios (23) y Tradiciones
+(10):</strong> nivel natural de dominio máximo 3; nivel de hechizo 4–6
+solo vía <strong>Potencia Mágica</strong>. - <strong>Costo de
+hechizo:</strong> 1 PM por cada punto de dominio involucrado. -
+<strong>Canalización:</strong> Dificultad
+<code>10 + (Dominio más alto × 10)</code>; Encantar suma +5 (Etapa 1:
+<code>15 + Nivel del Efecto × 10</code>); Síntesis:
+<code>10 + (Nivel de Mejora × 10) + (Previas × 5)</code>. -
+<strong>Alcance base:</strong> Distancia Corta (9 m); ampliación con el
+dominio Espacio. - <strong>Ventajas Únicas de Tradición:</strong> Gracia
+del Fiel (Devoción), Nombre al Ataque (Palabra Verdadera), Invocación
+Dual (Pacto Espiritual), Grabado Rúnico, Mecanismos de Maná, Ritual
+Artístico, Trance Extendido, Golpe Elemental, Injerto de Luz y Oscuridad
+y Vínculo Sanguíneo (Parte VI, sección 5).</p>
+<h3 id="apéndice-b-dificultades-comunes">Apéndice B — Dificultades
+Comunes</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Actividad</th>
+<th>Dificultad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crafteo (manufactura base)</td>
+<td>10 + (Nivel del Material × 5)</td>
+</tr>
+<tr>
+<td>Reparación</td>
+<td>10 + (Nivel del Material × 5)</td>
+</tr>
+<tr>
+<td>Mejoras</td>
+<td>15 + (Nivel de la Mejora × 5) + (Cantidad de Mejoras Previas ×
+5)</td>
+</tr>
+<tr>
+<td>Encantar (Síntesis)</td>
+<td>10 + (Nivel de Mejora × 10) + (Cantidad de Mejoras Previas × 5)</td>
+</tr>
+<tr>
+<td>Canalización de hechizos (Etapa 1 de Encantar)</td>
+<td>15 + (Nivel del Efecto × 10)</td>
+</tr>
+<tr>
+<td>Recolección / Extracción</td>
+<td>10 + (Nivel de Calidad del Material × 5)</td>
+</tr>
+<tr>
+<td>Alquimia</td>
+<td>15 + (Nivel del Material × 5)</td>
+</tr>
+<tr>
+<td>Cocina</td>
+<td>10 + (Nivel del Ingrediente × 5)</td>
+</tr>
+<tr>
+<td>Terror</td>
+<td>15 + (Nivel de Terror × 5)</td>
+</tr>
+<tr>
+<td>Meditación (combate)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Arengar / Impulso / especial</td>
+<td>15 + (5 × nivel de la habilidad)</td>
+</tr>
+<tr>
+<td>Veneno: tirada de resistencia</td>
+<td>Resistencia Física vs 15 + (5 × Nivel del Veneno)</td>
+</tr>
+<tr>
+<td>Curación nocturna con Primeros Auxilios</td>
+<td>15 (+5 sin alojamiento Bueno o superior)</td>
+</tr>
+<tr>
+<td>Grabado Rúnico</td>
+<td>10 + (Nivel del Hechizo × 10)</td>
+</tr>
+<tr>
+<td>Artilugio de Mecanomancia (construcción)</td>
+<td>Dificultad de canalización del efecto + 5</td>
+</tr>
+</tbody>
+</table>
+<p><em>Fin del Manual de Reglas de Destino Dragón.</em></p>
+    </article>
+  </div>
+</main>
+</body>
+</html>

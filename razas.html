@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Destino Dragón — Manual de Razas — Los nueve pueblos</title>
+<meta name="author" content="Documento de trabajo" />
+<meta name="dcterms.date" content="6 de diciembre de 2026" />
+<meta name="description" content="Manual de Razas — Los nueve
+pueblos" />
+<style>
+/* ==========================================================================
+   Destino Dragón — Manual de Lore
+   Hoja de estilo para el HTML generado con Pandoc 3.x.
+   Se incrusta en el documento final: no hay recursos externos.
+   ========================================================================== */
+
+:root {
+  /* Papel e ink */
+  --paper: #f3ede2;
+  --paper-raised: #fbf7ef;
+  --paper-deep: #ece3d4;
+  --ink: #241f1a;
+  --ink-soft: #3a322a;
+  --muted: #6c5f52;
+  --rule: #d9cdb9;
+
+  /* Acentos */
+  --accent: #8b2f24;
+  --gold: #b8935a;
+  --gold-ink: #7d5f31;
+
+  /* Barra lateral */
+  --sidebar: #211b17;
+  --sidebar-ink: #eadfce;
+  --sidebar-muted: rgba(234, 223, 206, 0.62);
+
+  /* Familias */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial,
+    sans-serif;
+  --mono: "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 312px minmax(0, 1fr);
+  align-items: start;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  line-height: 1.68;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(184, 147, 90, 0.38);
+  color: var(--ink);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.06em;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Enlace de salto para teclado: fuera de pantalla hasta recibir foco. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  padding: 0.7rem 1rem;
+  background: var(--paper-raised);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Barra lateral
+   -------------------------------------------------------------------------- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.35rem 1.2rem;
+  background: var(--sidebar);
+  color: var(--sidebar-ink);
+  border-right: 1px solid rgba(0, 0, 0, 0.28);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(234, 223, 206, 0.26) transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 9px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(234, 223, 206, 0.24);
+  border-radius: 9px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.brand {
+  padding: 0 0.35rem 1.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(234, 223, 206, 0.14);
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  color: var(--sidebar-ink);
+}
+
+.brand-sub {
+  margin: 0.4rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Índice */
+.toc {
+  flex: 1 1 auto;
+  padding-bottom: 1rem;
+}
+
+.toc #TOC,
+.toc nav {
+  margin: 0;
+}
+
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc ul ul {
+  padding-left: 0.85rem;
+  margin: 0.1rem 0 0.15rem;
+}
+
+.toc li {
+  margin: 0;
+}
+
+.toc a {
+  display: block;
+  padding: 0.28rem 0.5rem;
+  border-radius: 3px;
+  color: rgba(234, 223, 206, 0.72);
+  line-height: 1.38;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.toc a:hover {
+  background: rgba(234, 223, 206, 0.075);
+  color: var(--sidebar-ink);
+  text-decoration: none;
+}
+
+.toc a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 3px;
+  color: var(--sidebar-ink);
+}
+
+/* Nivel 1: prólogo y partes */
+.toc #TOC > ul > li > a {
+  font-family: var(--serif);
+  font-size: 0.97rem;
+  color: rgba(234, 223, 206, 0.92);
+  padding: 0.5rem 0.5rem 0.35rem;
+}
+
+.toc #TOC > ul > li + li {
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(234, 223, 206, 0.1);
+}
+
+/* Nivel 2: capítulos */
+.toc #TOC > ul > li > ul > li > a {
+  color: rgba(234, 223, 206, 0.78);
+  font-size: 0.84rem;
+  padding-top: 0.32rem;
+  padding-bottom: 0.32rem;
+}
+
+/* Nivel 3: secciones */
+.toc #TOC > ul > li > ul > li > ul > li > a {
+  color: rgba(234, 223, 206, 0.58);
+  font-size: 0.79rem;
+  padding-top: 0.22rem;
+  padding-bottom: 0.22rem;
+}
+
+.toc #TOC > ul > li > ul > li > ul > li > a:hover {
+  color: var(--sidebar-ink);
+}
+
+.sidebar-foot {
+  margin: auto 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(234, 223, 206, 0.14);
+  color: var(--sidebar-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Columna de lectura
+   -------------------------------------------------------------------------- */
+
+.content {
+  min-width: 0;
+  padding: 3rem 2.5rem 6rem;
+}
+
+.sheet {
+  max-width: 78ch;
+  margin: 0 auto;
+}
+
+/* Portada */
+.titlepage {
+  margin: 0 0 2.75rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.kicker {
+  margin: 0 0 1rem;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.doc-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 4.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin: 0.8rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.26rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.meta {
+  margin: 1.5rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.meta .sep {
+  margin: 0 0.55rem;
+  color: var(--gold);
+}
+
+/* --------------------------------------------------------------------------
+   Cuerpo del documento
+   -------------------------------------------------------------------------- */
+
+.doc {
+  overflow-wrap: break-word;
+}
+
+.doc p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+.doc > p:first-child {
+  margin-top: 0;
+}
+
+/* Títulos */
+.doc h1 {
+  margin: 4.5rem 0 1.5rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  scroll-margin-top: 2rem;
+  text-wrap: balance;
+}
+
+.doc h1:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.doc h2 {
+  margin: 3rem 0 0.85rem;
+  font-family: var(--serif);
+  font-size: 1.72rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  scroll-margin-top: 1.75rem;
+  text-wrap: balance;
+}
+
+.doc h3 {
+  margin: 2.1rem 0 0.55rem;
+  font-family: var(--serif);
+  font-size: 1.34rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  scroll-margin-top: 1.5rem;
+}
+
+.doc h4 {
+  margin: 1.7rem 0 0.45rem;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  color: var(--accent);
+  scroll-margin-top: 1.25rem;
+}
+
+.doc h5,
+.doc h6 {
+  margin: 1.4rem 0 0.4rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.doc h1 + p,
+.doc h2 + p,
+.doc h3 + p,
+.doc h4 + p {
+  margin-top: 0;
+}
+
+/* Listas */
+.doc ul,
+.doc ol {
+  margin: 0 0 1.1em;
+  padding-left: 1.4em;
+}
+
+.doc li {
+  margin: 0.28em 0;
+  padding-left: 0.15em;
+}
+
+.doc li > ul,
+.doc li > ol {
+  margin: 0.3em 0 0.2em;
+}
+
+.doc ul > li::marker {
+  color: var(--gold);
+  font-size: 0.9em;
+}
+
+.doc ol > li::marker {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Definiciones */
+.doc dl {
+  margin: 0 0 1.2em;
+}
+
+.doc dt {
+  margin-top: 0.9em;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.doc dd {
+  margin: 0.25em 0 0 1.4em;
+  color: var(--ink-soft);
+}
+
+/* Citas */
+.doc blockquote {
+  margin: 1.7rem 0;
+  padding: 1.05rem 1.4rem;
+  border-left: 3px solid var(--gold);
+  background: var(--paper-raised);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.doc blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.doc blockquote blockquote {
+  margin: 0.9rem 0;
+  background: transparent;
+  border-left-color: var(--rule);
+}
+
+.doc blockquote cite,
+.doc blockquote footer {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+/* Tablas */
+.doc table {
+  width: 100%;
+  margin: 1.6rem 0 2rem;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.doc caption {
+  caption-side: top;
+  margin-bottom: 0.55rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  text-align: left;
+}
+
+.doc thead th {
+  padding: 0.55rem 0.75rem;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-align: left;
+  vertical-align: bottom;
+  color: var(--ink-soft);
+}
+
+.doc tbody td {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.doc tbody tr:nth-child(even) {
+  background: rgba(184, 147, 90, 0.075);
+}
+
+.doc tbody tr:hover {
+  background: rgba(184, 147, 90, 0.13);
+}
+
+.doc tbody th {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--rule);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Código */
+.doc code {
+  padding: 0.1em 0.34em;
+  background: var(--paper-deep);
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: #4a3b31;
+}
+
+.doc pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  background: #efe7d9;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.doc pre code {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  font-size: inherit;
+  color: var(--ink-soft);
+}
+
+.doc kbd {
+  padding: 0.12em 0.4em;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--paper-raised);
+  font-family: var(--mono);
+  font-size: 0.82em;
+}
+
+/* Separadores */
+.doc hr {
+  width: 100%;
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* Imágenes y figuras */
+.doc figure {
+  margin: 1.8rem 0;
+}
+
+.doc figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Notas al pie */
+.doc sup,
+.doc .footnote-ref {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+.doc .footnotes {
+  margin-top: 3.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.doc .footnotes ol {
+  padding-left: 1.3em;
+}
+
+.doc .footnotes li {
+  margin-bottom: 0.45em;
+}
+
+/* Fragmentos de Pandoc con identificadores propios */
+.doc .section {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Adaptación a pantallas estrechas
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  body {
+    grid-template-columns: 284px minmax(0, 1fr);
+  }
+
+  .content {
+    padding: 2.5rem 2rem 5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    width: 100%;
+    padding: 1.6rem 1.4rem 1.2rem;
+    border-right: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+    overscroll-behavior: auto;
+  }
+
+  .brand {
+    padding-bottom: 1rem;
+  }
+
+  .toc {
+    max-height: 45vh;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+
+  .sidebar-foot {
+    margin-top: 1rem;
+  }
+
+  .content {
+    padding: 2.1rem 1.35rem 4rem;
+  }
+
+  .titlepage {
+    margin-bottom: 2.2rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .doc h1 {
+    margin-top: 3.2rem;
+    font-size: 1.9rem;
+  }
+
+  .doc h2 {
+    font-size: 1.55rem;
+  }
+
+  .doc table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .doc thead th,
+  .doc tbody td,
+  .doc tbody th {
+    min-width: 6.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 1.7rem 1.1rem 3.5rem;
+  }
+
+  .doc-title {
+    font-size: 2.1rem;
+  }
+
+  .subtitle {
+    font-size: 1.14rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Impresión
+   -------------------------------------------------------------------------- */
+
+@media print {
+  @page {
+    margin: 20mm 18mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+
+  body {
+    display: block;
+  }
+
+  .sidebar,
+  .skip-link {
+    display: none;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  .sheet {
+    max-width: none;
+    margin: 0;
+  }
+
+  .titlepage {
+    border-bottom: 1px solid #999;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .kicker {
+    color: #000;
+  }
+
+  .subtitle,
+  .meta {
+    color: #333;
+  }
+
+  .doc a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .doc h1 {
+    margin: 0 0 1.1rem;
+    padding-top: 0;
+    border-top: 0;
+    font-size: 20pt;
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .doc h1:first-of-type {
+    page-break-before: avoid;
+    break-before: auto;
+    margin-top: 2.2rem;
+  }
+
+  .doc h2 {
+    page-break-after: avoid;
+    break-after: avoid;
+    font-size: 15pt;
+  }
+
+  .doc h3,
+  .doc h4 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .doc table,
+  .doc blockquote,
+  .doc pre,
+  .doc figure {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .doc table {
+    display: table;
+    overflow: visible;
+    font-size: 9pt;
+  }
+
+  .doc thead {
+    display: table-header-group;
+  }
+
+  .doc tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .doc thead th {
+    background: #eee;
+    color: #000;
+    border-color: #888;
+  }
+
+  .doc tbody td,
+  .doc tbody th {
+    border-color: #888;
+  }
+
+  .doc tbody tr:nth-child(even) {
+    background: #f7f7f7;
+  }
+
+  .doc tbody tr:hover {
+    background: transparent;
+  }
+
+  .doc blockquote {
+    background: transparent;
+    border-left: 2px solid #000;
+    color: #000;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<nav class="sidebar" aria-label="Navegación del manual">
+  <div class="brand">
+    <p class="brand-title">Destino Dragón</p>
+    <p class="brand-sub">Manual de Lore</p>
+  </div>
+  <div class="toc">
+    <nav id="TOC" role="doc-toc" aria-label="Índice">
+<ul>
+<li><a href="#las-razas-inteligentes"
+id="toc-las-razas-inteligentes">Las Razas Inteligentes</a>
+<ul>
+<li><a href="#cómo-leer-este-manual" id="toc-cómo-leer-este-manual">Cómo
+leer este manual</a></li>
+<li><a href="#humanos" id="toc-humanos">Humanos</a>
+<ul>
+<li><a href="#apariencia" id="toc-apariencia">Apariencia</a></li>
+<li><a href="#vida-y-organización" id="toc-vida-y-organización">Vida y
+organización</a></li>
+<li><a href="#reglas-de-raza-versión-1"
+id="toc-reglas-de-raza-versión-1">Reglas de raza (versión 1)</a></li>
+</ul></li>
+<li><a href="#elfos" id="toc-elfos">Elfos</a>
+<ul>
+<li><a href="#apariencia-1" id="toc-apariencia-1">Apariencia</a></li>
+<li><a href="#vida-y-organización-1" id="toc-vida-y-organización-1">Vida
+y organización</a></li>
+<li><a href="#reglas-de-raza-versión-1-1"
+id="toc-reglas-de-raza-versión-1-1">Reglas de raza (versión 1)</a></li>
+</ul></li>
+<li><a href="#elfos-oscuros" id="toc-elfos-oscuros">Elfos Oscuros</a>
+<ul>
+<li><a href="#apariencia-2" id="toc-apariencia-2">Apariencia</a></li>
+<li><a href="#vida-y-organización-2" id="toc-vida-y-organización-2">Vida
+y organización</a></li>
+<li><a href="#reglas-de-raza-versión-1-2"
+id="toc-reglas-de-raza-versión-1-2">Reglas de raza (versión 1)</a></li>
+</ul></li>
+<li><a href="#semielfos" id="toc-semielfos">Semielfos</a>
+<ul>
+<li><a href="#apariencia-3" id="toc-apariencia-3">Apariencia</a></li>
+<li><a href="#vida-y-organización-3" id="toc-vida-y-organización-3">Vida
+y organización</a></li>
+<li><a href="#reglas-de-raza-versión-1-3"
+id="toc-reglas-de-raza-versión-1-3">Reglas de raza (versión 1)</a></li>
+</ul></li>
+<li><a href="#enanos" id="toc-enanos">Enanos</a>
+<ul>
+<li><a href="#apariencia-4" id="toc-apariencia-4">Apariencia</a></li>
+<li><a href="#vida-y-organización-4" id="toc-vida-y-organización-4">Vida
+y organización</a></li>
+<li><a href="#reglas-de-raza-versión-1-4"
+id="toc-reglas-de-raza-versión-1-4">Reglas de raza (versión 1)</a></li>
+</ul></li>
+<li><a href="#cambiaformas" id="toc-cambiaformas">Cambiaformas</a>
+<ul>
+<li><a href="#apariencia-5" id="toc-apariencia-5">Apariencia</a></li>
+<li><a href="#vida-y-organización-5" id="toc-vida-y-organización-5">Vida
+y organización</a></li>
+<li><a href="#reglas-de-raza-versión-1-5"
+id="toc-reglas-de-raza-versión-1-5">Reglas de raza (versión 1)</a></li>
+</ul></li>
+<li><a href="#bestiales" id="toc-bestiales">Bestiales</a>
+<ul>
+<li><a href="#apariencia-6" id="toc-apariencia-6">Apariencia</a></li>
+<li><a href="#vida-y-organización-6" id="toc-vida-y-organización-6">Vida
+y organización</a></li>
+<li><a href="#reglas-de-raza-versión-1-6"
+id="toc-reglas-de-raza-versión-1-6">Reglas de raza (versión 1)</a></li>
+</ul></li>
+<li><a href="#semibestiales" id="toc-semibestiales">Semibestiales</a>
+<ul>
+<li><a href="#apariencia-7" id="toc-apariencia-7">Apariencia</a></li>
+<li><a href="#vida-y-organización-7" id="toc-vida-y-organización-7">Vida
+y organización</a></li>
+<li><a href="#reglas-de-raza-versión-1-7"
+id="toc-reglas-de-raza-versión-1-7">Reglas de raza (versión 1)</a></li>
+</ul></li>
+<li><a href="#semienanos" id="toc-semienanos">Semienanos</a>
+<ul>
+<li><a href="#apariencia-8" id="toc-apariencia-8">Apariencia</a></li>
+<li><a href="#vida-y-organización-8" id="toc-vida-y-organización-8">Vida
+y organización</a></li>
+<li><a href="#reglas-de-raza-versión-1-8"
+id="toc-reglas-de-raza-versión-1-8">Reglas de raza (versión 1)</a></li>
+</ul></li>
+<li><a href="#cruces-y-herencias" id="toc-cruces-y-herencias">Cruces y
+herencias</a></li>
+<li><a href="#las-razas-en-las-cuatro-naciones"
+id="toc-las-razas-en-las-cuatro-naciones">Las razas en las cuatro
+naciones</a></li>
+</ul></li>
+</ul>
+    </nav>
+  </div>
+  <p class="sidebar-foot">Documento de trabajo</p>
+</nav>
+<main class="content" id="contenido">
+  <div class="sheet">
+    <header class="titlepage">
+      <p class="kicker">Documento de trabajo</p>
+      <h1 class="doc-title">Destino Dragón</h1>
+      <p class="subtitle">Manual de Razas — Los nueve pueblos</p>
+      <p class="meta"><span class="author">Documento de
+trabajo</span><span class="sep" aria-hidden="true">·</span><span class="date">6
+de diciembre de 2026</span></p>
+    </header>
+    <article class="doc">
+<h1 id="las-razas-inteligentes">Las Razas Inteligentes</h1>
+<p>El mundo no está sano. Nueve pueblos lo habitan, y todos piensan,
+sienten, se relacionan y crean. Los enanos salieron de la carne de
+Conexión. Los elfos encarnan desde el espíritu de Emoción. La humanidad
+y las demás razas nacieron de la obra conjunta de los cuatro Dioses
+Cardinales, y de la obra de Creación con la vida brotaron los pueblos
+bestiales. De esas raíces, y de los cruces entre ellas, existen hoy las
+Razas Inteligentes: Humanos, Elfos, Elfos Oscuros, Semielfos, Enanos,
+Cambiaformas, Bestiales, Semibestiales y Semienanos.</p>
+<p>Ninguna nación las contiene todas, y ninguna raza vive igual en dos
+tierras. La Corrupción, mientras tanto, cae sobre todas las banderas por
+igual: hay individuos corruptos de todas las razas, y cada pueblo la
+sufre a su manera. Los elfos la sufren como Marchitar. Los enanos, como
+la pérdida de sus ciudades. Los zagfarianos, como la tierra que mana
+Corrupción desde la muerte de Conexión. Los Cambiaformas eliminan a los
+suyos que muestran signos de corrupción, antes de que el contagio
+alcance a la manada. Lo que sigue cuenta cada pueblo por separado: de
+dónde viene, cómo se ve, cómo vive y qué lo distingue de los demás.</p>
+<h2 id="cómo-leer-este-manual">Cómo leer este manual</h2>
+<p>Este manual presenta cada raza con dos voces. La primera es la voz
+del mundo: prosa que cuenta cómo es y cómo vive cada pueblo, sin números
+ni dados. La segunda son las reglas de raza, reunidas al final de cada
+entrada bajo su propio título: ahí viven los bonos, las frecuencias y
+los límites.</p>
+<p>Las reglas de este manual son la versión 1, la vigente. Los bonos de
++5 son permanentes salvo que la propia regla diga lo contrario. Los usos
+limitados están marcados con su frecuencia: una vez por combate, una vez
+por escena o una vez por sesión. Los espíritus del bosque acompañan a
+los elfos en Faerwin, pero quedan fuera de este manual: no son un pueblo
+jugable y no tienen entrada propia.</p>
+<h2 id="humanos">Humanos</h2>
+<p>La humanidad nació de la obra conjunta de los cuatro Dioses
+Cardinales, junto con las demás razas del mundo. Ningún dios la adoptó
+como pueblo propio, y ninguna tierra la vio nacer sola: donde hubo
+tierra para vivir, hubo humanos. Esa extensión temprana explica su marca
+más visible: la cultura humana se ramificó con cada nación, y los
+pueblos humanos se moldearon donde echaron raíz. Las etnias carecen de
+nombres propios; se las reconoce por la tierra.</p>
+<p>Son la raza predominante del mundo. Sus ciudades, sus mercados, sus
+leyes y sus calendarios responden primero a manos humanas: el mundo está
+hecho a su medida. Esa centralidad viene del número.</p>
+<h3 id="apariencia">Apariencia</h3>
+<p>Los humanos de Sycari comparten una etnia predominante: rasgos finos,
+tonos de piel cálidos, cabello oscuro y lacio, ojos oscuros, pómulos
+marcados y una complexión esbelta. Los de Linier forman otra: piel más
+clara, cabello lacio de tono claro a castaño, ojos claros, nariz
+prominente y cuerpo robusto. En Zagfar las poblaciones humanas están
+mezcladas y se leen como un solo conjunto: tonos de piel medios a
+oscuros, cabello rizado o muy rizado, ojos oscuros, labios carnosos y
+complexión fuerte.</p>
+<p>Estas descripciones son generales: la variación individual alcanza a
+todas, y hay mezclas. Un hijo de sycarianos criado en Zagfar lleva en la
+cara la etnia de sus padres, aunque haya nacido a leguas de ella. Las
+uniones entre etnias producen todo el intermedio: un hijo de sycariana y
+linierano puede heredar los pómulos de una y la nariz del otro, y el
+nieto puede parecer de cualquiera de las tres tierras. La vida también
+deja su huella: el cuerpo del que trabaja la tierra desde la niñez se
+distingue del del escriba de ciudad, y el clima de cada nación marca la
+piel de generaciones.</p>
+<p>Las etnias se reconocen rápido en persona. La sycariana se anuncia en
+los pómulos y en la piel cálida; la linierana, en la nariz prominente y
+en la complexión que llena un marco de puerta; las poblaciones
+zagfarianas, en el rizo y en la complexión fuerte de quien creció entre
+tormentas y trabajo pesado. El porte completa lo que la cara empieza: el
+paso del zagfariano pesa, el del linierano mide, el del sycariano fluye.
+Son impresiones que el mundo acumuló durante generaciones de trato, y un
+viajero atento adivina la nación de un humano antes de oírlo hablar.</p>
+<h3 id="vida-y-organización">Vida y organización</h3>
+<p>Los humanos carecen de organización racial: faltan instituciones de
+los humanos, tierras humanas fuera de las naciones y un sentimiento de
+pueblo humano que cruce fronteras. Cada comunidad humana se organiza con
+la de su tierra: en Sycari, con la Corona y los cuatro clanes; en
+Linier, bajo las dos iglesias que disputan la esencia humana; en Zagfar,
+con los clanes y sus ritos heredados.</p>
+<p>Fuera de eso, la vida humana es la vida del mundo: granjas, talleres,
+caravanas, cortes, ejércitos. Un humano puede ser rey o esclavo, mago de
+la Torre o campesino sin tierra. Ninguna puerta del mundo se cierra por
+su sangre, y ninguna se abre solo por ella. Es, además, el pueblo del
+intercambio: donde dos naciones comercian, hay humanos en medio, y el
+idioma que se aprende de adulto suele ser el del vecino.</p>
+<p>Las instituciones de cada nación los moldean desde la infancia. En
+Sycari, la Torre de Magia forma a los magos del reino; fuera de ella, la
+educación formal es mínima. En Linier, la educación básica es gratuita,
+universal y obligatoria, y las iglesias vigilan el pulso de la
+población. En Zagfar no hay educación formal: los hijos aprenden a
+sobrevivir y a continuar el oficio familiar. El mismo pueblo, tres
+infancias distintas.</p>
+<p>La fe tampoco es racial. El humano de Sycari venera a los dragones;
+el de Linier reza a El Creador o a La Perfección; el de Zagfar habla con
+sus Ancestros. Cada nación le dio a su gente una fe, y los humanos rezan
+a la de la tierra en la que nacieron. La etnia, en cambio, no organiza
+nada: faltan gremios de sycarianos en Zagfar y barrios linieranos en
+Sycari. Se reconoce y no se administra.</p>
+<p>Lo que un humano hereda es un lugar. En Zagfar, el clan llega con sus
+rituales y su historia. En Sycari, el oficio del padre y la casa de la
+madre pesan más que cualquier apellido: la nobleza lleva el apellido del
+territorio que rige, pero la plebe carece de apellido y se la reconoce
+por el oficio. En Linier, en cambio, todos tienen apellido: la
+documentación lo exige. El resto se gana: un humano empieza con lo que
+su gente le deja y construye el resto con trabajo, trato y tiempo.</p>
+<p>Las costumbres de familia y casamiento son de cada nación, no de la
+raza: la Unión de las Almas de Sycari, los collares de Linier, el
+tatuaje de pareja de Zagfar.</p>
+<h3 id="reglas-de-raza-versión-1">Reglas de raza (versión 1)</h3>
+<ul>
+<li><strong>Voluntad de seguir.</strong> Una vez por combate, cuando
+fallás una tirada de Resistencia contra un efecto de control, terror o
+desplazamiento, podés repetirla y quedarte con el nuevo resultado.
+Incluye agarre, derribo, aturdimiento, dominación, pánico y empuje.</li>
+<li><strong>Sin desventaja racial.</strong> Los humanos son la raza
+predominante del mundo y no tienen una desventaja racial.</li>
+</ul>
+<h2 id="elfos">Elfos</h2>
+<p>Los elfos nacieron del espíritu de Emoción: son fragmentos de su alma
+que deciden encarnarse por voluntad propia. Antes de nacer, cada uno
+elige su familia estacional, su forma final, su propósito y su identidad
+futura. La reproducción es biológica, y aun así un elfo solo nace cuando
+un espíritu está listo para reencarnar: el nacimiento y la reencarnación
+del espíritu van juntos. Son los propios espíritus los que se mueven
+hacia su nueva vida; la creencia popular atribuye que Faerwin orquesta
+todo.</p>
+<p>Cuando un elfo muere dentro del Bosque, su alma regresa a él y sigue
+existiendo como espíritu hasta que decide encarnar de nuevo. Si muere
+fuera, el alma no vuelve: Emoción solo puede reclamar a los suyos dentro
+de su propio cuerpo, y el que muere lejos del Bosque no encarna otra
+vez. El cuerpo, entretanto, se congela en el tiempo: crece o se frena
+hasta alcanzar la forma elegida, y ahí se queda. Un elfo de Verano
+conserva el cuerpo de adulto joven siglo tras siglo.</p>
+<p>Cada nacimiento élfico es un regreso. La familia espera un hijo, y el
+espíritu que vuelve eligió esa familia antes de nacer, junto con su
+forma final y su propósito. El cuerpo es nuevo; el espíritu viene de
+lejos. Nada pone techo a la población élfica: nacen elfos cuando hay
+espíritus listos para volver.</p>
+<h3 id="apariencia-1">Apariencia</h3>
+<p>Los elfos son altos y esbeltos, de rasgos finos, orejas puntiagudas y
+una apariencia delicada. A eso se suma el cuerpo propio de cada familia
+estacional. Los de Primavera eligen cuerpos infantiles o
+preadolescentes, con mente adulta y actitud infantil: la disonancia se
+nota enseguida, en el vocabulario preciso de una boca de niño. Verano
+prefiere adultos jóvenes. Otoño, adultos maduros. Invierno, cuerpos
+ancianos, aunque la forma admite excepciones.</p>
+<p>La forma elegida es la forma final, y el porte la acompaña. Un elfo
+de Otoño se mueve con la calma de quien ya decidió quién es. Uno de
+Primavera discute con la autoridad de un adulto desde un cuerpo de niño.
+Nadie envejece delante de los demás: el rostro que un elfo eligió antes
+de nacer es el mismo rostro que tendrá cuando muera.</p>
+<p>Las familias se distinguen a distancia. La estación deja su manera de
+estar en el mundo: los de Primavera se mueven entre los espíritus como
+si fueran uno más; los de Verano ocupan la playa como un escenario; los
+de Otoño caminan la ciudad espiral con el paso de quien tiene un
+encargo; los de Invierno hablan bajo, como quien acostumbra a no ser
+escuchado.</p>
+<h3 id="vida-y-organización-1">Vida y organización</h3>
+<p>Faerwin es su hogar y su templo: el Bosque es el cuerpo dormido de
+Emoción, y los elfos viven dentro de él como quien vive dentro de un
+santuario. El territorio se organiza en cuatro familias estacionales, y
+cada una refleja un aspecto emocional del Bosque: la inocencia vibrante
+de Primavera, la pasión luminosa de Verano, la perseverancia austera de
+Otoño y la sabiduría melancólica de Invierno. Primavera es la región de
+las flores gigantes y los espíritus traviesos: sus elfos son los
+custodios de la salud del Bosque, sanan sus heridas y sellan las grietas
+que vomitan Corrupción. Verano vive en la costa, entre festivales,
+bailes y cantos: sus elfos son artistas y hedonistas que dominan la
+magia emocional del júbilo, el deseo, la música y el tacto. Otoño viste
+de cobre y carmesí: sus herreros rúnicos son los mejores del mundo, y su
+Coliseo atrae guerreros de todas las naciones. Invierno es el territorio
+silencioso de la nieve: allí viven los Visionarios, que ven múltiples
+futuros posibles y llevan siglos alertando que el Bosque está
+muriendo.</p>
+<p>Las tensiones entre familias son constantes. Primavera minimiza los
+peligros. Verano vive despreocupado. Otoño considera que los demás no
+comprenden la complejidad del mundo, y es la región más abierta al
+exterior: por su ciudad espiral pasan extranjeros que el resto de
+Faerwin prefiere lejos. Los Visionarios están cansados de ser
+ignorados.</p>
+<p>Con el exterior, Faerwin mantiene comercio y vínculos claros. Exporta
+vinos, chocolate, miel, flores raras, prendas finas e instrumentos
+musicales; importa, sobre todo, ganadería y panificados, productos que
+un bosque vivo no puede producir. Con Sycari hay fraternidad y un flujo
+constante de bienes. Con Linier, tensión. Con Zagfar, reticencia,
+desconfianza y comercio de todas formas. Los elfos que viajan son pocos,
+y los que se van saben que el Bosque no los va a esperar con los brazos
+abiertos si tardan demasiado.</p>
+<p>Los elfos afectados por la Corrupción desaparecen en las
+profundidades del Bosque para siempre. Si una parte del Bosque muere,
+muere también una parte de Emoción. Por eso cada grieta sellada es una
+discusión entre familias: Primavera cura, Otoño quiere alianzas,
+Invierno espera lo peor y Verano celebra para que la chispa no se
+apague.</p>
+<p>Sobre las familias gobiernan los Altos Elfos: los mismos ocho del
+principio, dos por estación, nacidos directamente de Faerwin y Emoción.
+El resto de los elfos desciende de ellos. Los Altos son longevos
+inmortales, pero pueden morir, y pueden reencarnar como cualquier otro
+elfo. Conservan la conciencia casi intacta de una encarnación a la
+siguiente y son los que mejor guardan sus memorias; los demás pierden
+buena parte de las suyas y las recuperan de a poco. Habitan el Árbol
+Sagrado, el corazón del Bosque, donde Emoción se comunica de forma
+indirecta, poética y distante. Cada Alto fija la preferencia de forma de
+su familia, y las familias siguen a sus Altos.</p>
+<p>Muy pocos elfos abandonan el Bosque, salvo los Visionarios en sus
+misiones secretas. Conocen técnicas para usar las Anclas, aunque sin
+garantías; ese saber es suyo y no lo comparten. Salir, en cualquier
+caso, tiene un precio que se llama Marchitar: la Corrupción de Apatía,
+que duerme en el corazón de cada elfo y aguarda a que se alejen de
+Emoción. El tiempo lejos de Faerwin lo produce; estar cerca de la
+Corrupción lo acelera, y suprimir las emociones también. Carece de plazo
+fijo: nadie sabe cuánto tarda. La piel se oscurece, el cabello se vuelve
+negro o blanco ceniza, los ojos rojos o amarillos, y la capacidad de
+amar desaparece. Las Anclas, objetos con fuerte carga emocional como un
+collar o un recuerdo del bosque, retrasan el avance sin detenerlo, y las
+marcas del elfo solo se borran de una manera: descansando en Faerwin.
+Por eso los elfos que viajan vuelven al Bosque con regularidad: el
+riesgo es real e impredecible. El Marchitar carece de cura. Cuando
+termina su obra, el elfo ya es otra cosa: un Elfo Oscuro.</p>
+<p>El sexo entre elfos es seguro: una Elfa solo concibe cuando un
+espíritu quiere volver, y el embarazo es un regreso, no una
+descendencia. No hay familia tradicional: el espíritu elige antes de
+nacer su familia estacional, nace en cualquier familia biológica, se
+desarrolla en pocas semanas hasta la forma que eligió y se muda a la
+suya. Los cuidados iniciales los da la familia biológica, y ese vínculo
+queda en amistad. Los únicos cuerpos infantiles permanentes son los de
+Primavera.</p>
+<p>El matrimonio es un viaje: la pareja parte del Bosque con sus Anclas,
+atraviesa los cuatro reinos, vuelve viva, y recién entonces celebra con
+una danza que sella la unión. Un elfo que muere fuera del Bosque no
+reencarna: Emoción no puede reclamar un alma lejos de su cuerpo. Por eso
+el viaje es raro, peligroso, y sus fracasos se cuentan como advertencia.
+Solo las parejas que lo completan cargan la expectativa de elegirse tras
+cada encarnación.</p>
+<h3 id="reglas-de-raza-versión-1-1">Reglas de raza (versión 1)</h3>
+<ul>
+<li><strong>Ancla emocional.</strong> Un Ancla es un objeto de nivel 1 a
+5 (6 para los legendarios). Puede almacenar tantas marcas de Marchitar
+como su nivel. Cuando el elfo va a ganar una marca, puede desviarla al
+Ancla. Si el Ancla se llena, se rompe y queda inutilizable. Las marcas
+del Ancla solo se borran descansando en Faerwin (1 semana por
+marca).</li>
+<li><strong>Marchitar.</strong> Se produce por el tiempo lejos de
+Faerwin; estar cerca de la Corrupción lo acelera y suprimir emociones
+también. A 3 marcas, −1k0 a las tiradas Emocionales. A 5 marcas, el
+personaje se convierte en Elfo Oscuro (variante jugable). Las marcas
+solo se borran al regresar a Faerwin y descansar allí; 1 semana por
+punto.</li>
+<li><strong>Memoria de las edades.</strong> Una vez por sesión, el
+jugador pide al Narrador un recuerdo de una encarnación anterior; el
+Narrador lo concede, lo niega o lo retuerce.</li>
+</ul>
+<h2 id="elfos-oscuros">Elfos Oscuros</h2>
+<p>Los Elfos Oscuros son los elfos que Marchitaron. Cualquier elfo puede
+convertirse en uno: es una condición, y la mayoría de los que la cargan
+vive sola, aislada de toda sociedad, fuera de Faerwin, por tiempo
+indefinido. Rechazan volver al Bosque.</p>
+<h3 id="apariencia-2">Apariencia</h3>
+<p>El Marchitar los marca en el cuerpo: piel oscura o ceniza, cabello
+blanco o negro, ojos amarillos o rojos, rasgos aún más afilados que los
+que tenían antes. El resultado es una apariencia más peligrosa. La cara
+guarda silencio: casi no sonríen, casi no fruncen el ceño, y esa quietud
+incomoda más que cualquier cicatriz. El cambio, además, llega sin aviso:
+nadie sabe si el Marchitar avanza poco a poco o de golpe, y el elfo que
+sale del Bosque puede volver cambiado sin haber notado el camino.</p>
+<p>Fuera de eso, conservan la complexión del elfo que fueron: la
+estatura, la delicadeza, las orejas puntiagudas. Lo que cambió es todo
+lo que se mueve encima del esqueleto. El cambio se delata solo: ningún
+Elfo Oscuro pasa por elfo, y ningún elfo mira uno sin reconocer lo que
+es.</p>
+<h3 id="vida-y-organización-2">Vida y organización</h3>
+<p>El Marchitar les quita las memorias pero deja intacto lo aprendido:
+conservan todas sus habilidades, sus conocimientos y su magia. Lo que
+fueron, lo olvidaron; ni siquiera su propio nombre. Pierden toda
+conexión con sus Anclas: los objetos dejan de significar algo para
+ellos. Y dejan de reencarnar: cuando mueren, ningún espíritu regresa al
+Bosque.</p>
+<p>Viven resentidos con Faerwin y evitan regresar. Una reconexión con el
+Bosque es posible, aunque extremadamente difícil, y nadie sabe cómo se
+logra: es un misterio del mundo, y los Elfos Oscuros carecen de la
+respuesta.</p>
+<p>Prácticamente carecen de emociones y de conexión con otras personas,
+con una única excepción: forman un vínculo con una persona, normalmente
+la primera que muestra interés verdadero, se acerca, se preocupa y se
+esfuerza por conectar. Esa es la única persona con la que pueden tener
+sentimientos. Para un Elfo Oscuro, el vínculo es la única emoción que
+queda en pie. Puede ser recíproco o no, y si esa persona muere, el
+vínculo muere con ella: ninguno puede formar otro.</p>
+<p>Lo que queda en su lugar es frialdad: se vuelven más despiadados, más
+sangrientos, con menos moralidad y sin empatía. Son técnicamente
+fértiles, pero sin interés en la conexión con otros, la reproducción es
+improbable; si llegara a haberla, nace un semielfo. La mayoría de las
+naciones desconfía de ellos, y el Elfo Oscuro no hace nada por
+corregirlo.</p>
+<p>Cada uno vive de lo que sabe hacer: manos que saben trabajar, sin
+comunidad que respalde y sin tierra que espere. Dos Elfos Oscuros jamás
+se juntan para fundar algo. Casi nadie lamenta que sea así.</p>
+<p>Los Elfos Oscuros no se casan: no hay rito, ni ceremonia, ni nombre
+para la unión. Lo que tienen es el vínculo único: una persona a la que
+aman con la profundidad que les quedó, a la que se aferran. El sexo
+fuera de ese vínculo puede existir, pero como máximo es una herramienta
+para conseguir algo; fuera del vínculo, el placer no se siente.</p>
+<h3 id="reglas-de-raza-versión-1-2">Reglas de raza (versión 1)</h3>
+<ul>
+<li><strong>Vacío afectivo.</strong> No puede ser afectado por Magia del
+Corazón ni por manipulación emocional de origen mágico o sobrenatural;
+las tiradas sociales mundanas siguen funcionando con normalidad. No
+recibe beneficios de Arengar, inspiración o efectos de moral. El Terror
+no entra en esta inmunidad. Su vínculo es la única excepción.</li>
+<li><strong>Vínculo único.</strong> Una vez por escena, cuando actúa
+directamente para proteger o vengar a su vínculo, +5. Si el vínculo
+muere, no puede formar otro.</li>
+</ul>
+<h2 id="semielfos">Semielfos</h2>
+<p>Un Semielfo es la unión de un elfo y otra raza humanoide. Es fértil
+como todas las razas y puede tener hijos con quien quiera. Vive algo más
+que un humano. No reencarna: su alma es nueva en una vida nueva, y la
+forma final se la va haciendo viviendo.</p>
+<h3 id="apariencia-3">Apariencia</h3>
+<p>No hay un cuerpo semielfo: cada uno se parece a sus padres como se
+parece cualquier hijo biológico, con diferencias sutiles que solo nota
+quien conoce bien las dos razas. La oreja un punto menos puntiaguda, la
+estatura entre dos medidas, un rasgo de más de un lado y de otro. Esa
+ambigüedad define su vida pública. Los elfos los ven como humanos y los
+humanos los ven como elfos, y casi nadie acierta a la primera.</p>
+<p>La mezcla no sigue un patrón: cada Semielfo reparte los rasgos de sus
+dos sangres de otra manera. De la sangre élfica queda apenas su firma,
+algo más de gracia y algo más de años. Del resto, lo que dé el otro
+padre. Envejecen como cualquier hijo de sus padres: algo más despacio
+que un humano, sin la congelación élfica.</p>
+<p>El error de lectura es cotidiano. Un posadero asigna la habitación de
+los elfos a quien no lo es; un guardia anota como humano a quien no lo
+es; un elfo saluda en su lengua a quien no la entiende. El Semielfo
+corrige, explica y sigue, y esa corrección constante marca el carácter
+más que cualquier rasgo de nacimiento.</p>
+<h3 id="vida-y-organización-3">Vida y organización</h3>
+<p>Carecen de comunidades propias y de cultura propia: les falta un
+lugar al que pertenecer y una historia común. Son marginados casi en
+todas partes. En Sycari son bienvenidos, pero quedan fuera de la
+humanidad local: muchos los tratan con torpeza, intentando ser
+diplomáticos, porque los confunden con elfos. En Faerwin reciben más
+rechazo, porque los consideran humanos.</p>
+<p>El trato cambia de lugar en lugar, pero el patrón es el mismo:
+ninguna de las dos sangres los recibe del todo. Solo la gente que conoce
+bien a los elfos y a los humanos distingue las diferencias sutiles; el
+resto ve lo que espera ver, y el Semielfo vive bajo la identidad que
+otros le ponen. La marginación a veces es violencia y a veces
+indiferencia, y la indiferencia pesa más para quien carece de adónde
+volver.</p>
+<p>Lo que construyen en lugar de comunidad es red. Un Semielfo aprende
+temprano a leer a la gente, a ganarse un lugar, a dejar una puerta
+abierta en cada ciudad que cruza. Los oficios y los apellidos que abren
+caminos no llegan por herencia: todo lo que consigue, lo consigue por su
+cuenta.</p>
+<p>La red queda corta frente a una comunidad: sin fiestas, sin
+cementerios, sin historia que contarle a los hijos. Es una lista de
+gente que debe un favor, y cada Semielfo la lleva en la cabeza. Cuando
+la soledad aprieta, esa lista es todo lo que tiene.</p>
+<p>De vivir entre los dos mundos queda una habilidad que ninguna de las
+dos razas necesita: la traducción. Un Semielfo sabe qué ofende a un elfo
+y qué confunde a un humano, y esa pericia vale más de lo que parece en
+las ciudades donde las dos sangres se cruzan.</p>
+<p>Los semielfos no tienen costumbres propias que heredar: las toman
+prestadas. Cada uno sigue las costumbres de la comunidad donde vive, en
+la búsqueda permanente de pertenecer y de que lo reconozcan como parte.
+Nadie lo hace. Por eso se parecen tanto al pueblo que los rodea y, al
+mismo tiempo, no se parecen a nadie.</p>
+<h3 id="reglas-de-raza-versión-1-3">Reglas de raza (versión 1)</h3>
+<ul>
+<li><strong>Dos mundos.</strong> +5 a las tiradas sociales para tratar
+con humanoides no elfos; −5 a las tiradas sociales para tratar con
+elfos. Los humanoides no elfos los ven como elfos y los consideran más
+encantadores; los elfos los ven como humanos y los consideran
+extranjeros.</li>
+<li><strong>Sin comunidad.</strong> No tiene hogar racial ni red
+heredada, pero está acostumbrado a buscar apoyo por su cuenta. Una vez
+por sesión, encuentra un contacto, un favor o un refugio en una ciudad
+nueva; si abusa o falla, la soledad le complica la escena.</li>
+</ul>
+<h2 id="enanos">Enanos</h2>
+<p>Los enanos nacieron de la carne de Conexión, la Diosa que ellos
+llamaban La Roca: manos de piedra caliente, capaces de moldear cuerpos
+como si fuesen arcilla viviente. El origen físico y el espiritual
+funcionan como metáfora poética; lo cierto es lo que se ve. Cuando
+Conexión murió en la Guerra Divina, sus fragmentos quedaron en todos los
+enanos. Hoy todos los enanos del mundo tienen Ancestros.</p>
+<h3 id="apariencia-4">Apariencia</h3>
+<p>Son bajos y anchos, de cuerpo robusto, manos grandes y barba espesa.
+Nada en ellos es frágil: la misma complexión que los hace lentos de paso
+los hace difíciles de mover, y las manos grandes sostienen herramientas
+que a otras razas se les caen. Esas manos tallaron ciudades en la roca
+viva y forjaron mecanismos que otras naciones todavía no entienden.</p>
+<p>Generaciones en la superficie dejaron intacta la complexión de las
+profundidades. Un enano nacido en Sycari y uno nacido en Zagfar se
+reconocen al instante como parientes, aunque hayan crecido en naciones
+distintas y no compartan costumbre alguna.</p>
+<h3 id="vida-y-organización-4">Vida y organización</h3>
+<p>Las ciudades de las profundidades eran suyas: las construyeron para
+expandirse y comerciar con todas las naciones y pueblos. Allí lograron
+obras que nadie ha repetido: autómatas con alma, dormidos e inactivos
+desde la caída, y el último saber de la Magia del Alma, la única magia
+capaz de manipular la Corrupción y la Divinidad. Cuando la Corrupción
+tomó esas ciudades, los enanos salieron por todas las salidas
+disponibles antes de sellarlas, y por eso llegaron a las cuatro
+naciones.</p>
+<p>Hoy viven repartidos por los cuatro reinos, mezclados con el resto de
+la población, adaptados a la superficie y a cada territorio. Mantienen
+pequeñas comunidades culturales para preservar su identidad, su historia
+y sus costumbres, conservan un vínculo fuerte entre ellos, y algunos
+heredaron manuscritos y documentos sacados de las profundidades durante
+la huida. Para muchas comunidades, esos manuscritos son todo lo que
+queda del archivo de un mundo perdido. El vínculo se nota en el trato:
+se reconocen como parte de una historia común, aunque su comunidad sea
+otra. Reyes y castas se quedaron abajo, si es que alguna vez los
+hubo.</p>
+<p>Conservan la esperanza de recuperar sus ciudades, aunque nadie sabe
+cómo purgar la Corrupción de las profundidades. Las expediciones que
+bajan a buscar reliquias son una empresa casi suicida, y cada tanto un
+monstruo corrupto emerge y devasta aldeas enteras. El oficio, mientras
+tanto, sigue siendo enano: piedra, metal, mecanismos. El Norte de Linier
+sueña con recrear y superar su obra más poderosa, los autómatas; los
+originales duermen bajo tierra, con alma pero inactivos, y el Norte
+todavía no ha logrado igualarlos.</p>
+<p>Los túneles siguen siendo enanos, y ese es su problema abierto. La
+red abarca todo el territorio y todos los continentes, y hoy es una vía
+principal de la Corrupción. Las Profundidades Enanas, tomadas hace
+siglos, llevan ese nombre ahora: el peligro allí está despierto. Los
+enanos sellaron sus puertas, hay tramos destruidos, y cuando se abre una
+abertura, la Antigua Orden envía patrullas a sellarla.</p>
+<p>Su magia tampoco es la de los magos: los enanos no desarrollan magia
+arcana; tienen Ancestros y la Forja Primordial, su tradición propia. Los
+Ancestros dan poder sin devolver la memoria: lo que los enanos saben de
+su propia historia viene de los manuscritos heredados y de los recuerdos
+familiares; los espíritus que los acompañan guardan silencio sobre eso.
+La mayoría de los enanos actuales ignora el verdadero potencial de los
+Ancestros; solo unos pocos, con recuerdos de las profundidades,
+sospechan lo que hay debajo.</p>
+<p>Los enanos aman como forjan: sin prisa y para durar. Los roles de
+género y la heteronorma les dan exactamente igual: se unen con quien
+quieren, siempre en parejas monógamas, sólidas y de por vida.</p>
+<p>El casamiento se sella con dos pulseras completamente cerradas,
+forjadas desde una misma pieza de metal. No es herrería sagrada: es un
+trabajo común; si uno de los dos sabe forjar, lo hace él o ella; si no,
+forja un forjador enano; si no lo hay, el forjador más cercano. La
+creencia detrás es simple y enorme: al morir, el alma del enano regresa
+a La Roca, y a través de las pulseras las almas de la pareja se
+encontrarán allí y pasarán juntas toda la eternidad. Los enanos saben
+que La Roca ya no existe: cargan esa pérdida todos los días. Aun así
+forjan las pulseras, porque esperan que algún día la Roca vuelva, y con
+ella el reencuentro.</p>
+<p>El divorcio no existe: la unión es para esta vida y para la
+eternidad. El enano viudo no vuelve a casarse, y la pulsera se entierra
+con el cuerpo, para que el alma la lleve puesta en el camino de vuelta.
+El casamiento se festeja como se festeja todo entre enanos: con un
+banquete.</p>
+<h3 id="reglas-de-raza-versión-1-4">Reglas de raza (versión 1)</h3>
+<ul>
+<li><strong>Roca.</strong> +5 a las tiradas de Resistencia Física para
+resistir desplazamiento y derribo.</li>
+<li><strong>Sin Maná.</strong> Los enanos no pueden aprender ninguna
+Tradición Mágica ni acceder al uso del Maná. Su acceso a la magia es por
+Ancestros y la Forja Primordial.</li>
+<li><strong>Memoria de la piedra.</strong> +5 a Historia o Herrería
+relacionada con la historia enana y con estructuras o construcciones
+enanas. Una vez por escena, puede pedir al Narrador un dato sobre una
+estructura subterránea.</li>
+</ul>
+<h2 id="cambiaformas">Cambiaformas</h2>
+<p>Los Cambiaformas son un pueblo de Faerwin. Nacen con forma humana
+dentro del bosque, y solo dos Cambiaformas pueden producir un
+Cambiaforma. El animal que cada uno llevará lo eligen los espíritus del
+Bosque antes del nacimiento, sin mirar el de los padres: refleja el
+espíritu y las ambiciones de la persona.</p>
+<h3 id="apariencia-5">Apariencia</h3>
+<p>Nacen con forma humana, y esa forma es la primera de tres. Los rasgos
+animales, una vez expuestos, quedan para siempre, y con el tiempo pueden
+aparecer más, de la misma índole que los iniciales. Un Cambiaforma
+adulto suele llevar rasgos de su animal a la vista, y con los años
+aparecen más.</p>
+<p>El animal no se elige por gusto. Refleja el espíritu y las ambiciones
+de la persona, y por eso en una misma manada conviven lobos, aves y
+reptiles sin que nadie herede nada: dos hijos de la misma pareja pueden
+despertar animales que no se parecen en nada.</p>
+<p>La forma animal y la Feralma aparecen juntas, en la adolescencia,
+entre los 12 y los 14 años. La Feralma es la manifestación híbrida que
+refleja su fuerza interior: siempre es una expresión emocional, y la
+misma persona puede mostrar Fermalmas distintas según lo que sienta.
+Algunos muestran garras como cuchillas; otros adoptan cuerpos musculosos
+o estilizados.</p>
+<p>En cada Cambiaforma hay dos almas: la suya y la del espíritu tótem.
+El espíritu es parte de él, y su animal asoma en los gestos y en el
+instinto antes que en cualquier rasgo.</p>
+<h3 id="vida-y-organización-5">Vida y organización</h3>
+<p>Cuando un Cambiaforma muere, sus dos almas siguen el ciclo de todas
+las demás almas. El espíritu tótem no puede morir, porque es parte del
+Cambiaforma: lo que termina, termina con el cuerpo.</p>
+<p>Viven en manadas de entre 15 y 30 adultos, más todos los cachorros e
+infantes. Las manadas viven cerca de la frontera, donde el Bosque se
+encuentra con la Ventisca, y cada una es independiente de las demás. Se
+organiza en tres pilares. La Guarida es el dominio de la Matriarca: el
+núcleo fijo que nunca sale a la frontera, con las Nodrizas que asisten
+en la crianza y los Cicatrices, veteranos y ex Matriarcas que entrenan a
+los cachorros y reparan el refugio. La fuerza activa es la Jauría, al
+mando del Colmillo: no hereda el puesto, se lo gana por instinto,
+supervivencia y respeto; en la frontera su palabra es ley, y al cruzar
+de vuelta la entrada del refugio se subordina a la Matriarca. Los
+Rastreadores patrullan el borde de la Ventisca, la Garra sostiene el
+choque, y los Sangre Fría aplican la muerte rápida a cualquier compañero
+que muestre signos de corrupción. El Turno de Caza completa el ciclo:
+mientras una parte vigila la frontera, los que regresan cazan,
+recolectan y refuerzan el refugio. No existe una casta de cazadores: la
+manada es pequeña, el sustento funciona por relevos, y quienes cumplen
+el turno responden a las necesidades que marque la Matriarca para la
+despensa y la enfermería.</p>
+<p>El Despertar de la Feralma define el lugar de cada joven en la
+manada. La Matriarca y el Colmillo observan esa primera transformación,
+y allí se decide quién irá a la Garra, quién entrenará con los
+Rastreadores y qué joven tiene el instinto para convertirse en Nodriza.
+La crianza, mientras tanto, es comunitaria: la manada se asegura de no
+extinguirse, y los cachorros son de todos. Las Nodrizas amamantan
+también a los huérfanos, recolectan hierbas medicinales y preparan
+ungüentos y antídotos; los Cicatrices curten pieles y reparan el refugio
+cuando no entrenan a la camada.</p>
+<p>Entre los más jóvenes circula la creencia romántica del Alma Gemela:
+dos Cambiaformas cuyos espíritus animales e instintos encajan a la
+perfección y deciden formar una pareja estable. Los Cicatrices suelen
+ver estas uniones con respeto y tristeza silenciosa, sabiendo que en la
+frontera rara vez ambos sobreviven juntos por mucho tiempo.</p>
+<p>Son la primera línea de defensa contra la Corrupción y contra las
+fricciones fronterizas con Zagfar. La Jauría sostiene la frontera contra
+las grietas de Thael’Morra, las heridas del Bosque por donde entra la
+Corrupción, y las manadas rara vez intervienen en los asuntos élficos:
+cada una es autónoma, y la política del Bosque es asunto ajeno. Carecen
+de lengua propia: su cultura es tribal, bestial y animal. Pueden dejar
+Faerwin libremente: nada los retiene. Hay Cambiaformas fuera del Bosque,
+pero son individuos: las manadas viven solo en Faerwin. Con los elfos,
+la relación es tensa y marcada por el resentimiento: los consideran
+demasiado delicados, porque viven despreocupados en el bosque sin
+enfrentar el peligro real. Zagfar, que desprecia a todas las naciones,
+solo considera rivales dignos a los Cambiaformas.</p>
+<p>La reproducción es de la manada y para la manada. La Matriarca y las
+Nodrizas —entre una y dos por manada— procrean casi sin pausa: la manada
+necesita mantener la cantidad de cachorros igual a la de adultos, o un
+treinta por ciento mayor, y nacen entre uno y tres cachorros por año.
+Todos los machos, incluidos los de la Jauría, tienen el deber de dejar
+embarazada a la Matriarca o a una Nodriza al menos una vez. Las hembras
+que no crían no están obligadas, pero muchas eligen hacerlo por la
+manada. Puede haber parejas, pero no hay exclusividad sexual ni
+reproductiva: el amor y la procreación siguen caminos separados. Entre
+los jóvenes circula la creencia del Alma Gemela, la pareja destinada, el
+amor perfecto; ni siquiera ese destino implica exclusividad. No existe
+un rito de matrimonio.</p>
+<h3 id="reglas-de-raza-versión-1-5">Reglas de raza (versión 1)</h3>
+<ul>
+<li><strong>Forma animal.</strong> 1 Esfuerzo, Acción Parcial: adopta la
+forma de su animal. Obtiene su movimiento natural y +5 a Percepción o
+Supervivencia en su entorno; no puede hablar ni manipular equipo.</li>
+<li><strong>Feralma.</strong> Mientras está en la Forma de Batalla, +5 a
+Intimidación.</li>
+<li><strong>Dos almas.</strong> +5 a las tiradas de Resistencia al
+Terror.</li>
+<li><strong>Manada.</strong> Una vez por sesión, puede pedir apoyo a su
+manada: un dato, un refugio o una distracción. Fuera de Faerwin no hay
+manadas.</li>
+</ul>
+<h2 id="bestiales">Bestiales</h2>
+<p>Los Bestiales son una sola raza con especies distintas, una por tipo
+de animal: lobo, reptil, ave, pez y cuantos más haya. Son humanoides de
+aspecto totalmente animal, con estructura bípeda y humanoide. Carecen de
+Feralma y de transformación de cualquier tipo: nacen, viven y mueren con
+la forma que traen.</p>
+<h3 id="apariencia-6">Apariencia</h3>
+<p>El cuerpo es completamente animal: un lobo humanoide tiene la cabeza,
+el pelaje y las proporciones de un lobo, caminando en dos pies. La
+estructura es bípeda y humanoide, con manos capaces de empuñar y
+trabajar; todo lo demás sigue al animal. El pelaje, las escamas o las
+plumas cubren según la especie, y los sentidos también: el oído fino del
+predador, la vista del ave, el cuerpo del reptil que busca el sol.</p>
+<p>El andar delata la especie. Un Bestial ave camina como quien podría
+no hacerlo; uno acuático se mueve mejor en el agua que en la tierra; un
+reptil se queda quieto con una paciencia que incomoda. La forma es el
+cuerpo, y el cuerpo decide cómo se vive.</p>
+<p>Las especies son tantas como animales. Existen Bestiales de todos los
+tipos, y ninguno es más Bestial que otro. Los animales cambian; el mundo
+los trata como una sola raza.</p>
+<h3 id="vida-y-organización-6">Vida y organización</h3>
+<p>Heredan su animal de sus padres biológicos. Dos Bestiales de animales
+distintos pueden reproducirse: los hijos serán de uno de los animales de
+los padres, sin mezcla. El hijo es el animal de su padre o el de su
+madre, completo. Son fértiles con otras razas: con otra raza nace un
+Semibestial.</p>
+<p>En Zagfar, el clan los adopta como a cualquier vecino: un Bestial
+puede nacer en él, heredar su lugar y morir por su Ancestro como
+cualquier humano. En Sycari son escasos: los pocos que hay trabajan,
+comercian y celebran con el resto, y la sangre bestial común de Sycari
+es la semibestial. Los Bestiales de origen zagfariano pueden tener
+Ancestros; los nacidos en otras naciones, carecen de ellos.</p>
+<p>La raza es una, y la especie es un dato del cuerpo, como el color de
+ojos en otra gente: nadie la usa para dividirse en clanes de lobos
+contra clanes de aves. El animal va con el cuerpo, como en cualquier
+bestia del campo. Lo que organiza la vida de un Bestial es la comunidad
+en la que nace; el animal que lleva queda en la piel.</p>
+<p>En Zagfar se casan como cualquier zagfariano: el clan y el tatuaje de
+pareja.</p>
+<h3 id="reglas-de-raza-versión-1-6">Reglas de raza (versión 1)</h3>
+<ul>
+<li><strong>Especie.</strong> Elegí una:
+<ul>
+<li><strong>Predador:</strong> +5 Supervivencia.</li>
+<li><strong>Herbívoro:</strong> +5 Alerta.</li>
+<li><strong>Ave:</strong> vuelo y +5 Acrobacias.</li>
+<li><strong>Acuático:</strong> nado y +5 Atletismo.</li>
+<li><strong>Reptil:</strong> +5 Sigilo.</li>
+</ul></li>
+<li><strong>Mejora bestial.</strong> +5 a Intimidación en contextos
+físicos; en Faerwin, Linier y Sycari sufre −5 a las tiradas
+sociales.</li>
+</ul>
+<h2 id="semibestiales">Semibestiales</h2>
+<p>Los Semibestiales son una raza distinta de los Bestiales. Son
+humanoides con rasgos animales parciales: una persona con colmillos
+pronunciados, garras, orejas de lobo, una cola. Carecen de Feralma y de
+transformación: los rasgos son fijos, heredados de sus padres
+biológicos.</p>
+<h3 id="apariencia-7">Apariencia</h3>
+<p>Los rasgos varían: colmillos, aletas, garras, orejas, pelo, cola,
+bigotes, alas y otros semejantes. Cada Semibestial lleva una combinación
+propia, heredada de sus padres, y esa combinación cuenta su origen. No
+hay dos iguales, y falta un cuerpo semibestial tipo: hay personas con
+partes de animal, en proporciones que no se repiten.</p>
+<p>El rasgo heredado marca el cuerpo de manera desigual. Unas orejas
+cambian cómo se oye; unos colmillos cambian cómo lo mira la gente antes
+de que hable; unas alas cambian qué caminos tiene abiertos. Cada rasgo
+viene completo de su animal, y el resto del cuerpo es el de sus padres:
+cada cuerpo es una combinación propia.</p>
+<p>Los rasgos son fijos. Lo que nace con ellos es lo que llevan toda la
+vida, a la vista y sin disfraz posible: la edad no agrega rasgos nuevos
+y el desuso no atrofia los que hay.</p>
+<h3 id="vida-y-organización-7">Vida y organización</h3>
+<p>Nacen de un Bestial y otra raza, y también de un Cambiaforma y un no
+Cambiaforma; en ese caso heredan el animal del Cambiaforma y de él toman
+sus rasgos animales. De dos Semibestiales nace otro Semibestial. Todos
+son fértiles.</p>
+<p>Viven entre los demás pueblos, y la vida de cada uno depende de la
+combinación que lleva y de la gente que lo rodea. El hijo de un Bestial
+crece entre la gente de su padre y la de su madre. El hijo de un
+Cambiaforma carga un animal que no puede usar: tiene sus rasgos, y le
+falta la forma animal a la que volver.</p>
+<p>Entre Bestiales y humanoides, el Semibestial es un puente natural:
+entiende lo que los dos lados callan. No hay oficio semibestial ni
+barrio semibestial: cada uno encaja donde puede, con las herramientas
+que su cuerpo le da.</p>
+<p>Los semibestiales no tienen costumbres propias que heredar: las toman
+prestadas. Cada uno sigue las costumbres de la comunidad donde vive, en
+la búsqueda permanente de pertenecer y de que lo reconozcan como parte.
+Nadie lo hace. Por eso se parecen tanto al pueblo que los rodea y, al
+mismo tiempo, no se parecen a nadie.</p>
+<h3 id="reglas-de-raza-versión-1-7">Reglas de raza (versión 1)</h3>
+<ul>
+<li><strong>Rasgo heredado.</strong> Elegí uno:
+<ul>
+<li><strong>Colmillos:</strong> +5 Intimidación.</li>
+<li><strong>Orejas:</strong> +5 Alerta.</li>
+<li><strong>Hocico:</strong> +5 Supervivencia.</li>
+<li><strong>Cola:</strong> +5 Acrobacias.</li>
+<li><strong>Alas:</strong> vuelo.</li>
+<li><strong>Garras:</strong> +5 Atletismo.</li>
+</ul></li>
+<li><strong>Entre dos mundos.</strong> +5 a las tiradas sociales para
+mediar entre Bestiales y humanoides; −5 a las tiradas sociales para
+tratar con individuos o grupos homogéneos.</li>
+</ul>
+<h2 id="semienanos">Semienanos</h2>
+<p>Los Semienanos existen y son extremadamente raros. Son los hijos de
+un enano y otra raza. Los enanos casi exclusivamente se emparejan entre
+enanos, y de ahí su rareza: hay tan pocos en el mundo que no forman
+comunidades.</p>
+<h3 id="apariencia-8">Apariencia</h3>
+<p>Son más altos que un enano pero considerablemente más bajos que un
+humano promedio. Físicamente recuerdan mucho a un enano, estirado y
+adelgazado: la complexión se alarga y adelgaza, y el resultado no cuadra
+con ninguna talla. La ropa y la armadura ajenas les quedan mal: lo que
+cortan los enanos les ancha, lo que cortan los humanos les larga. Muchos
+terminan ajustando todo a mano. La voz, el paso y la fuerza quedan a
+medio camino: suficientes para confundir a cualquiera, insuficientes
+para convencer a los dos pueblos que los miran.</p>
+<h3 id="vida-y-organización-8">Vida y organización</h3>
+<p>Tienen demasiados rasgos enanos para ser humanos y demasiados rasgos
+humanos para ser enanos: eso causa confusión y rechazo por ambas razas.
+Sufren la misma marginación que los semielfos. Son fértiles y viven un
+poco más que los humanos en general.</p>
+<p>Cada uno crece donde puede, casi siempre del lado de una de las dos
+sangres, y nunca del todo de ninguna: falta el barrio semienano y falta
+la tierra que los espere. La rareza les da la pregunta de siempre: para
+los enanos es un humano raro; para los humanos, un enano raro; para él
+mismo, sencillamente él. La mayoría de la gente nunca vio uno, y quien
+ve uno no siempre sabe lo que está viendo. La tradición semienana se
+queda en la casa que cría: cada uno aprende de ella, y esa casa es de
+una sola raza. Lo que un Semienano llama hogar, lo armó él.</p>
+<p>Los semienanos no tienen costumbres propias que heredar: las toman
+prestadas. Cada uno sigue las costumbres de la comunidad donde vive, en
+la búsqueda permanente de pertenecer y de que lo reconozcan como parte.
+Nadie lo hace. Por eso se parecen tanto al pueblo que los rodea y, al
+mismo tiempo, no se parecen a nadie.</p>
+<h3 id="reglas-de-raza-versión-1-8">Reglas de raza (versión 1)</h3>
+<ul>
+<li><strong>Complexión híbrida.</strong> +5 a Resistencia Física contra
+derribo, empuje o agarre. Puede pasar por un humano joven o un enano
+alto con la ropa adecuada.</li>
+<li><strong>Puente.</strong> +5 a las tiradas sociales para mediar entre
+enanos y humanos; −5 a las tiradas sociales para tratar con individuos o
+grupos homogéneos.</li>
+<li><strong>Sin comunidad.</strong> No tiene hogar racial ni red
+heredada, pero está acostumbrado a buscar apoyo por su cuenta. Una vez
+por sesión, encuentra un contacto, un favor o un refugio en una ciudad
+nueva; si abusa o falla, la soledad le complica la escena.</li>
+</ul>
+<h2 id="cruces-y-herencias">Cruces y herencias</h2>
+<p>Las razas del mundo se cruzan, y los cruces tienen reglas propias.
+Hay tres cruces definidos, y ninguno crea un pueblo nuevo: cada uno
+produce personas que nacen entre dos.</p>
+<ul>
+<li><strong>Semielfos.</strong> La unión de un elfo y otra raza
+humanoide. Son fértiles con cualquiera, viven algo más que los humanos y
+no reencarnan: son un alma nueva. No forman comunidades ni cultura
+propia.</li>
+<li><strong>Semibestiales.</strong> Nacen de un Bestial y otra raza, o
+de un Cambiaforma y un no Cambiaforma; en ese último caso heredan el
+animal del Cambiaforma y sus rasgos. De dos Semibestiales nace otro
+Semibestial. No tienen Feralma ni transformación. Todos son
+fértiles.</li>
+<li><strong>Semienanos.</strong> Hijos de un enano y otra raza.
+Extremadamente raros, fértiles, viven algo más que los humanos. Sin
+comunidades.</li>
+<li><strong>Bestiales y Cambiaformas.</strong> Dos Bestiales de animales
+distintos tienen hijos Bestiales, del animal de uno de los padres. Un
+Bestial y otra raza tienen un Semibestial. Dos Cambiaformas de animales
+distintos tienen un Cambiaforma con un animal único, que no depende de
+los de los padres. Un Cambiaforma y un no Cambiaforma tienen un
+Semibestial.</li>
+<li><strong>Ancestros.</strong> Todos los enanos los tienen. Cualquier
+personaje de origen zagfariano puede acceder a ellos, de cualquier raza.
+Los Bestiales que no son originarios de Zagfar no tienen Ancestros; los
+Semibestiales de origen zagfariano sí.</li>
+</ul>
+<p>Los tres cruces son fértiles; ninguno forma una cuarta raza.</p>
+<p>Los cruces heredan cuerpos, no costumbres. Los semielfos, los
+semibestiales y los semienanos siguen las de la comunidad donde viven,
+buscando pertenecer y que los reconozcan como parte; nadie lo hace. Por
+eso se parecen tanto al pueblo que los rodea y, al mismo tiempo, no se
+parecen a nadie.</p>
+<h2 id="las-razas-en-las-cuatro-naciones">Las razas en las cuatro
+naciones</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Nación</th>
+<th>Pueblos presentes</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sycari</strong></td>
+<td>Humanos (mayoría, etnia sycariana), Semibestiales (los más numerosos
+tras los humanos), Enanos (integrados), Bestiales (escasos),
+Semielfos</td>
+<td>Los enanos llegaron tras la huida de las profundidades. Los
+semielfos son bienvenidos, pero muchos los tratan con torpeza porque los
+confunden con elfos.</td>
+</tr>
+<tr>
+<td><strong>Linier</strong></td>
+<td>Humanos (99%, etnia linierana), Enanos, Semibestiales, Semielfos (1%
+restante)</td>
+<td>La minoría no humana vive marginada, en la periferia o los bajos
+fondos; muchos terminan esclavizados. La norma oficial es tránsito sí,
+permanencia no.</td>
+</tr>
+<tr>
+<td><strong>Faerwin</strong></td>
+<td>Elfos (mayoría), espíritus del bosque (multitud), Cambiaformas
+(manadas); pocos Enanos en Otoño; Humanos y Bestiales de Zagfar como
+visitantes; Semielfos de paso; Elfos Oscuros fuera</td>
+<td>No hay población humana permanente en Faerwin. Los visitantes no
+residen en el Bosque.</td>
+</tr>
+<tr>
+<td><strong>Zagfar</strong></td>
+<td>Humanos (poblaciones mezcladas), Bestiales (cantidades enormes),
+Semibestiales (presentes, menos comunes que los Bestiales), Enanos
+(integrados)</td>
+<td>La mayoría de los Bestiales vive aquí. Los personajes de origen
+zagfariano, de cualquier raza, pueden acceder a Ancestros.</td>
+</tr>
+</tbody>
+</table>
+<p>La Antigua Orden es el pacto más viejo del mundo, y acepta a todas
+las razas. Los Elfos Oscuros, por su parte, viven fuera de Faerwin,
+solitarios; no forman comunidades.</p>
+    </article>
+  </div>
+</main>
+</body>
+</html>
