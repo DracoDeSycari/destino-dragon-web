@@ -257,13 +257,181 @@ body {
     outline: 2px solid Highlight;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Medidor de distancias (D-M93): mismas clases del visor + chrome web
+   -------------------------------------------------------------------------- */
+
+.medidor { border: 1px solid #cfd6dc; border-radius: 8px; padding: 8px 10px 10px; margin-bottom: 10px; background: #f8fafb; }
+  .medidor h3 { margin: 0 0 6px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: #4b5560; }
+  .medidor .botones { margin-bottom: 6px; }
+  .medidor .botones button.activo { background: #c0392b; border-color: #96281b; color: #fff; }
+  .med-modos { display: flex; gap: 12px; font-size: 13px; margin-bottom: 4px; }
+  .med-modos[hidden] { display: none; }
+  .med-modos label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+  .med-modos input { margin: 0; }
+  .med-ayuda { font-size: 12px; color: #6a7682; margin: 4px 0 6px; line-height: 1.35; }
+  .med-ayuda[hidden] { display: none; }
+  .med-box { border: 1px solid #e1c4bd; background: #fff9f7; border-radius: 8px; padding: 8px 10px; margin-top: 6px; font-size: 13px; }
+  .med-box .med-titulo { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: #8a4a3e; font-weight: 700; margin: 0 0 2px; }
+  .med-box .med-ruta { font-size: 12.5px; color: #333; margin: 0 0 4px; line-height: 1.35; word-break: break-word; }
+  .med-box .med-km { font-size: 20px; font-weight: 700; color: #96281b; margin: 0 0 6px; line-height: 1.1; }
+  .med-box .med-aviso { font-size: 12.5px; color: #7a2a1c; margin: 0; line-height: 1.4; }
+  .med-box .med-nota { margin: 6px 0 0; padding: 5px 7px; border: 1px solid #e6b3ab; border-radius: 6px; background: #fdecea; color: #7a2a1c; font-size: 12px; font-weight: 600; line-height: 1.35; }
+  .med-tiempos { list-style: none; margin: 0; padding: 0; }
+  .med-tiempos li { display: flex; justify-content: space-between; gap: 6px; padding: 2px 0; border-top: 1px dashed #efe0db; font-size: 12px; }
+  .med-tiempos li em { font-style: normal; color: #8a7768; font-size: 10.5px; }
+  .med-tiempos li b { white-space: nowrap; font-weight: 600; font-size: 11.5px; }
+  .med-tiempos li b.nd { color: #8a7768; font-weight: 500; }
+  #capa-medidor { pointer-events: none; }
+  #capa-medidor .med-under { fill: none; stroke: #ffffff; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+  #capa-medidor .med-ruta { fill: none; stroke: #c0392b; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: .95; }
+  #capa-medidor .med-recta { fill: none; stroke: #c0392b; stroke-width: 3; stroke-dasharray: 9 5; stroke-linecap: round; stroke-linejoin: round; }
+  #capa-medidor .med-live { stroke: #c0392b; stroke-width: 2; stroke-dasharray: 5 5; opacity: .75; }
+  #capa-medidor .med-nodo { fill: #c0392b; stroke: #ffffff; stroke-width: 2; }
+  #capa-medidor .med-tag { font-family: system-ui, "Segoe UI", Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #96281b; paint-order: stroke; stroke: #ffffff; stroke-width: 3; stroke-linejoin: round; }
+  #lienzo svg.midiendo { cursor: crosshair; }
+  #lienzo svg.midiendo.arrastrando { cursor: grabbing; }
+
+.mapa svg.midiendo {
+  cursor: crosshair;
+}
+
+.mapa svg.midiendo.arrastrando {
+  cursor: grabbing;
+}
+
+.chip-medir {
+  width: auto;
+  padding: 0 0.85rem;
+  font-size: 0.8rem;
+}
+
+.chip-medir.activo,
+.chip-medir.activo:hover {
+  background: #c0392b;
+  border-color: #96281b;
+  color: #fff;
+}
+
+.med-web {
+  position: fixed;
+  top: calc(max(0.85rem, env(safe-area-inset-top)) + 2.95rem);
+  right: max(0.85rem, env(safe-area-inset-right));
+  z-index: 6;
+  width: min(320px, calc(100vw - 1.7rem));
+  max-height: calc(100dvh - 7.4rem);
+  display: flex;
+  flex-direction: column;
+  background: rgba(251, 247, 239, 0.97);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(33, 27, 23, 0.18), 0 14px 32px rgba(33, 27, 23, 0.16);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.med-web[hidden] {
+  display: none;
+}
+
+.med-web-head {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.55rem 0.45rem 0.8rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.med-web-title {
+  flex: 1 1 auto;
+  font: 700 0.78rem/1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.med-web-btn {
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 700 0.95rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.med-web-btn:hover {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.med-web-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.med-web-cuerpo {
+  padding: 0.55rem 0.65rem 0.7rem;
+  overflow: auto;
+}
+
+.med-web-cuerpo[hidden] {
+  display: none;
+}
+
+.med-web .medidor {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+
+.med-web .med-box {
+  background: #fff9f7;
+}
+
+.med-web .botones {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 6px;
+}
+
+.med-web .botones button {
+  flex: 1 1 auto;
+  padding: 5px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: 600 0.78rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.med-web .botones button:hover {
+  background: var(--paper-deep);
+}
+
+.med-web .botones button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .med-web {
+    top: calc(max(0.85rem, env(safe-area-inset-top)) + 2.7rem);
+    max-height: calc(100dvh - 6.8rem);
+  }
+}
 </style>
 </head>
 <body>
 <div class="mapa" id="mapa">
 <svg id="mapa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1500" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="dd-titulo dd-desc">
 <title id="dd-titulo">Destino Dragón — Mapa del continente</title>
-<desc id="dd-desc">Mapa del continente de Destino Dragón (versión 1.0.0, 31/12/2026): Tierras Desterradas al centro, Zagfar al norte, Linier al este, Sycari al sur y Faerwin al oeste.</desc>
+<desc id="dd-desc">Mapa del continente de Destino Dragón (versión 1.1.0, 31/12/2026): Tierras Desterradas al centro, Zagfar al norte, Linier al este, Sycari al sur y Faerwin al oeste.</desc>
 <defs>
 <style>
 .dd-title{font-size:30px;font-weight:700;fill:#2b3a46;letter-spacing:1px}
@@ -759,7 +927,7 @@ body {
 <g id="capa-leyenda">
 <g class="dd-panel">
 <text x="40" y="62" class="dd-title" text-anchor="start">Destino Dragón</text>
-<text x="40" y="86" class="dd-sub" text-anchor="start">Mapa del continente · versión 1.0.0 (31/12/2026)</text>
+<text x="40" y="86" class="dd-sub" text-anchor="start">Mapa del continente · versión 1.1.0 (31/12/2026)</text>
 <rect x="26" y="1000" width="380" height="478" rx="10" fill="#fbf9f2" fill-opacity="0.94" stroke="#8a8474" stroke-width="1.5"/>
 <text x="44" y="1028" class="dd-leg-title" text-anchor="start">Leyenda</text>
 <text x="44" y="1052" class="dd-leg-sec" text-anchor="start">Clanes de Sycari</text>
@@ -876,17 +1044,321 @@ body {
   <span class="zoom-nivel" id="nivel-zoom" aria-live="off">100 %</span>
   <button type="button" class="chip chip-btn" id="btn-zoom-in" title="Acercar" aria-label="Acercar">+</button>
   <button type="button" class="chip chip-btn chip-reset" id="btn-zoom-reset" title="Ver todo el mapa" aria-label="Ver todo el mapa">Ver todo</button>
+  <button type="button" class="chip chip-medir" id="btn-medir" aria-pressed="false" title="Medir distancias por caminos o en línea recta (D-M91)">Medir</button>
 </div>
 
-<p class="version">Mapa del continente · v1.0.0 · 31 de diciembre de 2026</p>
+<div class="med-web" id="med-web" hidden>
+  <div class="med-web-head">
+    <span class="med-web-title">Medir distancias</span>
+    <button type="button" class="med-web-btn" id="med-web-plegar" aria-expanded="true" aria-label="Plegar o desplegar el panel de medición" title="Plegar / desplegar">▾</button>
+    <button type="button" class="med-web-btn" id="med-web-cerrar" aria-label="Cerrar la medición" title="Cerrar la medición">×</button>
+  </div>
+  <div class="med-web-cuerpo" id="med-web-cuerpo">
+    <div class="medidor">
+      <div class="botones">
+        <button type="button" id="btn-medir-limpiar" title="Borrar la medición (Esc)">Limpiar</button>
+      </div>
+      <div class="med-modos" id="med-modos">
+        <label><input type="radio" name="medir-modo" value="caminos" checked> Por caminos</label>
+        <label><input type="radio" name="medir-modo" value="recta"> Línea recta</label>
+      </div>
+      <p class="med-ayuda" id="med-ayuda"></p>
+      <div id="med-res" hidden></div>
+    </div>
+  </div>
+</div>
+
+<p class="version">Mapa del continente · v1.1.0 · 31 de diciembre de 2026</p>
 
 <noscript><p class="aviso">Sin JavaScript el mapa se ve completo, pero no se puede acercar ni mover.</p></noscript>
 
 <script>
+var DD_MEDIDOR = {"medios":[{"id":"pie","nombre":"A pie","unidad":"dia","valor":25,"nota":"","restriccion":null},{"id":"bueyes","nombre":"Carreta (bueyes)","unidad":"dia","valor":15,"nota":"","restriccion":null},{"id":"mulas","nombre":"Carreta (mulas)","unidad":"dia","valor":25,"nota":"","restriccion":null},{"id":"caballo","nombre":"A caballo","unidad":"dia","valor":40,"nota":"","restriccion":null},{"id":"posta","nombre":"Carruaje de posta","unidad":"dia","valor":60,"nota":"","restriccion":null},{"id":"tren","nombre":"Tren a vapor","unidad":"hora","valor":30,"nota":"solo vías","restriccion":"vias"},{"id":"barco","nombre":"Barco (vela cabotaje)","unidad":"dia","valor":80,"nota":"solo agua","restriccion":"agua"}],"escala":0.5,"grafo":{"nodos":{"Rocaferro":{"x":784,"y":989,"nombre":"Rocaferro"},"Telluris":{"x":965,"y":1010,"nombre":"Telluris"},"Olivar":{"x":1120,"y":998,"nombre":"Olivar"},"Vientosur":{"x":1190,"y":1120,"nombre":"Vientosur"},"Montefragua":{"x":1040,"y":1105,"nombre":"Montefragua"},"Espigalta":{"x":1300,"y":1235,"nombre":"Espigalta"},"Caelis":{"x":1385,"y":1075,"nombre":"Caelis"},"GATE_S":{"x":1426.7,"y":1022.9,"nombre":"Puerta sur"},"Solaris":{"x":900,"y":1112,"nombre":"Solaris"},"Termaviva":{"x":878,"y":1238,"nombre":"Termaviva"},"La Torre":{"x":960,"y":1200,"nombre":"La Torre"},"Montegema":{"x":1086,"y":1240,"nombre":"Montegema"},"Ciudad Real":{"x":995,"y":1345,"nombre":"la Ciudad Real"},"Silvaris":{"x":625,"y":1060,"nombre":"Silvaris"},"Dulcemar":{"x":785,"y":1140,"nombre":"Dulcemar"},"Marealta":{"x":555,"y":1245,"nombre":"Marealta"},"Escamar":{"x":755,"y":1265,"nombre":"Escamar"},"GATE_N":{"x":1394.5,"y":559.27,"nombre":"Puerta norte"},"N1":{"x":1520,"y":585,"nombre":"Constancia (N1)"},"S5":{"x":1496,"y":956,"nombre":"Providencia (S5)"},"N2":{"x":1662,"y":590,"nombre":"Magisterio (N2)"},"N4":{"x":1608,"y":708,"nombre":"Plenilunio (N4)"},"N3":{"x":1778,"y":670,"nombre":"Rigor (N3)"},"S1":{"x":1620,"y":797,"nombre":"Albor (S1)"},"S3":{"x":1566,"y":903,"nombre":"Hermandad (S3)"},"S4":{"x":1702,"y":892,"nombre":"Comunión (S4)"},"S2":{"x":1782,"y":792,"nombre":"Concordia (S2)"},"Real":{"x":1890,"y":740,"nombre":"Isla Real"},"Huesera":{"x":1338,"y":570,"nombre":"Huesera","zagfar":true},"Muela":{"x":1392,"y":462,"nombre":"Muela","zagfar":true},"Filón":{"x":675,"y":305,"nombre":"Filón","zagfar":true},"Barda Hierro":{"x":760,"y":250,"nombre":"Barda Hierro","zagfar":true},"Hierro Viejo":{"x":850,"y":210,"nombre":"Hierro Viejo","zagfar":true},"Pedernal":{"x":945,"y":188,"nombre":"Pedernal","zagfar":true},"Cornisa":{"x":1050,"y":195,"nombre":"Cornisa","zagfar":true},"Falla":{"x":1350,"y":320,"nombre":"Falla","zagfar":true},"Ollaviva":{"x":540,"y":440,"nombre":"Ollaviva","zagfar":true},"Quebrada Fiera":{"x":625,"y":385,"nombre":"Quebrada Fiera","zagfar":true},"Ojo de Agua":{"x":605,"y":500,"nombre":"Ojo de Agua","zagfar":true},"Cañadón Tambor":{"x":680,"y":525,"nombre":"Cañadón Tambor","zagfar":true},"Risco Cuerno":{"x":736,"y":580,"nombre":"Risco Cuerno","zagfar":true},"Marca":{"x":800,"y":470,"nombre":"Marca","zagfar":true},"Aguada Colmillo":{"x":845,"y":535,"nombre":"Aguada Colmillo","zagfar":true},"Aguada Chica":{"x":925,"y":515,"nombre":"Aguada Chica","zagfar":true},"Cauce Seco":{"x":1010,"y":508,"nombre":"Cauce Seco","zagfar":true},"Cenizal":{"x":1095,"y":524,"nombre":"Cenizal","zagfar":true},"Grieta":{"x":1195,"y":548,"nombre":"Grieta","zagfar":true},"Mallín Rayo":{"x":730,"y":420,"nombre":"Mallín Rayo","zagfar":true},"Jagüel":{"x":830,"y":370,"nombre":"Jagüel","zagfar":true},"Lapidario":{"x":1484,"y":402,"nombre":"Lapidario","zagfar":true},"Salina Cráneo":{"x":1268,"y":521,"nombre":"Salina Cráneo","zagfar":true},"Tambo":{"x":1172,"y":474,"nombre":"Tambo","zagfar":true}},"aristas":[{"a":"Rocaferro","b":"Telluris","px":186.62,"tipo":"camino","i":0},{"a":"Telluris","b":"Olivar","px":156.29,"tipo":"camino","i":1},{"a":"Olivar","b":"Vientosur","px":141.96,"tipo":"camino","i":2},{"a":"Vientosur","b":"Montefragua","px":150.75,"tipo":"camino","i":3},{"a":"Vientosur","b":"Espigalta","px":160.92,"tipo":"camino","i":4},{"a":"Vientosur","b":"Caelis","px":200.93,"tipo":"camino","i":5},{"a":"Caelis","b":"GATE_S","px":68.82,"tipo":"camino","i":6},{"a":"Solaris","b":"Montefragua","px":143.01,"tipo":"camino","i":7},{"a":"Solaris","b":"Termaviva","px":127.91,"tipo":"camino","i":8},{"a":"Termaviva","b":"La Torre","px":130.68,"tipo":"camino","i":9},{"a":"La Torre","b":"Montegema","px":164.16,"tipo":"camino","i":10},{"a":"Montegema","b":"Montefragua","px":142.62,"tipo":"camino","i":11},{"a":"La Torre","b":"Ciudad Real","px":149.81,"tipo":"camino","i":12},{"a":"Termaviva","b":"Ciudad Real","px":160.69,"tipo":"camino","i":13},{"a":"Montegema","b":"Ciudad Real","px":139.95,"tipo":"camino","i":14},{"a":"Silvaris","b":"Dulcemar","px":184.67,"tipo":"camino","i":15},{"a":"Silvaris","b":"Marealta","px":204.74,"tipo":"camino","i":16},{"a":"Marealta","b":"Escamar","px":234.66,"tipo":"camino","i":17},{"a":"Dulcemar","b":"Solaris","px":119.01,"tipo":"camino","i":18},{"a":"Escamar","b":"Termaviva","px":128.66,"tipo":"camino","i":19},{"a":"Dulcemar","b":"Escamar","px":142.89,"tipo":"camino","i":20},{"a":"Solaris","b":"La Torre","px":107.61,"tipo":"camino","i":21},{"a":"Montefragua","b":"La Torre","px":128.62,"tipo":"camino","i":22},{"a":"Montegema","b":"Vientosur","px":158.94,"tipo":"camino","i":23},{"a":"Espigalta","b":"Caelis","px":181.53,"tipo":"camino","i":24},{"a":"GATE_N","b":"N1","px":129.02,"tipo":"puente","vias":true,"i":0},{"a":"GATE_S","b":"S5","px":98.66,"tipo":"puente","vias":true,"i":1},{"a":"N1","b":"N2","px":142.55,"tipo":"puente","vias":true,"i":2},{"a":"N1","b":"N4","px":151.98,"tipo":"puente","vias":true,"i":3},{"a":"N2","b":"N3","px":147.07,"tipo":"puente","vias":true,"i":4},{"a":"N2","b":"N4","px":130.94,"tipo":"puente","vias":true,"i":5},{"a":"N4","b":"S1","px":90.1,"tipo":"puente","vias":true,"i":6},{"a":"S1","b":"S3","px":120.23,"tipo":"puente","vias":true,"i":7},{"a":"S3","b":"S5","px":88,"tipo":"puente","vias":true,"i":8},{"a":"S1","b":"S4","px":127.97,"tipo":"puente","vias":true,"i":9},{"a":"S4","b":"S2","px":131.85,"tipo":"puente","vias":true,"i":10},{"a":"S3","b":"S4","px":136.57,"tipo":"puente","vias":true,"i":11},{"a":"N3","b":"Real","px":135.8,"tipo":"puente","vias":true,"i":12},{"a":"S2","b":"Real","px":121.82,"tipo":"puente","vias":true,"i":13},{"a":"N4","b":"N3","px":174.34,"tipo":"puente","vias":true,"i":14},{"a":"S1","b":"S2","px":162.16,"tipo":"puente","vias":true,"i":15},{"a":"N3","b":"S2","px":122.07,"tipo":"puente","vias":true,"i":16}]}};
 (function () {
   // ---- zoom y pan por viewBox del SVG inline (sin librerías) ----
   var svg = document.getElementById('mapa-svg');
   if (!svg) return;
+
+// ================= MEDIDOR DE DISTANCIAS (D-M91 + D-M92) =================
+  // Datos: medios de transporte (config), escala (km/px) y grafo de la red (nodos = ciudades/puertas/islas; aristas = caminos y puentes).
+  var MED = DD_MEDIDOR;
+  var MED_RADIO = 45;                       // px de mapa: radio de snap al nodo de la red
+  var nodoIds = Object.keys(MED.grafo.nodos);
+  var ady = {};
+  nodoIds.forEach(function (id) { ady[id] = []; });
+  MED.grafo.aristas.forEach(function (e, k) { ady[e.a].push({ to: e.b, w: e.px, k: k }); ady[e.b].push({ to: e.a, w: e.px, k: k }); });
+
+  function dijkstra(a, b) {
+    if (a === b) return null;
+    var D = {}, prev = {}, done = {};
+    nodoIds.forEach(function (id) { D[id] = Infinity; });
+    D[a] = 0;
+    while (true) {
+      var u = null, mejor = Infinity;
+      for (var i = 0; i < nodoIds.length; i++) { var id = nodoIds[i]; if (!done[id] && D[id] < mejor) { mejor = D[id]; u = id; } }
+      if (u === null || u === b) break;
+      done[u] = true;
+      for (var j = 0; j < ady[u].length; j++) { var ar = ady[u][j]; if (D[u] + ar.w < D[ar.to]) { D[ar.to] = D[u] + ar.w; prev[ar.to] = { from: u, k: ar.k }; } }
+    }
+    if (D[b] === Infinity) return null;
+    var nodos = [b], ks = [], cur = b;
+    while (cur !== a && prev[cur]) { ks.unshift(prev[cur].k); cur = prev[cur].from; nodos.unshift(cur); }
+    return { dist: D[b], nodos: nodos, ks: ks };
+  }
+  function nodoMasCerca(p) {
+    var best = null, bd = Infinity;
+    for (var i = 0; i < nodoIds.length; i++) { var n = MED.grafo.nodos[nodoIds[i]]; var d = Math.hypot(n.x - p[0], n.y - p[1]); if (d < bd) { bd = d; best = nodoIds[i]; } }
+    return { id: best, d: bd };
+  }
+  function aUsuario(clientX, clientY) {
+    try {
+      var pt = svg.createSVGPoint(); pt.x = clientX; pt.y = clientY;
+      var m = svg.getScreenCTM(); if (!m) return null;
+      var u = pt.matrixTransform(m.inverse());
+      return [u.x, u.y];
+    } catch (err) { return null; }
+  }
+  function coma(v, dec) { return v.toFixed(dec).replace('.', ','); }
+  // tiempo de un medio para los km dados: dias con 1 decimal o "X día(s) y H h"; horas/minutos para tramos cortos y para el tren.
+  function fmtTiempo(km, m) {
+    var t = km / m.valor;
+    if (m.unidad === 'hora') {
+      var mins = Math.round(t * 60), H = Math.floor(mins / 60), M = mins % 60;
+      if (M >= 58) { H += 1; M = 0; }   // redondeo de cortesía: 7 h 58 min -> 8 h
+      if (H >= 24) { var d = Math.floor(H / 24), hh = H % 24; return d + ' día' + (d === 1 ? '' : 's') + (hh ? ' y ' + hh + ' h' : ''); }
+      if (H === 0) return M + ' min';
+      return H + ' h' + (M ? ' ' + M + ' min' : '');
+    }
+    if (t >= 2) return coma(t, 1) + ' días';
+    var min2 = Math.round(t * 24 * 60), H2 = Math.floor(min2 / 60), M2 = min2 % 60;
+    if (t >= 1) { var r = min2 - 1440, h2 = Math.floor(r / 60), m2 = r % 60; return '1 día' + (h2 ? ' y ' + h2 + ' h' : (m2 ? ' y ' + m2 + ' min' : '')); }
+    if (H2 === 0) return M2 + ' min';
+    return H2 + ' h' + (M2 ? ' ' + M2 + ' min' : '');
+  }
+  // Restricciones por medio: un medio restringido se calcula solo si TODAS las aristas de la ruta calzan.
+  //  'vias' (tren): aristas con vias: true (los 17 puentes de Linier; los caminos de tierra no tienen vías) -> ruta 100 % delta.
+  //  'agua' (barco): aristas de tipo 'puente' (cualquier ruta del delta o de puertas a islas).
+  // En línea recta no hay trazado dibujado: los medios con restricción quedan "n/d en línea recta".
+  function aplicaMedio(m, ruta) {
+    if (!m.restriccion) return true;
+    if (!ruta || !ruta.ks.length) return false;
+    for (var i = 0; i < ruta.ks.length; i++) {
+      var e = MED.grafo.aristas[ruta.ks[i]];
+      if (m.restriccion === 'agua' ? e.tipo !== 'puente' : !e.vias) return false;
+    }
+    return true;
+  }
+  function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  var svgNS = 'http://www.w3.org/2000/svg';
+  var capaMed = document.createElementNS(svgNS, 'g');
+  capaMed.setAttribute('id', 'capa-medidor');
+  svg.appendChild(capaMed);
+  var medLiveEl = document.createElementNS(svgNS, 'line');
+  medLiveEl.setAttribute('class', 'med-live');
+  medLiveEl.setAttribute('x1', 0); medLiveEl.setAttribute('y1', 0); medLiveEl.setAttribute('x2', 0); medLiveEl.setAttribute('y2', 0);
+  capaMed.appendChild(medLiveEl);
+  var caminosEls = svg.querySelectorAll('#capa-rutas .dd-camino');
+  var puentesEls = svg.querySelectorAll('#capa-rutas .dd-puente');
+  function svgEl(tag, attrs) { var el = document.createElementNS(svgNS, tag); for (var k in attrs) el.setAttribute(k, attrs[k]); return el; }
+  function etiqueta(x, y, txt, anchor) { var t = svgEl('text', { x: x + 8, y: y - 7, class: 'med-tag' }); if (anchor === 'end') { t.setAttribute('x', x - 8); t.setAttribute('y', y - 7); t.setAttribute('text-anchor', 'end'); } t.textContent = txt; return t; }
+  function limpiarCapa() {
+    while (capaMed.firstChild) capaMed.removeChild(capaMed.firstChild);
+    capaMed.appendChild(medLiveEl);
+    medLiveEl.setAttribute('x2', medLiveEl.getAttribute('x1')); medLiveEl.setAttribute('y2', medLiveEl.getAttribute('y1'));
+  }
+
+  var medOn = false, medModo = 'caminos';
+  var medCaminos = null;        // { a, b, ruta }
+  var medRecta = [];            // [ [x, y], ... ] en coords de mapa
+  var medRectaFinal = false;
+  var medAviso = '';
+  var medUltClic = 0, medUltPos = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var medBtn = $('btn-medir'), medLimpiarBtn = $('btn-medir-limpiar'), medModos = $('med-modos'), medAyuda = $('med-ayuda'), medRes = $('med-res');
+  var medRadios = Array.prototype.slice.call(document.querySelectorAll('input[name="medir-modo"]'));
+  function medActivo() { return medOn; }
+
+  function medPintaAyuda() {
+    if (!medOn) { medAyuda.hidden = true; medAyuda.textContent = ''; return; }
+    medAyuda.hidden = false;
+    medAyuda.textContent = medModo === 'caminos'
+      ? 'Clic sobre una ciudad (de las cuatro naciones), puerta o isla de la red (radio 45 px): 1.º desde, 2.º hasta. La ruta sigue los caminos y puentes dibujados; si no hay camino (p. ej. Zagfar), se mide en línea recta. Esc o «Limpiar» borra la medición.'
+      : 'Clic agrega un vértice (se ve la línea en curso); doble clic o Enter termina. Esc o «Limpiar» borra la medición.';
+  }
+  function medLimpiar() {
+    medCaminos = null; medRecta = []; medRectaFinal = false; medAviso = '';
+    medUltClic = 0; medUltPos = null;
+    limpiarCapa(); renderRes();
+  }
+  function dibujarMarcador(idNodo, txt, anchor) {
+    var nd = MED.grafo.nodos[idNodo];
+    capaMed.appendChild(svgEl('circle', { class: 'med-nodo', cx: nd.x, cy: nd.y, r: 5.5 }));
+    capaMed.appendChild(etiqueta(nd.x, nd.y, txt, anchor));
+  }
+  function dibujarRuta(r) {
+    limpiarCapa();
+    for (var i = 0; i < r.ks.length; i++) {
+      var e = MED.grafo.aristas[r.ks[i]];
+      var base = e.tipo === 'camino' ? caminosEls[e.i] : (puentesEls[e.i] ? puentesEls[e.i].querySelector('path') : null);
+      if (!base) continue;
+      var u = base.cloneNode(false), v = base.cloneNode(false);
+      u.setAttribute('class', 'med-under'); v.setAttribute('class', 'med-ruta');
+      capaMed.appendChild(u); capaMed.appendChild(v);
+    }
+    dibujarMarcador(medCaminos.a, 'A');
+    if (medCaminos.b) dibujarMarcador(medCaminos.b, 'B', 'end');
+  }
+  // Fallback sin ruta: marcadores A y B unidos por una línea punteada roja directa (como la recta de 1 tramo).
+  function dibujarFallback(a, b) {
+    limpiarCapa();
+    var na = MED.grafo.nodos[a], nb = MED.grafo.nodos[b];
+    capaMed.appendChild(svgEl('polyline', { class: 'med-recta', points: na.x.toFixed(1) + ',' + na.y.toFixed(1) + ' ' + nb.x.toFixed(1) + ',' + nb.y.toFixed(1) }));
+    dibujarMarcador(a, 'A');
+    dibujarMarcador(b, 'B', 'end');
+  }
+  function dibujarRecta() {
+    limpiarCapa();
+    medRectaFinal = medRectaFinal && medRecta.length >= 2;
+    if (!medRecta.length) return;
+    if (medRecta.length > 1) capaMed.appendChild(svgEl('polyline', { class: 'med-recta', points: medRecta.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') }));
+    medRecta.forEach(function (p, i) {
+      capaMed.appendChild(svgEl('circle', { class: 'med-nodo', cx: p[0], cy: p[1], r: (i === 0 || i === medRecta.length - 1) ? 4.4 : 3.2 }));
+    });
+    var nA = nodoMasCerca(medRecta[0]), nB = nodoMasCerca(medRecta[medRecta.length - 1]);
+    if (nA.d <= MED_RADIO) capaMed.appendChild(etiqueta(medRecta[0][0], medRecta[0][1], '≈ ' + MED.grafo.nodos[nA.id].nombre, 'start'));
+    if (medRecta.length > 1 && nB.d <= MED_RADIO) capaMed.appendChild(etiqueta(medRecta[medRecta.length - 1][0], medRecta[medRecta.length - 1][1], '≈ ' + MED.grafo.nodos[nB.id].nombre, 'end'));
+  }
+  function tablaTiempos(km, ruta) {
+    var s = '<ul class="med-tiempos">';
+    MED.medios.forEach(function (m) {
+      var aplica = aplicaMedio(m, ruta);
+      s += '<li><span>' + escHtml(m.nombre) + (m.nota ? ' <em>(' + escHtml(m.nota) + ')</em>' : '') + '</span>' +
+        '<b' + (aplica ? '' : ' class="nd"') + '>' + (aplica ? fmtTiempo(km, m) : (ruta ? 'n/d en esta ruta' : 'n/d en línea recta')) + '</b></li>';
+    });
+    return s + '</ul>';
+  }
+  function renderRes() {
+    var html = '';
+    if (medModo === 'caminos') {
+      if (medAviso) {
+        html = '<div class="med-box"><p class="med-titulo">Por caminos</p><p class="med-aviso">' + escHtml(medAviso) + '</p></div>';
+      } else if (medCaminos && medCaminos.ruta) {
+        var r = medCaminos.ruta, km = r.dist * MED.escala;
+        var nombres = r.nodos.map(function (id) { return MED.grafo.nodos[id].nombre; }).join(' → ');
+        html = '<div class="med-box"><p class="med-titulo">Por caminos</p><p class="med-ruta">' + escHtml(nombres) + '</p><p class="med-km">' + coma(km, 1) + ' km</p>' + tablaTiempos(km, r) + '</div>';
+      } else if (medCaminos && medCaminos.fallback) {
+        // Fallback: no hay camino dibujado entre los dos nodos -> distancia en línea recta, con nota visible.
+        var fa = MED.grafo.nodos[medCaminos.a], fb = MED.grafo.nodos[medCaminos.b];
+        var kmF = Math.hypot(fb.x - fa.x, fb.y - fa.y) * MED.escala;
+        var nota = 'sin caminos dibujados entre estos puntos — distancia en línea recta' + (fa.zagfar && fb.zagfar ? ' (Zagfar aún no tiene caminos dibujados)' : '');
+        html = '<div class="med-box"><p class="med-titulo">Por caminos</p><p class="med-ruta">≈ ' + escHtml(fa.nombre) + ' ↔ ' + escHtml(fb.nombre) + '</p><p class="med-km">' + coma(kmF, 1) + ' km</p>' + tablaTiempos(kmF, null) + '<p class="med-nota">' + escHtml(nota) + '</p></div>';
+      } else if (medCaminos) {
+        html = '<div class="med-box"><p class="med-titulo">Por caminos</p><p class="med-ruta">Desde <b>' + escHtml(MED.grafo.nodos[medCaminos.a].nombre) + '</b>. Clic en el punto de llegada.</p></div>';
+      }
+    } else {
+      if (medRecta.length >= 2) {
+        var tot = 0;
+        for (var i = 1; i < medRecta.length; i++) tot += Math.hypot(medRecta[i][0] - medRecta[i - 1][0], medRecta[i][1] - medRecta[i - 1][1]);
+        var km2 = tot * MED.escala;
+        var nA = nodoMasCerca(medRecta[0]), nB = nodoMasCerca(medRecta[medRecta.length - 1]);
+        var nomA = nA.d <= MED_RADIO ? MED.grafo.nodos[nA.id].nombre : 'punto libre';
+        var nomB = nB.d <= MED_RADIO ? MED.grafo.nodos[nB.id].nombre : 'punto libre';
+        var tit = (nomA === 'punto libre' && nomB === 'punto libre') ? 'Puntos libres (en línea recta)' : '≈ ' + nomA + ' ↔ ' + nomB + ' (en línea recta)';
+        html = '<div class="med-box"><p class="med-titulo">Línea recta</p><p class="med-ruta">' + escHtml(tit) + ' · ' + (medRecta.length - 1) + (medRecta.length - 1 === 1 ? ' tramo' : ' tramos') + '</p><p class="med-km">' + coma(km2, 1) + ' km</p>' + tablaTiempos(km2, null) + (medRectaFinal ? '' : '<p class="med-aviso">Doble clic o Enter para terminar; clic para sumar otro vértice.</p>') + '</div>';
+      } else if (medRecta.length === 1) {
+        html = '<div class="med-box"><p class="med-titulo">Línea recta</p><p class="med-ruta">Primer punto fijado. Clic para el siguiente vértice.</p></div>';
+      }
+    }
+    medRes.hidden = !html;
+    medRes.innerHTML = html;
+  }
+  function medAvisoLejos(nc, cliente) {
+    medAviso = 'Ese punto está a ' + Math.round(nc.d) + ' px del nodo más cercano (' + MED.grafo.nodos[nc.id].nombre + '). El modo «Por caminos» snapea a ciudades de las cuatro naciones, puertas e islas de la red (hasta ' + MED_RADIO + ' px del nodo); probá «Línea recta».';
+    renderRes();
+  }
+  function medClick(clientX, clientY) {
+    var p = aUsuario(clientX, clientY); if (!p) return;
+    var ahora = Date.now();
+    var doble = medUltPos && (ahora - medUltClic < 320) && Math.hypot(p[0] - medUltPos[0], p[1] - medUltPos[1]) < 6;
+    medUltClic = ahora; medUltPos = p;
+    if (medModo === 'caminos') {
+      var nc = nodoMasCerca(p);
+      if (nc.d > MED_RADIO) {
+        // si había una ruta terminada, el clic lejos la reemplaza por el aviso; si había un "desde" pendiente, se conserva
+        if (!medCaminos || medCaminos.b) { medCaminos = null; limpiarCapa(); }
+        medAvisoLejos(nc);
+        return;
+      }
+      medAviso = '';
+      if (!medCaminos || medCaminos.b) {
+        medCaminos = { a: nc.id, b: null, ruta: null, fallback: false };
+        limpiarCapa(); dibujarMarcador(medCaminos.a, 'A');
+      } else if (nc.id === medCaminos.a) {
+        if (!doble) { medAviso = 'No hay camino dibujado entre estos puntos (es el mismo nodo).'; renderRes(); }
+        return;
+      } else {
+        var r = dijkstra(medCaminos.a, nc.id);
+        medCaminos.b = nc.id;
+        if (r) {
+          medCaminos.ruta = r; medCaminos.fallback = false;
+          dibujarRuta(r);
+        } else {
+          // sin ruta (Zagfar ↔ cualquier cosa, o componentes separadas): fallback a la distancia en línea recta
+          medCaminos.ruta = null; medCaminos.fallback = true;
+          dibujarFallback(medCaminos.a, medCaminos.b);
+        }
+      }
+      renderRes();
+      return;
+    }
+    // ---- línea recta (multipunto) ----
+    if (doble) { medTerminar(); return; }
+    if (medRectaFinal) { medCaminos = null; medRecta = []; medRectaFinal = false; medAviso = ''; }
+    if (medRecta.length) {
+      var last = medRecta[medRecta.length - 1];
+      if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 1.2) return;   // clic repetido en el mismo punto
+    }
+    medRecta.push(p);
+    dibujarRecta(); renderRes();
+  }
+  function medTerminar() {
+    if (medModo !== 'recta') return;
+    if (medRecta.length >= 2 && !medRectaFinal) {
+      medRectaFinal = true;
+      dibujarRecta();
+      medLiveEl.setAttribute('x2', medLiveEl.getAttribute('x1')); medLiveEl.setAttribute('y2', medLiveEl.getAttribute('y1'));
+      renderRes();
+    }
+  }
+  function medLive(clientX, clientY) {
+    if (medModo !== 'recta' || !medRecta.length || medRectaFinal) return;
+    var p = aUsuario(clientX, clientY); if (!p) return;
+    var last = medRecta[medRecta.length - 1];
+    medLiveEl.setAttribute('x1', last[0].toFixed(1)); medLiveEl.setAttribute('y1', last[1].toFixed(1));
+    medLiveEl.setAttribute('x2', p[0].toFixed(1)); medLiveEl.setAttribute('y2', p[1].toFixed(1));
+  }
+  medBtn.addEventListener('click', function () {
+    medOn = !medOn;
+    medBtn.classList.toggle('activo', medOn);
+    medBtn.setAttribute('aria-pressed', medOn ? 'true' : 'false');
+    medModos.hidden = !medOn;
+    svg.classList.toggle('midiendo', medOn);
+    medLimpiar(); medPintaAyuda();
+  });
+  medLimpiarBtn.addEventListener('click', function () { medLimpiar(); });
+  medRadios.forEach(function (rb) {
+    rb.addEventListener('change', function () {
+      if (!rb.checked) return;
+      medModo = rb.value; medLimpiar(); medPintaAyuda();
+    });
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && medOn) { medLimpiar(); }
+    else if (e.key === 'Enter' && medOn) { medTerminar(); }
+  });
+  medPintaAyuda(); renderRes();
+
   var VB0 = { x: 0, y: 0, w: 2000, h: 1500 };
   var ZOOM_MIN = 0.5, ZOOM_MAX = 8;   // veces respecto de 1x (viewBox 2000x1500)
   var vb = { x: VB0.x, y: VB0.y, w: VB0.w, h: VB0.h };
@@ -931,7 +1403,7 @@ body {
   document.getElementById('btn-zoom-in').addEventListener('click', function () { var c = centro(); zoomEn(1.25, c[0], c[1]); });
   document.getElementById('btn-zoom-out').addEventListener('click', function () { var c = centro(); zoomEn(1 / 1.25, c[0], c[1]); });
   document.getElementById('btn-zoom-reset').addEventListener('click', verTodo);
-  svg.addEventListener('dblclick', function (e) { zoomEn(1.6, e.clientX, e.clientY); });
+  svg.addEventListener('dblclick', function (e) { if (medActivo()) return; zoomEn(1.6, e.clientX, e.clientY); });
   window.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === '+' || e.key === '=') { var c = centro(); zoomEn(1.25, c[0], c[1]); e.preventDefault(); }
@@ -956,6 +1428,7 @@ body {
     var sy = r.height ? clamp((my - r.top) / r.height, 0, 1) : 0.5;
     pinch = { d: d, px: vb.x + sx * vb.w, py: vb.y + sy * vb.h };
   }
+  var UMBRAL_ARRASTRE = 4;   // px de pantalla: por debajo es clic (en modo medir), no arrastre
   svg.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     var id = String(e.pointerId);
@@ -963,8 +1436,8 @@ body {
     nPtrs = ids().length;
     try { svg.setPointerCapture(e.pointerId); } catch (err) {}
     if (nPtrs === 1) {
-      pan = { id: id, x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y };
-      svg.classList.add('arrastrando');
+      pan = { id: id, x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y, movido: !medActivo() };
+      if (pan.movido) svg.classList.add('arrastrando');
     } else {
       pan = null;
       svg.classList.remove('arrastrando');
@@ -974,7 +1447,7 @@ body {
   });
   svg.addEventListener('pointermove', function (e) {
     var id = String(e.pointerId);
-    if (!ptrs[id]) return;
+    if (!ptrs[id]) { if (medActivo()) medLive(e.clientX, e.clientY); return; }
     ptrs[id] = { x: e.clientX, y: e.clientY };
     var r = svg.getBoundingClientRect();
     if (!r.width || !r.height) return;
@@ -994,6 +1467,10 @@ body {
       return;
     }
     if (pan && id === pan.id) {
+      if (!pan.movido) {
+        if (Math.hypot(e.clientX - pan.x, e.clientY - pan.y) < UMBRAL_ARRASTRE) return;
+        pan.movido = true; svg.classList.add('arrastrando');
+      }
       vb.x = pan.vx - (e.clientX - pan.x) / r.width * vb.w;
       vb.y = pan.vy - (e.clientY - pan.y) / r.height * vb.h;
       limitar(); aplicarVB();
@@ -1002,6 +1479,7 @@ body {
   function soltar(e) {
     var id = String(e.pointerId);
     if (!ptrs[id]) return;
+    var eraClic = pan && pan.id === id && !pan.movido && e && e.type === 'pointerup';
     delete ptrs[id];
     try { svg.releasePointerCapture(e.pointerId); } catch (err) {}
     nPtrs = ids().length;
@@ -1009,11 +1487,12 @@ body {
       // queda un dedo: sigue como paneo
       pinch = null;
       var rem = ids()[0], q = ptrs[rem];
-      pan = { id: rem, x: q.x, y: q.y, vx: vb.x, vy: vb.y };
+      pan = { id: rem, x: q.x, y: q.y, vx: vb.x, vy: vb.y, movido: true };
       svg.classList.add('arrastrando');
     } else if (nPtrs === 0) {
       pinch = null; pan = null;
       svg.classList.remove('arrastrando');
+      if (eraClic && medActivo() && e) medClick(e.clientX, e.clientY);
     } else {
       iniciarPinch();
     }
@@ -1024,6 +1503,33 @@ body {
     ptrs = {}; nPtrs = 0; pinch = null; pan = null;
     svg.classList.remove('arrastrando');
   });
+
+  // ---- chrome web del medidor (D-M93): chip «Medir» + mini-panel plegable ----
+  var medWeb = document.getElementById('med-web');
+  var medWebCuerpo = document.getElementById('med-web-cuerpo');
+  var medWebPlegar = document.getElementById('med-web-plegar');
+  var medWebCerrar = document.getElementById('med-web-cerrar');
+  var chipMedir = document.getElementById('btn-medir');
+  if (chipMedir) {
+    chipMedir.addEventListener('click', function () {
+      if (!medWeb) return;
+      medWeb.hidden = !medActivo();
+      if (!medWeb.hidden) {
+        medWebCuerpo.hidden = false;
+        medWebPlegar.textContent = '▾';
+        medWebPlegar.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+  if (medWebPlegar) {
+    medWebPlegar.addEventListener('click', function () {
+      var plegado = !medWebCuerpo.hidden;
+      medWebCuerpo.hidden = plegado;
+      medWebPlegar.textContent = plegado ? '▸' : '▾';
+      medWebPlegar.setAttribute('aria-expanded', plegado ? 'false' : 'true');
+    });
+  }
+  if (medWebCerrar) medWebCerrar.addEventListener('click', function () { if (medActivo() && chipMedir) chipMedir.click(); });
   aplicarVB();
 })();
 </script>
