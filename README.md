@@ -2,7 +2,7 @@
 
 Sitio estático con los manuales públicos de **Destino Dragón**, un juego de rol de fantasía heroica.
 
-Versiones actuales: Lore y Razas **1.1.0** (29/12/2026); Manual de Reglas **1.0.0** (27/12/2026); Mapa del continente **1.1.0** (31/12/2026).
+Versiones actuales: Lore y Razas **1.1.0** (29/12/2026); Manual de Reglas **1.0.0** (27/12/2026); Mapa del continente **1.2.0** (31/12/2026).
 
 ## Contenido
 
@@ -10,12 +10,12 @@ Versiones actuales: Lore y Razas **1.1.0** (29/12/2026); Manual de Reglas **1.0.
 - `lore.html` — Manual de Lore: compendio del mundo conocido.
 - `razas.html` — Manual de Razas: las nueve razas jugables.
 - `reglas.html` — Manual de Reglas: el sistema de juego.
-- `mapa.html` — Mapa del continente: lámina interactiva de pantalla completa (zoom, paneo, pinch y medidor de distancias).
+- `mapa.html` — Mapa del continente: lámina interactiva de pantalla completa (zoom, paneo, pinch y medidor de distancias con velocidades y tren teórico).
 - `.nojekyll` — evita el procesamiento de Jekyll al publicar en GitHub Pages.
 
 Cada manual es un documento HTML autocontenido: lleva el CSS incrustado y su propio índice, sin recursos externos ni scripts.
 
-`mapa.html` es la excepción documentada a «sin scripts»: también es un HTML autocontenido (CSS, JavaScript y SVG inline, sin recursos externos), pero lleva el script que mueve el mapa y mide distancias (rueda, botones, paneo, pinch y el medidor por caminos o en línea recta, con panel plegable). Se regenera con `node Mapa/arma_mapa_web.cjs` desde el repositorio DestinoDragon.
+`mapa.html` es la excepción documentada a «sin scripts»: también es un HTML autocontenido (CSS, JavaScript y SVG inline, sin recursos externos), pero lleva el script que mueve el mapa y mide distancias (rueda, botones, paneo, pinch y el medidor por caminos o en línea recta, con velocidades, tren teórico y panel plegable). Se regenera con `node Mapa/arma_mapa_web.cjs` desde el repositorio DestinoDragon.
 
 ## Verlo en local
 

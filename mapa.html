@@ -281,7 +281,9 @@ body {
   .med-tiempos { list-style: none; margin: 0; padding: 0; }
   .med-tiempos li { display: flex; justify-content: space-between; gap: 6px; padding: 2px 0; border-top: 1px dashed #efe0db; font-size: 12px; }
   .med-tiempos li em { font-style: normal; color: #8a7768; font-size: 10.5px; }
-  .med-tiempos li b { white-space: nowrap; font-weight: 600; font-size: 11.5px; }
+  .med-tiempos li b { white-space: normal; text-align: right; font-weight: 600; font-size: 11.5px; }
+  .med-daga { font-style: normal; font-weight: 500; font-size: 10.5px; color: #8a4f3e; white-space: nowrap; }
+  .med-box .med-pie { margin: 6px 0 0; font-size: 11.5px; color: #6f5d52; line-height: 1.35; }
   .med-tiempos li b.nd { color: #8a7768; font-weight: 500; }
   #capa-medidor { pointer-events: none; }
   #capa-medidor .med-under { fill: none; stroke: #ffffff; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
@@ -431,7 +433,7 @@ body {
 <div class="mapa" id="mapa">
 <svg id="mapa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1500" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="dd-titulo dd-desc">
 <title id="dd-titulo">Destino Dragón — Mapa del continente</title>
-<desc id="dd-desc">Mapa del continente de Destino Dragón (versión 1.1.0, 31/12/2026): Tierras Desterradas al centro, Zagfar al norte, Linier al este, Sycari al sur y Faerwin al oeste.</desc>
+<desc id="dd-desc">Mapa del continente de Destino Dragón (versión 1.2.0, 31/12/2026): Tierras Desterradas al centro, Zagfar al norte, Linier al este, Sycari al sur y Faerwin al oeste.</desc>
 <defs>
 <style>
 .dd-title{font-size:30px;font-weight:700;fill:#2b3a46;letter-spacing:1px}
@@ -927,7 +929,7 @@ body {
 <g id="capa-leyenda">
 <g class="dd-panel">
 <text x="40" y="62" class="dd-title" text-anchor="start">Destino Dragón</text>
-<text x="40" y="86" class="dd-sub" text-anchor="start">Mapa del continente · versión 1.1.0 (31/12/2026)</text>
+<text x="40" y="86" class="dd-sub" text-anchor="start">Mapa del continente · versión 1.2.0 (31/12/2026)</text>
 <rect x="26" y="1000" width="380" height="478" rx="10" fill="#fbf9f2" fill-opacity="0.94" stroke="#8a8474" stroke-width="1.5"/>
 <text x="44" y="1028" class="dd-leg-title" text-anchor="start">Leyenda</text>
 <text x="44" y="1052" class="dd-leg-sec" text-anchor="start">Clanes de Sycari</text>
@@ -1068,7 +1070,7 @@ body {
   </div>
 </div>
 
-<p class="version">Mapa del continente · v1.1.0 · 31 de diciembre de 2026</p>
+<p class="version">Mapa del continente · v1.2.0 · 31 de diciembre de 2026</p>
 
 <noscript><p class="aviso">Sin JavaScript el mapa se ve completo, pero no se puede acercar ni mover.</p></noscript>
 
@@ -1119,33 +1121,48 @@ var DD_MEDIDOR = {"medios":[{"id":"pie","nombre":"A pie","unidad":"dia","valor":
     } catch (err) { return null; }
   }
   function coma(v, dec) { return v.toFixed(dec).replace('.', ','); }
-  // tiempo de un medio para los km dados: dias con 1 decimal o "X día(s) y H h"; horas/minutos para tramos cortos y para el tren.
+  // tiempo de un medio para los km dados:
+  //  - días: 1 decimal (o "X d Y h" exacto si el redondeo daría un entero y el viaje pasa de 3 días; p. ej. 5,976 d -> 5 d 23 h);
+  //    "1 día y H h" entre 1 y 2 días; horas/minutos por debajo de 1 día.
+  //  - tren (horas): minutos redondeados; nunca se muestra "59 min" (queda en 58) y a menos de 1½ min de la hora se redondea
+  //    la hora (149,45 km -> 4 h 58 min; 239,1 km -> 8 h; 225,15 km -> 7 h 30 min; 339 km -> 11 h 18 min).
   function fmtTiempo(km, m) {
     var t = km / m.valor;
     if (m.unidad === 'hora') {
-      var mins = Math.round(t * 60), H = Math.floor(mins / 60), M = mins % 60;
-      if (M >= 58) { H += 1; M = 0; }   // redondeo de cortesía: 7 h 58 min -> 8 h
+      var exact = t * 60, H = Math.floor(exact / 60 + 1e-9), frac = exact - H * 60;
+      var M = Math.round(frac);
+      if (M >= 59) M = 58;
+      if (M === 58 && frac < 58.5) { H += 1; M = 0; }
       if (H >= 24) { var d = Math.floor(H / 24), hh = H % 24; return d + ' día' + (d === 1 ? '' : 's') + (hh ? ' y ' + hh + ' h' : ''); }
       if (H === 0) return M + ' min';
       return H + ' h' + (M ? ' ' + M + ' min' : '');
     }
-    if (t >= 2) return coma(t, 1) + ' días';
+    if (t >= 2) {
+      var s1 = coma(t, 1);
+      if (!/0$/.test(s1) || t < 3) return s1 + ' días';
+      // redondear a entero ocultaría la fracción: se muestra en días y horas (5,976 d -> 5 d 23 h)
+      var dd = Math.floor(t), hh2 = Math.round((t - dd) * 24);
+      if (hh2 >= 24) { dd += 1; hh2 = 0; }
+      return hh2 ? dd + ' d ' + hh2 + ' h' : dd + ' días';
+    }
     var min2 = Math.round(t * 24 * 60), H2 = Math.floor(min2 / 60), M2 = min2 % 60;
     if (t >= 1) { var r = min2 - 1440, h2 = Math.floor(r / 60), m2 = r % 60; return '1 día' + (h2 ? ' y ' + h2 + ' h' : (m2 ? ' y ' + m2 + ' min' : '')); }
     if (H2 === 0) return M2 + ' min';
     return H2 + ' h' + (M2 ? ' ' + M2 + ' min' : '');
   }
-  // Restricciones por medio: un medio restringido se calcula solo si TODAS las aristas de la ruta calzan.
-  //  'vias' (tren): aristas con vias: true (los 17 puentes de Linier; los caminos de tierra no tienen vías) -> ruta 100 % delta.
-  //  'agua' (barco): aristas de tipo 'puente' (cualquier ruta del delta o de puertas a islas).
-  // En línea recta no hay trazado dibujado: los medios con restricción quedan "n/d en línea recta".
+  // D-M94: el tren se calcula SIEMPRE; lleva † ("sin vías hoy") si la ruta no es 100 % vías (o si es línea recta).
+  function trenSinVias(ruta) {
+    if (!ruta || !ruta.ks.length) return true;
+    for (var i = 0; i < ruta.ks.length; i++) { if (!MED.grafo.aristas[ruta.ks[i]].vias) return true; }
+    return false;
+  }
+  // Restricción real que queda: 'agua' (barco) -> solo si TODAS las aristas de la ruta son puentes; en tierra o en línea recta, "n/d".
+  // ('vias' no restringe: el tren siempre se calcula y se marca con † cuando no hay vías.)
   function aplicaMedio(m, ruta) {
     if (!m.restriccion) return true;
+    if (m.restriccion === 'vias') return true;
     if (!ruta || !ruta.ks.length) return false;
-    for (var i = 0; i < ruta.ks.length; i++) {
-      var e = MED.grafo.aristas[ruta.ks[i]];
-      if (m.restriccion === 'agua' ? e.tipo !== 'puente' : !e.vias) return false;
-    }
+    for (var i = 0; i < ruta.ks.length; i++) { if (MED.grafo.aristas[ruta.ks[i]].tipo !== 'puente') return false; }
     return true;
   }
   function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -1229,14 +1246,23 @@ var DD_MEDIDOR = {"medios":[{"id":"pie","nombre":"A pie","unidad":"dia","valor":
     if (nA.d <= MED_RADIO) capaMed.appendChild(etiqueta(medRecta[0][0], medRecta[0][1], '≈ ' + MED.grafo.nodos[nA.id].nombre, 'start'));
     if (medRecta.length > 1 && nB.d <= MED_RADIO) capaMed.appendChild(etiqueta(medRecta[medRecta.length - 1][0], medRecta[medRecta.length - 1][1], '≈ ' + MED.grafo.nodos[nB.id].nombre, 'end'));
   }
+  // D-M94: cada fila muestra la velocidad del medio ("A pie · 25 km/día"); el tren lleva † sin vías hoy si la ruta no es 100 % vías.
   function tablaTiempos(km, ruta) {
     var s = '<ul class="med-tiempos">';
     MED.medios.forEach(function (m) {
       var aplica = aplicaMedio(m, ruta);
-      s += '<li><span>' + escHtml(m.nombre) + (m.nota ? ' <em>(' + escHtml(m.nota) + ')</em>' : '') + '</span>' +
-        '<b' + (aplica ? '' : ' class="nd"') + '>' + (aplica ? fmtTiempo(km, m) : (ruta ? 'n/d en esta ruta' : 'n/d en línea recta')) + '</b></li>';
+      var daga = m.restriccion === 'vias' && trenSinVias(ruta);
+      var vel = escHtml(m.nombre) + ' · ' + m.valor + ' km/' + (m.unidad === 'hora' ? 'h' : 'día') + (m.restriccion === 'agua' && m.nota ? ' <em>(' + escHtml(m.nota) + ')</em>' : '');
+      var val;
+      if (aplica) val = fmtTiempo(km, m) + (daga ? ' <i class="med-daga">† sin vías hoy</i>' : '');
+      else val = ruta ? 'n/d en esta ruta' : 'n/d en línea recta';
+      s += '<li' + (daga ? ' class="daga"' : '') + '><span>' + vel + '</span><b' + (aplica ? '' : ' class="nd"') + '>' + val + '</b></li>';
     });
     return s + '</ul>';
+  }
+  // Línea al pie de la tarjeta cuando el tren es teórico (D-M94).
+  function pieVias(ruta) {
+    return trenSinVias(ruta) ? '<p class="med-pie">† Proyecto de vías: tiempo teórico si se construyeran las vías.</p>' : '';
   }
   function renderRes() {
     var html = '';
@@ -1246,13 +1272,13 @@ var DD_MEDIDOR = {"medios":[{"id":"pie","nombre":"A pie","unidad":"dia","valor":
       } else if (medCaminos && medCaminos.ruta) {
         var r = medCaminos.ruta, km = r.dist * MED.escala;
         var nombres = r.nodos.map(function (id) { return MED.grafo.nodos[id].nombre; }).join(' → ');
-        html = '<div class="med-box"><p class="med-titulo">Por caminos</p><p class="med-ruta">' + escHtml(nombres) + '</p><p class="med-km">' + coma(km, 1) + ' km</p>' + tablaTiempos(km, r) + '</div>';
+        html = '<div class="med-box"><p class="med-titulo">Por caminos</p><p class="med-ruta">' + escHtml(nombres) + '</p><p class="med-km">' + coma(km, 1) + ' km</p>' + tablaTiempos(km, r) + pieVias(r) + '</div>';
       } else if (medCaminos && medCaminos.fallback) {
         // Fallback: no hay camino dibujado entre los dos nodos -> distancia en línea recta, con nota visible.
         var fa = MED.grafo.nodos[medCaminos.a], fb = MED.grafo.nodos[medCaminos.b];
         var kmF = Math.hypot(fb.x - fa.x, fb.y - fa.y) * MED.escala;
         var nota = 'sin caminos dibujados entre estos puntos — distancia en línea recta' + (fa.zagfar && fb.zagfar ? ' (Zagfar aún no tiene caminos dibujados)' : '');
-        html = '<div class="med-box"><p class="med-titulo">Por caminos</p><p class="med-ruta">≈ ' + escHtml(fa.nombre) + ' ↔ ' + escHtml(fb.nombre) + '</p><p class="med-km">' + coma(kmF, 1) + ' km</p>' + tablaTiempos(kmF, null) + '<p class="med-nota">' + escHtml(nota) + '</p></div>';
+        html = '<div class="med-box"><p class="med-titulo">Por caminos</p><p class="med-ruta">≈ ' + escHtml(fa.nombre) + ' ↔ ' + escHtml(fb.nombre) + '</p><p class="med-km">' + coma(kmF, 1) + ' km</p>' + tablaTiempos(kmF, null) + pieVias(null) + '<p class="med-nota">' + escHtml(nota) + '</p></div>';
       } else if (medCaminos) {
         html = '<div class="med-box"><p class="med-titulo">Por caminos</p><p class="med-ruta">Desde <b>' + escHtml(MED.grafo.nodos[medCaminos.a].nombre) + '</b>. Clic en el punto de llegada.</p></div>';
       }
@@ -1265,7 +1291,7 @@ var DD_MEDIDOR = {"medios":[{"id":"pie","nombre":"A pie","unidad":"dia","valor":
         var nomA = nA.d <= MED_RADIO ? MED.grafo.nodos[nA.id].nombre : 'punto libre';
         var nomB = nB.d <= MED_RADIO ? MED.grafo.nodos[nB.id].nombre : 'punto libre';
         var tit = (nomA === 'punto libre' && nomB === 'punto libre') ? 'Puntos libres (en línea recta)' : '≈ ' + nomA + ' ↔ ' + nomB + ' (en línea recta)';
-        html = '<div class="med-box"><p class="med-titulo">Línea recta</p><p class="med-ruta">' + escHtml(tit) + ' · ' + (medRecta.length - 1) + (medRecta.length - 1 === 1 ? ' tramo' : ' tramos') + '</p><p class="med-km">' + coma(km2, 1) + ' km</p>' + tablaTiempos(km2, null) + (medRectaFinal ? '' : '<p class="med-aviso">Doble clic o Enter para terminar; clic para sumar otro vértice.</p>') + '</div>';
+        html = '<div class="med-box"><p class="med-titulo">Línea recta</p><p class="med-ruta">' + escHtml(tit) + ' · ' + (medRecta.length - 1) + (medRecta.length - 1 === 1 ? ' tramo' : ' tramos') + '</p><p class="med-km">' + coma(km2, 1) + ' km</p>' + tablaTiempos(km2, null) + pieVias(null) + (medRectaFinal ? '' : '<p class="med-aviso">Doble clic o Enter para terminar; clic para sumar otro vértice.</p>') + '</div>';
       } else if (medRecta.length === 1) {
         html = '<div class="med-box"><p class="med-titulo">Línea recta</p><p class="med-ruta">Primer punto fijado. Clic para el siguiente vértice.</p></div>';
       }
