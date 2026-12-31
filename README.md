@@ -2,7 +2,7 @@
 
 Sitio estático con los manuales públicos de **Destino Dragón**, un juego de rol de fantasía heroica.
 
-Versiones actuales: Lore y Razas **1.1.0** (29/12/2026); Manual de Reglas **1.0.0** (27/12/2026); Mapa del continente **1.2.0** (31/12/2026).
+Versiones actuales: Lore y Razas **1.1.0** (29/12/2026); Manual de Reglas **1.0.0** (27/12/2026); Mapa del continente **1.2.1** (01/01/2027).
 
 ## Contenido
 

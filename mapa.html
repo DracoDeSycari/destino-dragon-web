@@ -433,7 +433,7 @@ body {
 <div class="mapa" id="mapa">
 <svg id="mapa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1500" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="dd-titulo dd-desc">
 <title id="dd-titulo">Destino Dragón — Mapa del continente</title>
-<desc id="dd-desc">Mapa del continente de Destino Dragón (versión 1.2.0, 31/12/2026): Tierras Desterradas al centro, Zagfar al norte, Linier al este, Sycari al sur y Faerwin al oeste.</desc>
+<desc id="dd-desc">Mapa del continente de Destino Dragón (versión 1.2.1, 01/01/2027): Tierras Desterradas al centro, Zagfar al norte, Linier al este, Sycari al sur y Faerwin al oeste.</desc>
 <defs>
 <style>
 .dd-title{font-size:30px;font-weight:700;fill:#2b3a46;letter-spacing:1px}
@@ -929,7 +929,7 @@ body {
 <g id="capa-leyenda">
 <g class="dd-panel">
 <text x="40" y="62" class="dd-title" text-anchor="start">Destino Dragón</text>
-<text x="40" y="86" class="dd-sub" text-anchor="start">Mapa del continente · versión 1.2.0 (31/12/2026)</text>
+<text x="40" y="86" class="dd-sub" text-anchor="start">Mapa del continente · versión 1.2.1 (01/01/2027)</text>
 <rect x="26" y="1000" width="380" height="478" rx="10" fill="#fbf9f2" fill-opacity="0.94" stroke="#8a8474" stroke-width="1.5"/>
 <text x="44" y="1028" class="dd-leg-title" text-anchor="start">Leyenda</text>
 <text x="44" y="1052" class="dd-leg-sec" text-anchor="start">Clanes de Sycari</text>
@@ -1070,7 +1070,7 @@ body {
   </div>
 </div>
 
-<p class="version">Mapa del continente · v1.2.0 · 31 de diciembre de 2026</p>
+<p class="version">Mapa del continente · v1.2.1 · 1 de enero de 2027</p>
 
 <noscript><p class="aviso">Sin JavaScript el mapa se ve completo, pero no se puede acercar ni mover.</p></noscript>
 
@@ -1385,6 +1385,51 @@ var DD_MEDIDOR = {"medios":[{"id":"pie","nombre":"A pie","unidad":"dia","valor":
   });
   medPintaAyuda(); renderRes();
 
+// Gesto de dos dedos con filtro exponencial de la distancia, zona muerta, tope de cambio por frame, damping (^k)
+  // y zoom anclado al punto medio ACTUAL de los dedos (zoom + deriva del punto medio en el mismo gesto).
+  var PINCH_K = 0.55;       // damping: factor = (d/dPrev)^K (suave al principio, más rápido al abrir mucho)
+  var PINCH_ALFA = 0.3;     // filtro exponencial: dF = 0.3·d + 0.7·dF anterior
+  var PINCH_MUERTA = 1.5;   // px: cambios de la distancia filtrada menores no hacen zoom (mata el jitter)
+  var PINCH_MAX = 0.09;     // tope: ±9 % de zoom por frame
+  var pinchRaf = 0;
+  function pinchReset() {
+    var k = ids();
+    if (k.length < 2) { pinch = null; return; }
+    var a = ptrs[k[0]], b = ptrs[k[1]];
+    var d = Math.max(Math.hypot(b.x - a.x, b.y - a.y), 1);
+    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    var r = svg.getBoundingClientRect();
+    var sx = r.width ? Math.max(0, Math.min(1, (mx - r.left) / r.width)) : 0.5;
+    var sy = r.height ? Math.max(0, Math.min(1, (my - r.top) / r.height)) : 0.5;
+    // ancla = punto del mapa bajo el punto medio al iniciar (o al re-apoyar un dedo: se recalcula con la distancia actual)
+    pinch = { activo: true, dF: d, dPrev: d, px: vb.x + sx * vb.w, py: vb.y + sy * vb.h };
+  }
+  function pinchSolicitar() {
+    if (pinchRaf) return;
+    pinchRaf = window.requestAnimationFrame(function () { pinchRaf = 0; pinchPaso(); });
+  }
+  function pinchPaso() {
+    if (!pinch || !pinch.activo || nPtrs < 2) return;
+    var k = ids(); if (k.length < 2) return;
+    var a = ptrs[k[0]], b = ptrs[k[1]];
+    var r = svg.getBoundingClientRect(); if (!r.width || !r.height) return;
+    var d = Math.max(Math.hypot(b.x - a.x, b.y - a.y), 1);
+    pinch.dF = PINCH_ALFA * d + (1 - PINCH_ALFA) * pinch.dF;
+    var f = 1;
+    if (Math.abs(pinch.dF - pinch.dPrev) >= PINCH_MUERTA) {           // zona muerta
+      f = Math.pow(pinch.dF / pinch.dPrev, PINCH_K);                  // damping
+      f = Math.max(1 - PINCH_MAX, Math.min(1 + PINCH_MAX, f));        // tope por frame
+      pinch.dPrev = pinch.dPrev * Math.pow(f, 1 / PINCH_K);           // lo que no entra por el tope queda pendiente
+    }
+    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    var sx = Math.max(0, Math.min(1, (mx - r.left) / r.width)), sy = Math.max(0, Math.min(1, (my - r.top) / r.height));
+    var nw = Math.max(VB0.w / ZOOM_MAX, Math.min(VB0.w / ZOOM_MIN, vb.w / f));
+    var ff = vb.w / nw, nh = vb.h / ff;
+    // el ancla sigue al punto medio ACTUAL: zoom + deriva del punto medio en el mismo paso (sin saltos)
+    vb.x = pinch.px - sx * nw; vb.y = pinch.py - sy * nh; vb.w = nw; vb.h = nh;
+    limitar(); aplicarVB();
+  }
+
   var VB0 = { x: 0, y: 0, w: 2000, h: 1500 };
   var ZOOM_MIN = 0.5, ZOOM_MAX = 8;   // veces respecto de 1x (viewBox 2000x1500)
   var vb = { x: VB0.x, y: VB0.y, w: VB0.w, h: VB0.h };
@@ -1437,23 +1482,12 @@ var DD_MEDIDOR = {"medios":[{"id":"pie","nombre":"A pie","unidad":"dia","valor":
     else if (e.key === '0') { verTodo(); e.preventDefault(); }
   });
 
-  // ---- punteros: 1 dedo/botón = pan; 2 dedos = pinch (zoom anclado al punto medio) ----
+  // ---- punteros: 1 dedo/botón = pan; 2 dedos = pinch suavizado (D-M95: pinchReset / pinchSolicitar / pinchPaso, compartidos con el visor) ----
   var ptrs = {};      // pointerId -> { x, y }
   var nPtrs = 0;
-  var pan = null;     // { id, x, y, vx, vy }
-  var pinch = null;   // { d, px, py }
+  var pan = null;     // { id, x, y, vx, vy, movido }
+  var pinch = null;   // { activo, dF, dPrev } (D-M95)
   function ids() { return Object.keys(ptrs); }
-  function iniciarPinch() {
-    var k = ids();
-    if (k.length < 2) { pinch = null; return; }
-    var a = ptrs[k[0]], b = ptrs[k[1]];
-    var d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    var r = svg.getBoundingClientRect();
-    var sx = r.width ? clamp((mx - r.left) / r.width, 0, 1) : 0.5;
-    var sy = r.height ? clamp((my - r.top) / r.height, 0, 1) : 0.5;
-    pinch = { d: d, px: vb.x + sx * vb.w, py: vb.y + sy * vb.h };
-  }
   var UMBRAL_ARRASTRE = 4;   // px de pantalla: por debajo es clic (en modo medir), no arrastre
   svg.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -1467,7 +1501,7 @@ var DD_MEDIDOR = {"medios":[{"id":"pie","nombre":"A pie","unidad":"dia","valor":
     } else {
       pan = null;
       svg.classList.remove('arrastrando');
-      iniciarPinch();
+      pinchReset();
     }
     e.preventDefault();
   });
@@ -1475,23 +1509,9 @@ var DD_MEDIDOR = {"medios":[{"id":"pie","nombre":"A pie","unidad":"dia","valor":
     var id = String(e.pointerId);
     if (!ptrs[id]) { if (medActivo()) medLive(e.clientX, e.clientY); return; }
     ptrs[id] = { x: e.clientX, y: e.clientY };
+    if (nPtrs >= 2) { if (pinch) pinchSolicitar(); return; }   // D-M95: pinch por frame (rAF)
     var r = svg.getBoundingClientRect();
     if (!r.width || !r.height) return;
-    if (pinch && nPtrs >= 2) {
-      var k = ids();
-      var a = ptrs[k[0]], b = ptrs[k[1]];
-      if (!a || !b) return;
-      var d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-      var nw = clamp(vb.w * pinch.d / d, VB0.w / ZOOM_MAX, VB0.w / ZOOM_MIN);
-      var f = vb.w / nw, nh = vb.h / f;
-      vb.w = nw; vb.h = nh;
-      var sx = clamp((mx - r.left) / r.width, 0, 1), sy = clamp((my - r.top) / r.height, 0, 1);
-      vb.x = pinch.px - sx * nw;
-      vb.y = pinch.py - sy * nh;
-      limitar(); aplicarVB();
-      return;
-    }
     if (pan && id === pan.id) {
       if (!pan.movido) {
         if (Math.hypot(e.clientX - pan.x, e.clientY - pan.y) < UMBRAL_ARRASTRE) return;
@@ -1520,7 +1540,7 @@ var DD_MEDIDOR = {"medios":[{"id":"pie","nombre":"A pie","unidad":"dia","valor":
       svg.classList.remove('arrastrando');
       if (eraClic && medActivo() && e) medClick(e.clientX, e.clientY);
     } else {
-      iniciarPinch();
+      pinchReset();
     }
   }
   svg.addEventListener('pointerup', soltar);
