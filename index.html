@@ -6,12 +6,13 @@
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#211b17" />
 <title>Destino Dragón — Manuales del mundo conocido</title>
-<meta name="description" content="Los tres manuales de Destino Dragón: Lore, Razas y Reglas. El mundo conocido, sus nueve pueblos y el sistema de juego." />
+<meta name="description" content="Los manuales de Destino Dragón (Lore, Razas y Reglas) y el mapa interactivo del continente: el mundo conocido, sus nueve pueblos y el sistema de juego." />
 <style>
 /* ==========================================================================
    Destino Dragón — Portada de los manuales
    Mismos tokens que la hoja de los manuales (tools/lore.css):
    papel, tinta, acento y oro. Sin recursos externos ni scripts.
+   (La única página con script es mapa.html: el zoom y el paneo del mapa, inline.)
    ========================================================================== */
 
 :root {
@@ -508,13 +509,13 @@ main {
     <p class="kicker">Juego de rol</p>
     <h1 id="titulo-portada">Destino Dragón</h1>
     <p class="hero-sub">Manuales del mundo conocido</p>
-    <p class="hero-intro">Destino Dragón es un juego de rol de fantasía heroica en el que interpretás a una leyenda en formación. En estos tres manuales están el mundo conocido, sus nueve pueblos y el sistema para jugar en la mesa.</p>
+    <p class="hero-intro">Destino Dragón es un juego de rol de fantasía heroica en el que interpretás a una leyenda en formación. En estos manuales están el mundo conocido, sus nueve pueblos y el sistema para jugar en la mesa; el mapa interactivo reúne el continente en una sola lámina.</p>
   </section>
 
   <section class="library" aria-labelledby="titulo-manuales">
     <div class="library-head">
       <h2 id="titulo-manuales">Los manuales</h2>
-      <p class="library-note">Cada volumen se abre como un documento completo, con su propio índice.</p>
+      <p class="library-note">Cada volumen se abre como un documento completo, con su propio índice; el mapa, como una lámina interactiva de pantalla completa.</p>
     </div>
 
     <nav aria-label="Manuales de Destino Dragón">
@@ -560,6 +561,23 @@ main {
               <h3 class="manual-title">Manual de Reglas</h3>
               <p class="manual-desc">El sistema de juego: personajes, tiradas, magia, combate y equipo.</p>
               <p class="manual-meta">Versión 1.0.0 · 75 entradas en el índice</p>
+            </div>
+            <span class="manual-go">Abrir
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M3 10h13" />
+                <path d="M11 5l5 5-5 5" />
+              </svg>
+            </span>
+          </a>
+        </li>
+
+        <li class="manual-item">
+          <a class="manual" href="mapa.html">
+            <span class="manual-num" aria-hidden="true">IV</span>
+            <div class="manual-main">
+              <h3 class="manual-title">Mapa del continente</h3>
+              <p class="manual-desc">Mapa interactivo del mundo conocido: las cuatro naciones, sus ciudades y sus caminos.</p>
+              <p class="manual-meta">Versión 1.0.0 · Rosa de los vientos y escala métrica</p>
             </div>
             <span class="manual-go">Abrir
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

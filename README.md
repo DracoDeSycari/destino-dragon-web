@@ -2,17 +2,20 @@
 
 Sitio estático con los manuales públicos de **Destino Dragón**, un juego de rol de fantasía heroica.
 
-Versión actual: 1.1.0 (29/12/2026) para Lore y Razas; Manual de Reglas: 1.0.0 (27/12/2026).
+Versiones actuales: Lore y Razas **1.1.0** (29/12/2026); Manual de Reglas **1.0.0** (27/12/2026); Mapa del continente **1.0.0** (31/12/2026).
 
 ## Contenido
 
-- `index.html` — portada con enlaces a los tres manuales.
+- `index.html` — portada con enlaces a los tres manuales y al mapa.
 - `lore.html` — Manual de Lore: compendio del mundo conocido.
 - `razas.html` — Manual de Razas: las nueve razas jugables.
 - `reglas.html` — Manual de Reglas: el sistema de juego.
+- `mapa.html` — Mapa del continente: lámina interactiva de pantalla completa (zoom, paneo y pinch).
 - `.nojekyll` — evita el procesamiento de Jekyll al publicar en GitHub Pages.
 
 Cada manual es un documento HTML autocontenido: lleva el CSS incrustado y su propio índice, sin recursos externos ni scripts.
+
+`mapa.html` es la excepción documentada a «sin scripts»: también es un HTML autocontenido (CSS, JavaScript y SVG inline, sin recursos externos), pero lleva el script que mueve el mapa (rueda, botones, paneo y pinch). Se regenera con `node Mapa/arma_mapa_web.cjs` desde el repositorio DestinoDragon.
 
 ## Verlo en local
 
