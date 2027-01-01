@@ -910,10 +910,319 @@ svg {
     color: #000;
   }
 }
+
+/* ==========================================================================
+   Navegación móvil (mnav) y scrollspy
+   --------------------------------------------------------------------------
+   Mejora progresiva para pantallas estrechas (<=900px): mini-cabecera fija,
+   índice en un <dialog> modal y botón «Volver arriba». En escritorio (>900px)
+   estas piezas quedan ocultas y solo se añade el estilo de la sección activa
+   del índice (scrollspy). Todo el comportamiento móvil está dentro de media
+   queries y requiere la clase `mnav-js` que el script añade a <html>: sin
+   JavaScript la página conserva el diseño anterior (barra lateral arriba).
+   ========================================================================== */
+
+/* Piezas exclusivas de móvil: ocultas fuera de <=900px y sin JavaScript. */
+.mnav-bar,
+.mnav-top {
+  display: none;
+}
+
+/* El drawer solo existe cuando el script lo abre con showModal(). */
+.mnav-drawer:not([open]) {
+  display: none;
+}
+
+/* Aparición suave del drawer (se anula con prefers-reduced-motion). */
+@keyframes mnav-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- Scrollspy del índice (solo escritorio >900px) -----------------------
+   El script marca el enlace de la sección activa con la clase `.toc-active`
+   y `aria-current="true"`. Se distingue por algo más que el color: negrita,
+   borde izquierdo dorado y fondo tenue. */
+
+@media (min-width: 901px) {
+  .toc #TOC a.toc-active {
+    color: var(--sidebar-ink);
+    font-weight: 700;
+    border-left: 2px solid var(--gold);
+    padding-left: calc(0.5rem - 2px);
+    background: rgba(234, 223, 206, 0.08);
+  }
+}
+
+/* --- Navegación móvil (<=900px) ----------------------------------------- */
+
+@media (max-width: 900px) {
+  /* Anclas: dejan libre la mini-cabecera fija al saltar a una sección. */
+  html {
+    scroll-padding-top: calc(52px + env(safe-area-inset-top, 0px) + 0.5rem);
+  }
+
+  /* El índice se muda al drawer: la barra lateral estática desaparece. */
+  .mnav-js .sidebar {
+    display: none;
+  }
+
+  /* El enlace de salto debe quedar por encima de la cabecera fija. */
+  .skip-link {
+    z-index: 60;
+  }
+
+  /* Fondo bloqueado mientras el drawer está abierto. */
+  html.mnav-open {
+    overflow: hidden;
+  }
+
+  /* --- Mini-cabecera fija --- */
+  .mnav-js .mnav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    min-height: 52px;
+    min-height: calc(52px + env(safe-area-inset-top, 0px));
+    padding: 0 0.6rem;
+    padding: env(safe-area-inset-top, 0px)
+      max(0.6rem, env(safe-area-inset-right, 0px)) 0
+      max(0.6rem, env(safe-area-inset-left, 0px));
+    background: var(--sidebar);
+    color: var(--sidebar-ink);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+    font-family: var(--sans);
+    font-size: 1rem;
+  }
+
+  /* Controles táctiles: área mínima de 44x44 px y texto de 16px. */
+  .mnav-toggle,
+  .mnav-home,
+  .mnav-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgba(234, 223, 206, 0.32);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--sidebar-ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mnav-home {
+    border-color: transparent;
+    text-decoration: underline;
+    text-decoration-color: rgba(184, 147, 90, 0.7);
+    text-underline-offset: 0.2em;
+  }
+
+  .mnav-toggle:hover,
+  .mnav-home:hover,
+  .mnav-close:hover {
+    background: rgba(234, 223, 206, 0.1);
+    text-decoration: none;
+  }
+
+  .mnav-toggle:focus-visible,
+  .mnav-home:focus-visible,
+  .mnav-close:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .mnav-icon {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+  }
+
+  /* --- Drawer del índice (<dialog> modal) --- */
+  .mnav-drawer {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    border: 0;
+    background: var(--sidebar);
+    color: var(--sidebar-ink);
+    font-family: var(--sans);
+    overscroll-behavior: contain;
+  }
+
+  .mnav-drawer::backdrop {
+    background: rgba(0, 0, 0, 0.72);
+  }
+
+  .mnav-drawer[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mnav-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    padding: calc(0.55rem + env(safe-area-inset-top, 0px))
+      max(0.9rem, env(safe-area-inset-right, 0px)) 0.55rem
+      max(0.9rem, env(safe-area-inset-left, 0px));
+    border-bottom: 1px solid rgba(234, 223, 206, 0.14);
+  }
+
+  .mnav-drawer-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--sidebar-ink);
+  }
+
+  .mnav-drawer-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.5rem 0.9rem 1.5rem;
+    padding: 0.5rem max(0.9rem, env(safe-area-inset-right, 0px))
+      calc(1.5rem + env(safe-area-inset-bottom, 0px))
+      max(0.9rem, env(safe-area-inset-left, 0px));
+    scrollbar-width: thin;
+    scrollbar-color: rgba(234, 223, 206, 0.26) transparent;
+  }
+
+  /* Índice clonado dentro del drawer: enlaces con área táctil de 44px. */
+  .mnav-drawer-body .toc {
+    padding-bottom: 0;
+  }
+
+  .mnav-drawer-body .toc a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.55rem 0.5rem;
+  }
+
+  .mnav-drawer-body .mnav-toc-nav > ul > li > a {
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    color: var(--sidebar-ink);
+  }
+
+  .mnav-drawer-body .mnav-toc-nav > ul > li + li {
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid rgba(234, 223, 206, 0.1);
+  }
+
+  .mnav-drawer-body .mnav-toc-nav > ul > li > ul > li > a {
+    font-size: 0.95rem;
+    color: rgba(234, 223, 206, 0.86);
+  }
+
+  .mnav-drawer-body .mnav-toc-nav > ul > li > ul > li > ul > li > a {
+    font-size: 0.9rem;
+    color: rgba(234, 223, 206, 0.72);
+  }
+
+  .mnav-drawer-body .toc a:hover {
+    background: rgba(234, 223, 206, 0.08);
+    color: var(--sidebar-ink);
+  }
+
+  /* --- Botón «Volver arriba» --- */
+  .mnav-js .mnav-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    right: 0.9rem;
+    right: max(0.9rem, env(safe-area-inset-right, 0px));
+    bottom: 0.9rem;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(234, 223, 206, 0.34);
+    border-radius: 50%;
+    background: var(--sidebar);
+    color: var(--sidebar-ink);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  }
+
+  .mnav-js .mnav-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .mnav-js .mnav-top:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Transición del drawer solo si el usuario no pide movimiento reducido. */
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .mnav-drawer[open] {
+    animation: mnav-fade 0.16s ease-out;
+  }
+}
+
+/* Sin movimiento: el botón flotante aparece sin desplazamiento ni transición. */
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .mnav-js .mnav-top {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Impresión: nada de la navegación móvil debe salir en papel. */
+@media print {
+  .mnav-bar,
+  .mnav-drawer,
+  .mnav-top {
+    display: none !important;
+  }
+}
 </style>
+<script>document.documentElement.classList.add('mnav-js');</script>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Ir al contenido</a>
+<header class="mnav-bar">
+  <button type="button" class="mnav-toggle" id="mnav-toggle" aria-expanded="false" aria-controls="mnav-toc">
+    <svg class="mnav-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Índice</span>
+  </button>
+  <a class="mnav-home" href="index.html" aria-label="Índice general de Destino Dragón"><span aria-hidden="true">←</span> Índice</a>
+</header>
 <nav class="sidebar" aria-label="Navegación del manual">
   <a class="brand" href="index.html" title="Volver al índice de Destino Dragón">
     <span class="brand-title">Destino Dragón</span>
@@ -5881,5 +6190,234 @@ Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA
     </article>
   </div>
 </main>
+<dialog class="mnav-drawer" id="mnav-toc" aria-label="Índice del manual">
+  <div class="mnav-drawer-head">
+    <p class="mnav-drawer-title">Índice — Manual de Lore</p>
+    <button type="button" class="mnav-close" id="mnav-close">Cerrar índice</button>
+  </div>
+  <div class="mnav-drawer-body" id="mnav-drawer-body"></div>
+</dialog>
+<button type="button" class="mnav-top" id="mnav-top" aria-label="Volver arriba">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<script>
+/* Navegación móvil (drawer del índice y volver arriba) y scrollspy del
+   índice en escritorio. Sin dependencias. Si el navegador no soporta
+   <dialog> modal, se conserva la barra lateral clásica. */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var toggle = document.getElementById('mnav-toggle');
+  var drawer = document.getElementById('mnav-toc');
+  var closeBtn = document.getElementById('mnav-close');
+  var drawerBody = document.getElementById('mnav-drawer-body');
+  var tocSource = document.getElementById('TOC');
+  var sidebar = document.querySelector('.sidebar');
+  var topBtn = document.getElementById('mnav-top');
+
+  if (!toggle || !drawer || typeof drawer.showModal !== 'function') {
+    root.classList.remove('mnav-js');
+    return;
+  }
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var desktop = window.matchMedia('(min-width: 901px)');
+  var built = false;
+  var spyLink = null;
+  var spyObserver = null;
+  var headings = [];
+  var links = Object.create(null);
+
+  function motion() {
+    return reduced.matches ? 'auto' : 'smooth';
+  }
+
+  /* --- Drawer del índice (móvil <=900px) ----------------------------- */
+
+  function buildDrawerToc() {
+    if (built || !tocSource || !drawerBody) { return; }
+    var clone = tocSource.cloneNode(true);
+    var ids = clone.querySelectorAll('[id]');
+    var i;
+    clone.removeAttribute('id');            /* sin id duplicado (#TOC) */
+    for (i = 0; i < ids.length; i++) { ids[i].removeAttribute('id'); }
+    clone.classList.add('toc', 'mnav-toc-nav');
+    drawerBody.appendChild(clone);
+    built = true;
+  }
+
+  toggle.addEventListener('click', function () {
+    if (drawer.open) { return; }
+    buildDrawerToc();
+    drawer.showModal();
+    root.classList.add('mnav-open');
+    toggle.setAttribute('aria-expanded', 'true');
+  });
+
+  drawer.addEventListener('close', function () {
+    root.classList.remove('mnav-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () { drawer.close(); });
+  }
+
+  /* Al tocar un enlace del índice clonado: cerrar el drawer y navegar. */
+  if (drawerBody) {
+    drawerBody.addEventListener('click', function (ev) {
+      var link = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!link) { return; }
+      ev.preventDefault();
+      var id = link.getAttribute('href').slice(1);
+      var target = null;
+      drawer.close();
+      try { target = document.getElementById(decodeURIComponent(id)); } catch (err) { target = null; }
+      if (!target) { return; }
+      target.scrollIntoView({ block: 'start', behavior: motion() });
+      if (window.history && history.pushState) {
+        history.pushState(null, '', '#' + id);
+      } else {
+        window.location.hash = id;
+      }
+    });
+  }
+
+  /* --- Botón «Volver arriba» (móvil) --------------------------------- */
+
+  function updateTop() {
+    if (!topBtn) { return; }
+    topBtn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 1.5);
+  }
+
+  if (topBtn) {
+    updateTop();
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: motion() });
+    });
+  }
+
+  /* --- Scrollspy del índice (escritorio >900px) ---------------------- */
+
+  function collectSpy() {
+    if (!tocSource) { return; }
+    var anchors = tocSource.querySelectorAll('a[href^="#"]');
+    var i, id;
+    for (i = 0; i < anchors.length; i++) {
+      id = anchors[i].getAttribute('href').slice(1);
+      try { id = decodeURIComponent(id); } catch (err) {}
+      links[id] = anchors[i];
+    }
+    var nodes = document.querySelectorAll('.doc h1[id], .doc h2[id], .doc h3[id]');
+    for (i = 0; i < nodes.length; i++) {
+      if (links[nodes[i].id]) { headings.push(nodes[i]); }
+    }
+  }
+
+  function revealInSidebar(link) {
+    if (!sidebar) { return; }
+    var r = link.getBoundingClientRect();
+    var b = sidebar.getBoundingClientRect();
+    var margin = 12;
+    var delta = 0;
+    if (r.top < b.top + margin) {
+      delta = r.top - (b.top + margin);
+    } else if (r.bottom > b.bottom - margin) {
+      delta = r.bottom - (b.bottom - margin);
+    }
+    if (!delta) { return; }
+    if (typeof sidebar.scrollTo === 'function') {
+      sidebar.scrollTo({ top: sidebar.scrollTop + delta, behavior: motion() });
+    } else {
+      sidebar.scrollTop += delta;
+    }
+  }
+
+  function setActive(link) {
+    if (spyLink === link) { return; }
+    if (spyLink) {
+      spyLink.classList.remove('toc-active');
+      spyLink.removeAttribute('aria-current');
+    }
+    spyLink = link;
+    if (link) {
+      link.classList.add('toc-active');
+      link.setAttribute('aria-current', 'true');
+      revealInSidebar(link);
+    }
+  }
+
+  /* Regla determinista: último título que quedó por encima de la línea de
+     lectura (30% de la altura del viewport). */
+  function updateSpy() {
+    if (!desktop.matches) {
+      setActive(null);
+      return;
+    }
+    if (!headings.length) { return; }
+    var line = window.innerHeight * 0.3;
+    var active = headings[0];
+    var i;
+    for (i = 0; i < headings.length; i++) {
+      if (headings[i].getBoundingClientRect().top <= line) {
+        active = headings[i];
+      } else {
+        break;
+      }
+    }
+    setActive(links[active.id] || null);
+  }
+
+  function onSpyTrigger() {
+    if (desktop.matches) { updateSpy(); }
+  }
+
+  function syncSpy() {
+    if (!desktop.matches) {
+      setActive(null);
+      return;
+    }
+    if (!spyObserver && 'IntersectionObserver' in window && headings.length) {
+      spyObserver = new IntersectionObserver(onSpyTrigger, {
+        rootMargin: '-30% 0px -70% 0px'
+      });
+      var i;
+      for (i = 0; i < headings.length; i++) { spyObserver.observe(headings[i]); }
+    }
+    updateSpy();
+  }
+
+  /* --- Scroll (throttled) y cambios de modo -------------------------- */
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) { return; }
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      updateTop();
+      /* Sin IntersectionObserver, el scroll dispara el scrollspy. */
+      if (desktop.matches && !spyObserver) { updateSpy(); }
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', onSpyTrigger, { passive: true });
+
+  function onModeChange() {
+    if (desktop.matches && drawer.open) { drawer.close(); }
+    syncSpy();
+  }
+
+  if (typeof desktop.addEventListener === 'function') {
+    desktop.addEventListener('change', onModeChange);
+  } else if (typeof desktop.addListener === 'function') {
+    desktop.addListener(onModeChange);
+  }
+
+  collectSpy();
+  syncSpy();
+})();
+</script>
 </body>
 </html>
