@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<meta name="theme-color" content="#211b17" />
+<meta name="theme-color" content="#f3ede2" />
 <title>Destino Dragón — Manuales del mundo conocido</title>
 <meta name="description" content="Los manuales de Destino Dragón (Lore, Razas y Reglas) y el mapa interactivo del continente: el mundo conocido, sus nueve pueblos y el sistema de juego." />
 <style>
@@ -141,41 +141,6 @@ svg {
 }
 
 /* --------------------------------------------------------------------------
-   Cabecera
-   -------------------------------------------------------------------------- */
-
-.site-header {
-  background: var(--sidebar);
-  color: var(--sidebar-ink);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.28);
-}
-
-.site-header .wrap {
-  padding-block: var(--s-3);
-}
-
-.brand-title {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 1.22rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.005em;
-  color: var(--sidebar-ink);
-}
-
-.brand-sub {
-  margin: var(--s-1) 0 0;
-  font-family: var(--sans);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-/* --------------------------------------------------------------------------
    Portada
    -------------------------------------------------------------------------- */
 
@@ -185,8 +150,98 @@ main {
 }
 
 .hero {
-  max-width: 48rem;
-  padding-block: clamp(3.25rem, 8vw, 5.75rem) clamp(2.5rem, 5vw, 3.5rem);
+  display: grid;
+  max-width: 56rem;
+  padding-block: clamp(2.75rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3.25rem);
+}
+
+.hero-text {
+  min-width: 0;
+}
+
+/* Apps: columna de tarjetas a la derecha del título en pantallas amplias. */
+.hero-apps {
+  margin-top: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  max-width: 17.5rem;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--s-6);
+    align-items: center;
+  }
+
+  .hero-apps {
+    margin-top: 0;
+  }
+}
+
+.app-card {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.app-card:hover {
+  background: rgba(184, 147, 90, 0.11);
+}
+
+.app-card:active {
+  background: rgba(184, 147, 90, 0.18);
+}
+
+.app-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.app-card img {
+  width: 96px;
+  height: 96px;
+  flex: none;
+  border-radius: 22%;
+  border: 1px solid var(--rule);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.app-main {
+  min-width: 0;
+}
+
+.app-name {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.app-meta {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* Nota de instalación de las apps */
+.apps-note {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--muted);
 }
 
 .kicker {
@@ -380,22 +435,6 @@ main {
   text-underline-offset: 0.25em;
 }
 
-/* Nota de instalación de las apps (bajo la lista) */
-.apps-note {
-  margin: var(--s-3) 0 0;
-  max-width: 70ch;
-  font-family: var(--sans);
-  font-size: 0.8rem;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-.apps-note a {
-  text-decoration: underline;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.18em;
-}
-
 /* --------------------------------------------------------------------------
    Pie
    -------------------------------------------------------------------------- */
@@ -487,7 +526,8 @@ main {
   }
 
   .manual,
-  .manual-go svg {
+  .manual-go svg,
+  .app-card {
     transition: none;
   }
 
@@ -513,19 +553,32 @@ main {
 <body>
 <a class="skip-link" href="#contenido">Ir al contenido</a>
 
-<header class="site-header">
-  <div class="wrap">
-    <p class="brand-title">Destino Dragón</p>
-    <p class="brand-sub">Manuales del mundo conocido</p>
-  </div>
-</header>
-
 <main id="contenido" class="wrap">
   <section class="hero" aria-labelledby="titulo-portada">
-    <p class="kicker">Juego de rol</p>
-    <h1 id="titulo-portada">Destino Dragón</h1>
-    <p class="hero-sub">Manuales del mundo conocido</p>
-    <p class="hero-intro">Destino Dragón es un juego de rol de fantasía heroica en el que interpretás a una leyenda en formación. En estos manuales están el mundo conocido, sus nueve pueblos y el sistema para jugar en la mesa; el mapa interactivo reúne el continente en una sola lámina.</p>
+    <div class="hero-text">
+      <p class="kicker">Juego de rol</p>
+      <h1 id="titulo-portada">Destino Dragón</h1>
+      <p class="hero-sub">Manuales del mundo conocido</p>
+      <p class="hero-intro">Destino Dragón es un juego de rol de fantasía heroica en el que interpretás a una leyenda en formación. En estos manuales están el mundo conocido, sus nueve pueblos y el sistema para jugar en la mesa; el mapa interactivo reúne el continente en una sola lámina.</p>
+    </div>
+
+    <aside class="hero-apps" aria-label="Descargar las apps de Destino Dragón">
+      <a class="app-card" href="https://github.com/DracoDeSycari/destino-dragon-pj/releases" target="_blank" rel="noopener">
+        <img src="app-pj.png" alt="" width="96" height="96" loading="lazy" />
+        <span class="app-main">
+          <span class="app-name">App de PJ</span>
+          <span class="app-meta">Descargar APK · v1.13.1</span>
+        </span>
+      </a>
+      <a class="app-card" href="https://github.com/DracoDeSycari/destino-dragon-gm/releases" target="_blank" rel="noopener">
+        <img src="app-gm.png" alt="" width="96" height="96" loading="lazy" />
+        <span class="app-main">
+          <span class="app-name">App de GM</span>
+          <span class="app-meta">Descargar APK · v1.10.0</span>
+        </span>
+      </a>
+      <p class="apps-note">La primera vez, Android pide permitir «instalar apps desconocidas» del navegador; es normal en apps fuera de la tienda. Por ahora, solo Android.</p>
+    </aside>
   </section>
 
   <section class="library" aria-labelledby="titulo-manuales">
@@ -605,53 +658,6 @@ main {
         </li>
       </ol>
     </nav>
-  </section>
-
-  <section class="library" aria-labelledby="titulo-apps">
-    <div class="library-head">
-      <h2 id="titulo-apps">Las apps</h2>
-      <p class="library-note">Aplicaciones Android para llevar el juego a la mesa: una para cada lado de la pantalla.</p>
-    </div>
-
-    <nav aria-label="Apps de Destino Dragón">
-      <ol class="manuals">
-        <li class="manual-item">
-          <a class="manual" href="https://github.com/DracoDeSycari/destino-dragon-pj/releases">
-            <span class="manual-num" aria-hidden="true">PJ</span>
-            <div class="manual-main">
-              <h3 class="manual-title">App de PJ</h3>
-              <p class="manual-desc">Para jugadores: crear personajes, llevar la hoja de personaje, tirar dados, gestionar el inventario y resolver el combate.</p>
-              <p class="manual-meta">Descarga gratuita · APK Android · versión 1.13.1</p>
-            </div>
-            <span class="manual-go">Descargar
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M3 10h13" />
-                <path d="M11 5l5 5-5 5" />
-              </svg>
-            </span>
-          </a>
-        </li>
-
-        <li class="manual-item">
-          <a class="manual" href="https://github.com/DracoDeSycari/destino-dragon-gm/releases">
-            <span class="manual-num" aria-hidden="true">GM</span>
-            <div class="manual-main">
-              <h3 class="manual-title">App de GM</h3>
-              <p class="manual-desc">Para el director de juego: crear monstruos, gestionar el botín, construir mesas y asignar experiencia.</p>
-              <p class="manual-meta">Descarga gratuita · APK Android · versión 1.10.0</p>
-            </div>
-            <span class="manual-go">Descargar
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M3 10h13" />
-                <path d="M11 5l5 5-5 5" />
-              </svg>
-            </span>
-          </a>
-        </li>
-      </ol>
-    </nav>
-
-    <p class="apps-note">El botón lleva a la página de versiones de GitHub: bajá el APK de la última versión e instalalo. La primera vez, Android pide permitir «instalar apps desconocidas» del navegador; es normal en apps fuera de la tienda. Por ahora las apps son solo para Android.</p>
   </section>
 </main>
 
