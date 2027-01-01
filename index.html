@@ -380,6 +380,22 @@ main {
   text-underline-offset: 0.25em;
 }
 
+/* Nota de instalación de las apps (bajo la lista) */
+.apps-note {
+  margin: var(--s-3) 0 0;
+  max-width: 70ch;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.apps-note a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+}
+
 /* --------------------------------------------------------------------------
    Pie
    -------------------------------------------------------------------------- */
@@ -589,6 +605,53 @@ main {
         </li>
       </ol>
     </nav>
+  </section>
+
+  <section class="library" aria-labelledby="titulo-apps">
+    <div class="library-head">
+      <h2 id="titulo-apps">Las apps</h2>
+      <p class="library-note">Aplicaciones Android para llevar el juego a la mesa: una para cada lado de la pantalla.</p>
+    </div>
+
+    <nav aria-label="Apps de Destino Dragón">
+      <ol class="manuals">
+        <li class="manual-item">
+          <a class="manual" href="https://github.com/DracoDeSycari/destino-dragon-pj/releases">
+            <span class="manual-num" aria-hidden="true">PJ</span>
+            <div class="manual-main">
+              <h3 class="manual-title">App de PJ</h3>
+              <p class="manual-desc">Para jugadores: crear personajes, llevar la hoja de personaje, tirar dados, gestionar el inventario y resolver el combate.</p>
+              <p class="manual-meta">Descarga gratuita · APK Android · versión 1.13.1</p>
+            </div>
+            <span class="manual-go">Descargar
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M3 10h13" />
+                <path d="M11 5l5 5-5 5" />
+              </svg>
+            </span>
+          </a>
+        </li>
+
+        <li class="manual-item">
+          <a class="manual" href="https://github.com/DracoDeSycari/destino-dragon-gm/releases">
+            <span class="manual-num" aria-hidden="true">GM</span>
+            <div class="manual-main">
+              <h3 class="manual-title">App de GM</h3>
+              <p class="manual-desc">Para el director de juego: crear monstruos, gestionar el botín, construir mesas y asignar experiencia.</p>
+              <p class="manual-meta">Descarga gratuita · APK Android · versión 1.10.0</p>
+            </div>
+            <span class="manual-go">Descargar
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M3 10h13" />
+                <path d="M11 5l5 5-5 5" />
+              </svg>
+            </span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <p class="apps-note">El botón lleva a la página de versiones de GitHub: bajá el APK de la última versión e instalalo. La primera vez, Android pide permitir «instalar apps desconocidas» del navegador; es normal en apps fuera de la tienda. Por ahora las apps son solo para Android.</p>
   </section>
 </main>
 
