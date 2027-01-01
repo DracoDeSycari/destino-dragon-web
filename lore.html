@@ -933,7 +933,14 @@ svg {
   display: none;
 }
 
-/* Aparición suave del drawer (se anula con prefers-reduced-motion). */
+/* Entrada del drawer: la hoja se desliza desde la izquierda y el backdrop
+   aparece con un fundido. Solo se aplican con prefers-reduced-motion:
+   no-preference (ver más abajo). */
+@keyframes mnav-slide-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
 @keyframes mnav-fade {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -945,6 +952,13 @@ svg {
    borde izquierdo dorado y fondo tenue. */
 
 @media (min-width: 901px) {
+  /* El título destino de un salto no queda pegado al borde superior. */
+  .doc h1[id],
+  .doc h2[id],
+  .doc h3[id] {
+    scroll-margin-top: 1rem;
+  }
+
   .toc #TOC a.toc-active {
     color: var(--sidebar-ink);
     font-weight: 700;
@@ -1049,25 +1063,32 @@ svg {
     height: 20px;
   }
 
-  /* --- Drawer del índice (<dialog> modal) --- */
+  /* --- Drawer del índice: panel lateral superpuesto (<dialog> modal) ---
+     Hoja anclada a la izquierda y de altura completa; el resto del viewport
+     queda atenuado por el backdrop, mostrando la página que hay detrás. */
   .mnav-drawer {
+    position: fixed;
+    inset: 0 auto 0 0;          /* anclada arriba-izquierda */
     margin: 0;
     padding: 0;
-    width: 100%;
-    max-width: none;
+    width: 88vw;
+    max-width: 30rem;           /* ancho = min(88vw, 30rem) */
     height: 100vh;
     height: 100dvh;
     max-height: 100vh;
     max-height: 100dvh;
     border: 0;
+    border-right: 1px solid rgba(0, 0, 0, 0.35);
     background: var(--sidebar);
     color: var(--sidebar-ink);
     font-family: var(--sans);
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.35);
     overscroll-behavior: contain;
   }
 
+  /* Backdrop atenuado: deja entrever la página que sigue detrás. */
   .mnav-drawer::backdrop {
-    background: rgba(0, 0, 0, 0.72);
+    background: rgba(0, 0, 0, 0.45);
   }
 
   .mnav-drawer[open] {
@@ -1076,6 +1097,7 @@ svg {
   }
 
   .mnav-drawer-head {
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1109,9 +1131,14 @@ svg {
     scrollbar-color: rgba(234, 223, 206, 0.26) transparent;
   }
 
-  /* Índice clonado dentro del drawer: enlaces con área táctil de 44px. */
+  /* Índice clonado dentro del drawer: enlaces con área táctil de 44px.
+     Anula el tope de altura de `.toc` en móvil (45vh) para que el índice
+     ocupe toda la hoja y sea el cuerpo del drawer quien scrollee. */
   .mnav-drawer-body .toc {
+    max-height: none;
+    overflow: visible;
     padding-bottom: 0;
+    padding-right: 0;
   }
 
   .mnav-drawer-body .toc a {
@@ -1188,10 +1215,15 @@ svg {
   }
 }
 
-/* Transición del drawer solo si el usuario no pide movimiento reducido. */
+/* Entrada del drawer (hoja desde la izquierda + fundido del backdrop) solo
+   si el usuario no pide movimiento reducido. En reduce no hay animación. */
 @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
   .mnav-drawer[open] {
-    animation: mnav-fade 0.16s ease-out;
+    animation: mnav-slide-in 0.2s ease-out;
+  }
+
+  .mnav-drawer[open]::backdrop {
+    animation: mnav-fade 0.2s ease-out;
   }
 }
 
@@ -1221,7 +1253,7 @@ svg {
     <svg class="mnav-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <span>Índice</span>
   </button>
-  <a class="mnav-home" href="index.html" aria-label="Índice general de Destino Dragón"><span aria-hidden="true">←</span> Índice</a>
+  <a class="mnav-home" href="index.html" aria-label="Volver a la portada de Destino Dragón"><span aria-hidden="true">←</span> Portada</a>
 </header>
 <nav class="sidebar" aria-label="Navegación del manual">
   <a class="brand" href="index.html" title="Volver al índice de Destino Dragón">
@@ -6225,12 +6257,19 @@ Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA
   var desktop = window.matchMedia('(min-width: 901px)');
   var built = false;
   var spyLink = null;
-  var spyObserver = null;
   var headings = [];
   var links = Object.create(null);
 
   function motion() {
     return reduced.matches ? 'auto' : 'smooth';
+  }
+
+  /* Resalta de inmediato la sección de un enlace pulsado en el índice
+     (scrollspy optimista): traduce el href a la entrada equivalente de la
+     barra lateral, también cuando el clic viene del índice clonado. */
+  function highlightFor(id) {
+    try { id = decodeURIComponent(id); } catch (err) {}
+    if (links[id]) { setActive(links[id]); }
   }
 
   /* --- Drawer del índice (móvil <=900px) ----------------------------- */
@@ -6264,6 +6303,16 @@ Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA
     closeBtn.addEventListener('click', function () { drawer.close(); });
   }
 
+  /* Al tocar el backdrop (fuera de la hoja) también se cierra el drawer. */
+  drawer.addEventListener('click', function (ev) {
+    if (ev.target !== drawer) { return; }
+    var r = drawer.getBoundingClientRect();
+    if (ev.clientX < r.left || ev.clientX > r.right ||
+        ev.clientY < r.top || ev.clientY > r.bottom) {
+      drawer.close();
+    }
+  });
+
   /* Al tocar un enlace del índice clonado: cerrar el drawer y navegar. */
   if (drawerBody) {
     drawerBody.addEventListener('click', function (ev) {
@@ -6276,6 +6325,7 @@ Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA
       try { target = document.getElementById(decodeURIComponent(id)); } catch (err) { target = null; }
       if (!target) { return; }
       target.scrollIntoView({ block: 'start', behavior: motion() });
+      highlightFor(id);
       if (window.history && history.pushState) {
         history.pushState(null, '', '#' + id);
       } else {
@@ -6369,25 +6419,6 @@ Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA
     setActive(links[active.id] || null);
   }
 
-  function onSpyTrigger() {
-    if (desktop.matches) { updateSpy(); }
-  }
-
-  function syncSpy() {
-    if (!desktop.matches) {
-      setActive(null);
-      return;
-    }
-    if (!spyObserver && 'IntersectionObserver' in window && headings.length) {
-      spyObserver = new IntersectionObserver(onSpyTrigger, {
-        rootMargin: '-30% 0px -70% 0px'
-      });
-      var i;
-      for (i = 0; i < headings.length; i++) { spyObserver.observe(headings[i]); }
-    }
-    updateSpy();
-  }
-
   /* --- Scroll (throttled) y cambios de modo -------------------------- */
 
   var ticking = false;
@@ -6397,16 +6428,30 @@ Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA
     window.requestAnimationFrame(function () {
       ticking = false;
       updateTop();
-      /* Sin IntersectionObserver, el scroll dispara el scrollspy. */
-      if (desktop.matches && !spyObserver) { updateSpy(); }
+      /* El scroll es la única fuente de verdad del scrollspy; el rAF ya
+         limita el coste a una pasada por frame. */
+      if (desktop.matches) { updateSpy(); }
     });
   }, { passive: true });
 
-  window.addEventListener('resize', onSpyTrigger, { passive: true });
+  window.addEventListener('resize', function () {
+    if (desktop.matches) { updateSpy(); }
+  }, { passive: true });
+
+  /* Al pulsar un enlace del índice de la barra lateral, el salto es nativo
+     (sin preventDefault): resaltamos el destino de inmediato y los eventos
+     de scroll posteriores convergen con la regla determinista. */
+  if (tocSource) {
+    tocSource.addEventListener('click', function (ev) {
+      var link = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!link) { return; }
+      highlightFor(link.getAttribute('href').slice(1));
+    });
+  }
 
   function onModeChange() {
     if (desktop.matches && drawer.open) { drawer.close(); }
-    syncSpy();
+    updateSpy();
   }
 
   if (typeof desktop.addEventListener === 'function') {
@@ -6416,7 +6461,7 @@ Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA
   }
 
   collectSpy();
-  syncSpy();
+  updateSpy();
 })();
 </script>
 </body>
